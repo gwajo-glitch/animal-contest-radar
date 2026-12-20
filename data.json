@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T16:14:24+09:00",
+ "generated_at": "2026-12-20T16:17:04+09:00",
  "url": "https://gwajo-glitch.github.io/animal-contest-radar/",
  "title": "멍스쿨 공모전·연구사업 레이더",
  "summary": {
@@ -13,37 +13,37 @@
    "name": "동물사랑배움터 게시판(공지·배움학교·늘봄학교)",
    "ok": true,
    "count": 4,
-   "ms": 491
+   "ms": 472
   },
   "apms_contest": {
    "name": "동물보호·복지 공모전 페이지",
    "ok": true,
    "count": 1,
-   "ms": 96
+   "ms": 79
   },
   "keep": {
    "name": "국가환경교육센터 KEEP 공지",
    "ok": true,
    "count": 0,
-   "ms": 1541
+   "ms": 641
   },
   "wevity": {
    "name": "위비티 키워드(동물·반려·교사·교원·수업·생명존중)",
    "ok": true,
    "count": 3,
-   "ms": 31363
+   "ms": 11850
   },
   "contestkorea": {
    "name": "콘테스트코리아 키워드(동물·반려·교사·교원·수업)",
    "ok": true,
    "count": 0,
-   "ms": 18451
+   "ms": 19068
   },
   "gise": {
    "name": "경기도교육청미래과학교육원 대회자료실(교원 대상)",
    "ok": true,
    "count": 0,
-   "ms": 162
+   "ms": 121
   },
   "seed": {
    "name": "연례 시드 DB(2026 마감 → 2027 대비)",
