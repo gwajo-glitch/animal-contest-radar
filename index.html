@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="멍스쿨(경기도동물교감복지교육연구회)을 위한 교사·연구회 대상 공모전·연구사업 레이더">
+<title>멍스쿨 공모전·연구사업 레이더</title>
+<style>
+:root{
+  --canvas:#EEF3F8; --card:#FFFFFF; --well:#F4F8FB; --track:#E3ECF4; --line:#D6E2EE;
+  --ink:#102030; --ink2:#43576B; --mute:#5A6F84;
+  --p1:#0284C7; --p1-ink:#0369A1; --p1-tint:#E0F2FE;
+  --p2:#0D9488; --p2-ink:#0F766E; --p2-tint:#CCFBF1;
+  --u-red-bg:#FEE2E2; --u-red:#B91C1C; --u-red-bar:#DC2626;
+  --u-orange-bg:#FFEDD5; --u-orange:#C2410C; --u-orange-bar:#EA580C;
+  --u-amber-bg:#FEF3C7; --u-amber:#92400E; --u-amber-bar:#D97706;
+  --u-cool-bg:#CCFBF1; --u-cool:#0F766E; --u-cool-bar:#0D9488;
+  --u-slate-bg:#E8EEF4; --u-slate:#475569; --u-slate-bar:#94A3B8;
+  --star:#0284C7; --shadow:0 1px 2px rgba(16,32,48,.05),0 6px 20px rgba(16,32,48,.06);
+  --focus:0 0 0 3px rgba(2,132,199,.35);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --canvas:#0F172A; --card:#1E293B; --well:#263449; --track:#172235; --line:#33435C;
+  --ink:#E6EEF7; --ink2:#B4C3D4; --mute:#94A6BA;
+  --p1:#38BDF8; --p1-ink:#7DD3FC; --p1-tint:#0C3550;
+  --p2:#2DD4BF; --p2-ink:#5EEAD4; --p2-tint:#0F3B3A;
+  --u-red-bg:#4A1D24; --u-red:#FCA5A5; --u-red-bar:#F87171;
+  --u-orange-bg:#4A2A16; --u-orange:#FDBA74; --u-orange-bar:#FB923C;
+  --u-amber-bg:#45351A; --u-amber:#FCD34D; --u-amber-bar:#FBBF24;
+  --u-cool-bg:#0F3B3A; --u-cool:#5EEAD4; --u-cool-bar:#2DD4BF;
+  --u-slate-bg:#2A3649; --u-slate:#CBD5E1; --u-slate-bar:#64748B;
+  --star:#38BDF8; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --focus:0 0 0 3px rgba(56,189,248,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:var(--p1-ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;box-shadow:var(--shadow)}
+.mark svg{width:24px;height:24px;fill:var(--p1)}
+h1{font-size:21px;margin:0;letter-spacing:-.02em;line-height:1.25}
+.sub{margin:2px 0 0;color:var(--ink2);font-size:13px}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stamp{font-size:12.5px;color:var(--mute);padding:0 4px}
+.stamp b{color:var(--ink2);font-weight:600}
+.iconbtn{height:38px;min-width:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-grid;place-items:center;padding:0 10px}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;background:var(--track);border:1px solid var(--line);border-radius:999px;padding:3px}
+.pill button{border:0;background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink2);font-weight:600;font-size:13.5px}
+.pill button[aria-pressed="true"]{background:var(--card);color:var(--p1-ink);box-shadow:0 1px 3px rgba(16,32,48,.12)}
+
+/* filter bar */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:10px;margin-bottom:16px;box-shadow:var(--shadow)}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flabel{font-size:12px;font-weight:700;color:var(--mute);margin-right:2px;min-width:34px}
+.chip{border:1px solid var(--line);background:var(--well);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink2);white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--p1-tint);border-color:var(--p1);color:var(--p1-ink);font-weight:700}
+.chip.tag[aria-pressed="true"]{background:var(--p2-tint);border-color:var(--p2);color:var(--p2-ink)}
+.chip .n{font-size:11.5px;opacity:.75;margin-left:3px}
+.grow{flex:1}
+.search{flex:1 1 220px;min-width:180px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--well);padding:0 14px 0 36px;background-image:none;position:relative}
+.swrap{position:relative;flex:1 1 240px;display:flex}
+.swrap svg{position:absolute;left:12px;top:10px;width:17px;height:17px;stroke:var(--mute);fill:none;stroke-width:2}
+select{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--well);padding:0 12px;cursor:pointer}
+.ghost{height:34px;border-radius:999px;border:1px dashed var(--line);background:transparent;padding:0 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.count{font-size:13px;color:var(--mute);margin:0 4px 10px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:16px 12px 48px}h1{font-size:18px}.tools{width:100%;justify-content:space-between}.stamp{flex-basis:100%}.flabel{min-width:100%}.swrap{flex-basis:100%}.ghost{flex:1}}
+.card{min-width:0;background:var(--track);border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow);display:flex;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px)}
+.cin{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:11px;width:100%;min-width:0;border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.chead{display:flex;gap:12px;align-items:flex-start}
+.date{flex:none;width:62px;border-radius:12px;padding:7px 4px 6px;text-align:center;background:var(--u-cool-bg);color:var(--u-cool);position:relative;overflow:hidden}
+.date::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--u-cool-bar)}
+.date .m{display:block;font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-top:2px}
+.date .d{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.date .dd{display:block;font-size:11.5px;font-weight:800;margin-top:2px}
+.u-red .date{background:var(--u-red-bg);color:var(--u-red)}.u-red .date::before{background:var(--u-red-bar)}
+.u-orange .date{background:var(--u-orange-bg);color:var(--u-orange)}.u-orange .date::before{background:var(--u-orange-bar)}
+.u-amber .date{background:var(--u-amber-bg);color:var(--u-amber)}.u-amber .date::before{background:var(--u-amber-bar)}
+.u-slate .date{background:var(--u-slate-bg);color:var(--u-slate)}.u-slate .date::before{background:var(--u-slate-bar)}
+.ht{flex:1 1 0;min-width:0}
+.org{font-size:12.5px;color:var(--mute);margin:0 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl{font-size:16px;font-weight:750;margin:0;letter-spacing:-.015em;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere}
+.star{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--well);cursor:pointer;display:grid;place-items:center}
+.star svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linejoin:round}
+.star[aria-pressed="true"]{background:var(--p1-tint);border-color:var(--p1)}
+.star[aria-pressed="true"] svg{fill:var(--star);stroke:var(--star)}
+.well{background:var(--well);border-radius:12px;padding:10px 12px;display:grid;gap:6px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.prize{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.prize .amt{color:var(--p1-ink)}
+.prize .aw{color:var(--p2-ink)}
+.prize .est{font-size:11px;font-weight:600;color:var(--mute)}
+.tip{overflow-wrap:anywhere;font-size:13px;color:var(--ink2);margin:0;line-height:1.5}
+.tip b{color:var(--p2-ink);font-weight:700;margin-right:4px}
+.meta{font-size:12px;color:var(--mute);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.tchip{font-size:11.5px;border-radius:999px;padding:2px 9px;background:var(--p2-tint);color:var(--p2-ink);font-weight:600}
+.fit{font-size:11.5px;border-radius:999px;padding:2px 9px;background:var(--p1-tint);color:var(--p1-ink);font-weight:700}
+.stat{font-size:11.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--ink2);font-weight:600}
+.acts{display:flex;gap:8px;margin-top:auto}
+.btn{flex:1;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--p1);border-color:var(--p1);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#06243A}
+.btn .prog{font-size:11.5px;color:var(--p2-ink);font-weight:700}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:18px}
+
+/* timeline */
+.now{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.now h2,.month h2{font-size:14px;margin:0 6px 0 0}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.tl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.month{background:var(--track);border:1px solid var(--line);border-radius:18px;padding:5px;min-height:150px}
+.month{min-width:0}.month .mi{min-width:0;background:var(--card);border-radius:14px;padding:10px;height:100%;display:flex;flex-direction:column;gap:6px}
+.month header{display:flex;justify-content:space-between;align-items:baseline}
+.month .cnt{font-size:11.5px;color:var(--mute)}
+.month.zero .mi{background:var(--well)}
+.tlitem{display:flex;gap:6px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--well);border-radius:10px;padding:5px 8px;cursor:pointer;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.tlitem:hover{border-color:var(--p1)}
+.dot{flex:none;width:8px;height:8px;border-radius:999px;margin-top:5px;background:var(--u-slate-bar)}
+.dot.red{background:var(--u-red-bar)}.dot.orange{background:var(--u-orange-bar)}.dot.amber{background:var(--u-amber-bar)}.dot.cool{background:var(--u-cool-bar)}
+.tlitem .s{color:var(--star);font-size:11px}
+
+/* dialog */
+dialog{border:0;padding:0;border-radius:20px;background:var(--track);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+.dlg{background:var(--card);margin:5px;border-radius:16px;padding:18px;display:grid;gap:12px}
+.dlg h2{font-size:18px;margin:0;letter-spacing:-.015em;word-break:keep-all}
+.dlg dl{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;margin:0;font-size:13.5px}
+.dlg dt{color:var(--mute);font-weight:600}
+.dlg dd{margin:0;color:var(--ink2);word-break:break-all}
+.checks{display:grid;gap:6px;background:var(--well);border-radius:12px;padding:10px 12px}
+.checks label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--p2)}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--line);background:var(--well);padding:10px 12px;resize:vertical}
+.drow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.saved{font-size:12px;color:var(--p2-ink);margin-right:auto;align-self:center}
+footer{margin-top:28px;font-size:12px;color:var(--mute);text-align:center;line-height:1.7}
+footer .src{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+footer .src span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="5.8" r="2.2"/><circle cx="14.5" cy="5.8" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c-3.2 0-6.2 3.6-6.2 6.2 0 1.9 1.5 2.8 3.1 2.8 1.3 0 2-.7 3.1-.7s1.8.7 3.1.7c1.6 0 3.1-.9 3.1-2.8C18.2 14.6 15.2 11 12 11z"/></svg></div>
+      <div>
+        <h1>멍스쿨 공모전·연구사업 레이더</h1>
+        <p class="sub">경기도동물교감복지교육연구회를 위한 교사·연구회 대상 공모전과 지원사업을 매주 모아요</p>
+      </div>
+    </div>
+    <div class="tools">
+      <span class="stamp">마지막 수집 <b id="stamp">-</b></span>
+      <button class="iconbtn" id="theme" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <div class="pill" role="group" aria-label="보기 전환">
+        <button type="button" data-view="cards" aria-pressed="true">카드 보기</button>
+        <button type="button" data-view="timeline" aria-pressed="false">2027 연간 타임라인</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="필터">
+    <div class="frow" role="group" aria-label="상태">
+      <span class="flabel">상태</span>
+      <button class="chip" type="button" data-status="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-status="open" aria-pressed="false">접수중·예정</button>
+      <button class="chip" type="button" data-status="next_year" aria-pressed="false">2027 내년 대비</button>
+      <button class="chip" type="button" data-status="fav" aria-pressed="false">★ 찜한 공고</button>
+    </div>
+    <div class="frow" role="group" aria-label="활동 태그" id="tagrow"><span class="flabel">활동</span></div>
+    <div class="frow">
+      <span class="flabel">정렬</span>
+      <select id="sort" aria-label="정렬">
+        <option value="deadline">마감임박순</option>
+        <option value="prize">상금·지원금 높은순</option>
+        <option value="fit">적합도 높은순</option>
+      </select>
+      <label class="swrap"><span class="sr">키워드 검색</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="q" type="search" placeholder="키워드 검색 (예: 거북, 교육청, 수업사례)"></label>
+      <button class="ghost" type="button" id="exp">메모 백업 내보내기</button>
+      <button class="ghost" type="button" id="impbtn">불러오기</button>
+      <input type="file" id="imp" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <main id="view"></main>
+
+  <footer>
+    <div>상금·지원금 금액 옆 <b>(추정)</b>은 예년·유사 사업 기준 추정치예요. 지원 전 반드시 원문 공고를 확인하세요. 찜·메모·체크리스트는 이 브라우저에만 저장돼요.</div>
+    <div class="src" id="src"></div>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script id="initial-data" type="application/json">{"generated_at":"2026-12-20T16:14:24+09:00","url":"https://gwajo-glitch.github.io/animal-contest-radar/","title":"멍스쿨 공모전·연구사업 레이더","summary":{"total":21,"active":1,"upcoming":0,"next_year":20},"source_stats":{"apms":{"name":"동물사랑배움터 게시판(공지·배움학교·늘봄학교)","ok":true,"count":4,"ms":491},"apms_contest":{"name":"동물보호·복지 공모전 페이지","ok":true,"count":1,"ms":96},"keep":{"name":"국가환경교육센터 KEEP 공지","ok":true,"count":0,"ms":1541},"wevity":{"name":"위비티 키워드(동물·반려·교사·교원·수업·생명존중)","ok":true,"count":3,"ms":31363},"contestkorea":{"name":"콘테스트코리아 키워드(동물·반려·교사·교원·수업)","ok":true,"count":0,"ms":18451},"gise":{"name":"경기도교육청미래과학교육원 대회자료실(교원 대상)","ok":true,"count":0,"ms":162},"seed":{"name":"연례 시드 DB(2026 마감 → 2027 대비)","ok":true,"count":20}},"items":[{"id":"wev-0304d20941","title":"제3.5회 올해의 미술 수업 공모전","org":"(주)해냄에듀","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112487","status":"active","deadline":"2026-12-30","dday":10,"urgency":"orange","expected_month":12,"verified":true,"target":"","prize_text":"","prize_amount_krw":0,"has_award":false,"tags":[],"fit_score":47,"strategy_tip":"오레오 초상화·출입증 만들기 같은 동물교감 미술 활동을 한 차시 수업사례로 다듬어 출품해 보세요.","source":"wevity","prize_estimate":false},{"id":"seed-goe-share","title":"경기공유학교 프로그램 운영 공모","org":"경기도교육청 · 교육지원청","category":"지역학습·공유학교","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":2,"last_period":"2026년 초 (예년 주기 추정)","verified":false,"target":"교원·지역 기관","prize_text":"강사 수당·운영비 지원","prize_amount_krw":1000000,"prize_estimate":true,"has_award":false,"tags":["강아지","지역학습·공유학교","연구·지원사업"],"fit_score":87,"strategy_tip":"2025 공유학교 운영 경험을 살려 ‘반려동물과 함께하는 화성 공유학교’ 강좌로 재신청하세요.","source":"seed"},{"id":"seed-goe-research-club","title":"교육연구회 운영 지원 공모 (교과·정책 연구회)","org":"경기도교육청","category":"연구·지원사업","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 2~3월 (예년 주기 추정)","verified":false,"target":"경기도 교원 연구회","prize_text":"연구회 운영비 지원","prize_amount_krw":3000000,"prize_estimate":true,"has_award":false,"tags":["동물복지 특화","지역학습·공유학교","연구·지원사업"],"fit_score":95,"strategy_tip":"멍스쿨 연간 계획(거북 교감·반려마루·사회정서 프로젝트)과 교사 연수 실적을 묶어 운영비 지원을 신청하세요.","source":"seed"},{"id":"seed-gise-local","title":"교원주도 지역학습 콘텐츠 개발단","org":"경기도교육청미래과학교육원","category":"연구·지원사업","url":"https://www.gise.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 상반기 모집 (예년 주기 추정)","verified":false,"target":"경기도 교원","prize_text":"개발 수당·위촉장 (공고문 확인)","prize_amount_krw":1000000,"prize_estimate":true,"has_award":false,"tags":["강아지","지역학습·공유학교","연구·지원사업"],"fit_score":94,"strategy_tip":"2026 ‘반려마루 화성’ 연계 콘텐츠 경험을 그대로 이어 화성 지역 동물보호 학습 콘텐츠 2기로 지원하세요.","source":"seed"},{"id":"seed-gg-banryeomaru","title":"경기 반려마루 화성 학교 연계 동물보호 교육·체험","org":"경기도 동물보호과 · 반려마루","category":"지역학습·공유학교","url":"https://www.gg.go.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 학기 중 상시·연초 신청 (예년 주기 추정)","verified":false,"target":"도내 학교 단체","prize_text":"체험·교육 무료 (공고문 확인)","prize_amount_krw":0,"has_award":false,"tags":["강아지","동물복지 특화","지역학습·공유학교"],"fit_score":85,"strategy_tip":"학기 초에 단체 체험을 예약해 지역학습 콘텐츠·공모전 결과물의 현장 사진 자료로 쓰세요.","source":"seed","prize_estimate":false},{"id":"seed-gie-teacher-research","title":"현장 교원 연구 지원 사업","org":"경기도교육연구원","category":"연구·지원사업","url":"https://www.gie.re.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"경기도 교원(개인·팀)","prize_text":"연구비 지원 (공고문 확인)","prize_amount_krw":2000000,"prize_estimate":true,"has_award":false,"tags":["사회정서·인성","지역학습·공유학교","연구·지원사업"],"fit_score":83,"strategy_tip":"‘교실 동물 교감이 초등 사회정서 역량에 미치는 효과’처럼 측정 가능한 연구 질문으로 지원하세요.","source":"seed"},{"id":"seed-apms-neulbom","title":"동물복지 늘봄학교 운영 학교 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=28","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2025-08-04 추가모집 공고 (본모집은 상반기)","verified":true,"target":"초등학교 늘봄 담당·교사","prize_text":"1~4차시 교재·교안·강사 지원","prize_amount_krw":0,"has_award":false,"tags":["강아지","동물복지 특화","연구·지원사업"],"fit_score":82,"strategy_tip":"늘봄 4차시 교재를 오레오 관찰·펫티켓 활동과 연결해 방과후 확장형 동물교감 프로그램으로 운영해 보세요.","source":"seed","prize_estimate":false},{"id":"seed-apms-policy","title":"동물복지 정책참여단 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=15","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026-03-13 공고 (2026-04-13 선정 발표)","verified":true,"target":"국민 누구나","prize_text":"활동 수당·위촉 (공고문 확인)","prize_amount_krw":0,"has_award":false,"tags":["동물복지 특화","연구·지원사업"],"fit_score":74,"strategy_tip":"학교 동물교감교육 현장 목소리를 정책 제안으로 연결할 수 있는 통로. 경기교육 정책제안 수상 경험을 살리세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"seed-gol-content","title":"경기온라인학교 학습 콘텐츠 공모","org":"경기도교육청 · 경기온라인학교","category":"연구·지원사업","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"경기도 교원","prize_text":"콘텐츠 개발비 지원 (공고문 확인)","prize_amount_krw":1500000,"prize_estimate":true,"has_award":false,"tags":["동물복지 특화","사회정서·인성","지역학습·공유학교","연구·지원사업"],"fit_score":86,"strategy_tip":"정책가 시나리오 작업을 바탕으로 ‘온라인 동물교감·생명존중’ 차시형 콘텐츠로 확장하세요.","source":"seed"},{"id":"seed-kfta-material","title":"전국 교육자료전","org":"한국교원단체총연합회 · 시도교육청","category":"수업사례·정책제안","url":"https://www.kfta.or.kr/","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 상반기 시도 예선 (예년 주기 추정)","verified":false,"target":"유·초·중등 교원(개인·팀)","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상(교육부장관상 등)","tags":["육지거북","강아지","연구·지원사업"],"fit_score":80,"strategy_tip":"간식·집·놀잇감 만들기 키트, 거북 관찰 학습지를 실물 교구 세트로 묶어 팀 출품하세요.","source":"seed","prize_estimate":false},{"id":"seed-keep-program","title":"우수환경교육프로그램 지정","org":"기후에너지환경부 · 국가환경교육센터(KEEP)","category":"생태전환","url":"https://www.keep.go.kr/front/bbs/1/main.html","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 상반기 신청 (12월 결과보고 공지 확인)","verified":false,"target":"환경교육 프로그램 운영 기관·학교","prize_text":"우수 프로그램 지정서 · 홍보 지원","prize_amount_krw":0,"has_award":true,"award_text":"우수환경교육프로그램 지정","tags":["동물복지 특화","사회정서·인성","생태전환","연구·지원사업"],"fit_score":72,"strategy_tip":"생물다양성·서식지 관점에서 거북 생태와 동물복지를 엮은 프로그램으로 구성하면 환경교육 지정 요건과 맞아요.","source":"seed","prize_estimate":false},{"id":"seed-goe-policy","title":"경기교육 정책제안 공모","org":"경기도교육청","category":"수업사례·정책제안","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":5,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"교직원·도민","prize_text":"교육감 표창 · 소정의 시상금","prize_amount_krw":500000,"prize_estimate":true,"has_award":true,"award_text":"경기도교육감 표창","tags":["동물복지 특화","사회정서·인성","지역학습·공유학교"],"fit_score":90,"strategy_tip":"수상 이력 트랙. ‘학급 반려동물(거북) 사육 가이드라인·안전 매뉴얼’처럼 도 단위 확산 가능한 제안으로 준비하세요.","source":"seed"},{"id":"seed-class-innovation","title":"수업혁신사례 연구대회","org":"교육부 · 경기도교육청","category":"수업사례·정책제안","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":5,"last_period":"2026년 상반기 공문 (예년 주기 추정)","verified":false,"target":"유·초·중등 교원","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상","tags":["육지거북","사회정서·인성","지역학습·공유학교"],"fit_score":84,"strategy_tip":"교과 성취기준과 연결된 동물교감 프로젝트 수업(과학·도덕·미술 융합)으로 수업 영상·성찰을 준비하세요.","source":"seed","prize_estimate":false},{"id":"seed-insung-research","title":"인성교육 실천사례 연구발표대회","org":"교육부 · 한국교원단체총연합회","category":"수업사례·정책제안","url":"https://www.kfta.or.kr/","status":"next_year","urgency":"slate","expected_month":6,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"유·초·중등 교원","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상(교육부장관상 등)","tags":["육지거북","강아지","사회정서·인성"],"fit_score":89,"strategy_tip":"‘동물 돌봄 → 공감·책임감’ 사회정서 변화(사전·사후 설문)를 근거로 실천사례 보고서를 쓰세요.","source":"seed","prize_estimate":false},{"id":"seed-apms-school","title":"찾아가는 동물사랑배움학교 참여희망 학교 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=27","status":"next_year","urgency":"slate","expected_month":6,"last_period":"2026-06-23 공고","verified":true,"target":"초·중·고 학교(교사 신청)","prize_text":"전문강사 파견·교안 무상 지원","prize_amount_krw":0,"has_award":false,"tags":["동물복지 특화","지역학습·공유학교","연구·지원사업"],"fit_score":88,"strategy_tip":"외부 강사 수업을 연구회 공개수업·교사 연수 소재로 활용하고 교안·스크립트를 멍스쿨 자료로 재가공하세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"seed-apms-contest","title":"동물보호·복지 공모전 ‘함께해요, 동물과 행복한 세상’","org":"농림축산식품부 · 농림수산식품교육문화정보원(동물사랑배움터)","category":"동물복지 특화","url":"https://apms.epis.or.kr/home/kor/learn/contest/index.do?menuPos=21","status":"next_year","urgency":"slate","expected_month":8,"last_period":"2026-08-26 ~ 2026-09-15","verified":true,"target":"국민 누구나(학생·일반 부문, 교사 지도작 포함)","prize_text":"부문별 시상 · 농림축산식품부장관상 등","prize_amount_krw":1000000,"prize_estimate":true,"has_award":true,"award_text":"농림축산식품부장관상","tags":["육지거북","강아지","동물복지 특화"],"fit_score":98,"strategy_tip":"금·은상 이력 트랙. 2027은 ‘보리’에 이어 육지거북 ‘오레오’ 교감 이야기로 주제를 바꿔 차별화하세요.","source":"seed","live_sources":["apms_contest"]},{"id":"seed-apms-bestcase","title":"동물복지 우수사례 공모전 (동물사랑배움학교)","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"동물복지 특화","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=27","status":"next_year","urgency":"slate","expected_month":8,"last_period":"2026-08-25 공고 (9월 수상자 발표)","verified":true,"target":"동물사랑배움학교 운영 학교·교원","prize_text":"우수사례 시상 (공고문 확인)","prize_amount_krw":0,"has_award":true,"award_text":"우수사례 시상","tags":["육지거북","강아지","동물복지 특화","사회정서·인성"],"fit_score":96,"strategy_tip":"펫티켓·심장소리 듣기·거북 당번 수업을 학교 단위 ‘우수사례’ 1편으로 묶어 사진·학생 소감과 함께 제출하세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"seed-knue-class","title":"창의적 수업사례 공모전","org":"한국교원대학교 교육연구원","category":"수업사례·정책제안","url":"https://ier.knue.ac.kr/","status":"next_year","urgency":"slate","expected_month":9,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"전국 유·초·중등 교원","prize_text":"부문별 시상금 · 상장","prize_amount_krw":1000000,"prize_estimate":true,"has_award":true,"award_text":"한국교원대 총장상 등","tags":["육지거북","강아지","사회정서·인성"],"fit_score":92,"strategy_tip":"오레오 당번·관찰·초상화·출입증까지 이어지는 ‘파충류 교감수업’ 한 학기 흐름을 수업사례로 정리하세요.","source":"seed"},{"id":"seed-keep-bestcase","title":"기후·환경교육 우수사례 공모","org":"국가환경교육센터(KEEP)","category":"생태전환","url":"https://www.keep.go.kr/front/bbs/1/main.html","status":"next_year","urgency":"slate","expected_month":9,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"교원·환경교육 종사자","prize_text":"기관장상 · 시상금 (공고문 확인)","prize_amount_krw":500000,"prize_estimate":true,"has_award":true,"award_text":"기관장상","tags":["육지거북","생태전환"],"fit_score":70,"strategy_tip":"파충류 서식 환경·기후 변화와 동물의 삶을 연결한 생태전환 수업으로 출품하세요.","source":"seed"},{"id":"seed-goe-sel","title":"사회정서교육(마음건강) 우수사례 공모","org":"경기도교육청","category":"사회정서·인성","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":10,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"경기도 교원","prize_text":"교육감 표창 (공고문 확인)","prize_amount_krw":0,"has_award":true,"award_text":"경기도교육감 표창","tags":["육지거북","강아지","사회정서·인성","지역학습·공유학교"],"fit_score":91,"strategy_tip":"2026 ‘사회정서 연계 동물교감 프로젝트’를 정서 조절·관계 기술 성취와 연결해 사례 보고서로 제출하세요.","source":"seed","prize_estimate":false},{"id":"seed-goe-eco","title":"생태전환교육 우수사례 공모","org":"경기도교육청","category":"생태전환","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":10,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"경기도 교원·학교","prize_text":"교육감 표창 (공고문 확인)","prize_amount_krw":0,"has_award":true,"award_text":"경기도교육감 표창","tags":["생태전환","지역학습·공유학교"],"fit_score":76,"strategy_tip":"반려마루 화성 탐방·유기동물 보호 활동을 ‘생명 공존’ 생태전환 사례로 정리하세요.","source":"seed","prize_estimate":false}]}</script>
+<script>
+(function(){
+"use strict";
+var TAGS=["육지거북","강아지","동물복지 특화","사회정서·인성","생태전환","지역학습·공유학교","연구·지원사업"];
+var CHECKS=["공고문 확인","수업사진·학습지 취합","보고서 초안","제출 완료"];
+var KEY="animal-contest-radar:v1";
+var DATA=JSON.parse(document.getElementById("initial-data").textContent);
+var st={view:"cards",status:"all",tags:[],sort:"deadline",q:""};
+var store=loadStore();
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+function loadStore(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");return {fav:s.fav||{},notes:s.notes||{}}}catch(e){return {fav:{},notes:{}}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){return /^https:\/\//.test(u||"")?u:"#"}
+function won(n){if(!n)return "";if(n>=100000000)return (n/100000000).toFixed(n%100000000?1:0)+"억원";if(n>=10000)return Math.round(n/10000).toLocaleString("ko-KR")+"만원";return n.toLocaleString("ko-KR")+"원"}
+
+/* theme */
+var root=document.documentElement;
+function applyTheme(t){root.setAttribute("data-theme",t)}
+var savedTheme=null;try{savedTheme=localStorage.getItem(KEY+":theme")}catch(e){}
+applyTheme(savedTheme||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("#theme").addEventListener("click",function(){var t=root.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(t);try{localStorage.setItem(KEY+":theme",t)}catch(e){}});
+
+/* controls */
+$$(".pill button").forEach(function(b){b.addEventListener("click",function(){st.view=b.dataset.view;$$(".pill button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
+$$("[data-status]").forEach(function(b){b.addEventListener("click",function(){st.status=b.dataset.status;$$("[data-status]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
+$("#sort").addEventListener("change",function(e){st.sort=e.target.value;render()});
+$("#q").addEventListener("input",function(e){st.q=e.target.value.trim().toLowerCase();render()});
+$("#exp").addEventListener("click",exportBackup);
+$("#impbtn").addEventListener("click",function(){$("#imp").click()});
+$("#imp").addEventListener("change",importBackup);
+
+function buildTags(){
+  var row=$("#tagrow");$$(".chip.tag",row).forEach(function(c){c.remove()});
+  TAGS.forEach(function(t){
+    var n=DATA.items.filter(function(i){return (i.tags||[]).indexOf(t)>=0}).length;
+    var b=document.createElement("button");b.type="button";b.className="chip tag";b.setAttribute("aria-pressed",String(st.tags.indexOf(t)>=0));
+    b.innerHTML=esc(t)+'<span class="n">'+n+"</span>";
+    b.addEventListener("click",function(){var k=st.tags.indexOf(t);if(k>=0)st.tags.splice(k,1);else st.tags.push(t);b.setAttribute("aria-pressed",String(k<0));render()});
+    row.appendChild(b);
+  });
+}
+
+function filtered(){
+  var items=DATA.items.filter(function(i){
+    if(st.status==="open"&&!(i.status==="active"||i.status==="upcoming"))return false;
+    if(st.status==="next_year"&&i.status!=="next_year")return false;
+    if(st.status==="fav"&&!store.fav[i.id])return false;
+    if(st.tags.length&&!st.tags.every(function(t){return (i.tags||[]).indexOf(t)>=0}))return false;
+    if(st.q){var hay=[i.title,i.org,i.strategy_tip,i.prize_text,i.target,(i.tags||[]).join(" ")].join(" ").toLowerCase();if(hay.indexOf(st.q)<0)return false}
+    return true;
+  });
+  var so={active:0,upcoming:1,next_year:2};
+  items.sort(function(a,b){
+    if(st.sort==="prize")return (b.prize_amount_krw||0)-(a.prize_amount_krw||0)||b.fit_score-a.fit_score;
+    if(st.sort==="fit")return b.fit_score-a.fit_score||(so[a.status]-so[b.status]);
+    return (so[a.status]-so[b.status])||((a.dday==null?9999:a.dday)-(b.dday==null?9999:b.dday))||((a.expected_month||13)-(b.expected_month||13))||(b.fit_score-a.fit_score);
+  });
+  return items;
+}
+
+function dateBlock(i){
+  if(i.status==="next_year"){var m=i.expected_month;return '<div class="date" aria-label="2027년 '+(m||"")+'월 예상"><span class="m">2027</span><span class="d">'+(m?m+"월":"-")+'</span><span class="dd">예상</span></div>'}
+  var d=i.deadline?new Date(i.deadline+"T00:00:00"):null;
+  if(!d)return '<div class="date"><span class="m">접수중</span><span class="d">·</span><span class="dd">원문 확인</span></div>';
+  var label=i.dday===0?"D-DAY":(i.status==="upcoming"?"예정 D-"+i.dday:"D-"+i.dday);
+  return '<div class="date" aria-label="마감 '+(d.getMonth()+1)+'월 '+d.getDate()+'일, '+label+'"><span class="m">'+(d.getMonth()+1)+'월</span><span class="d">'+d.getDate()+'</span><span class="dd">'+label+"</span></div>";
+}
+function prizeLine(i){
+  var parts=[];
+  if(i.prize_amount_krw)parts.push('<span>상금·지원금 <span class="amt">'+(i.prize_estimate?"약 ":"")+won(i.prize_amount_krw)+"</span>"+(i.prize_estimate?' <span class="est">(추정)</span>':"")+"</span>");
+  else if(i.prize_text)parts.push("<span>"+esc(i.prize_text)+"</span>");
+  if(i.has_award)parts.push('<span class="aw">표창 · '+esc(i.award_text||"상장 수여")+"</span>");
+  if(!parts.length)parts.push("<span>상금·표창 정보는 원문 공고에서 확인</span>");
+  return parts.join("");
+}
+function progress(id){var n=store.notes[id];if(!n)return "";var c=(n.checks||[]).filter(Boolean).length;return c?'<span class="prog">'+c+"/"+CHECKS.length+"</span>":(n.memo?'<span class="prog">메모</span>':"")}
+var STATUS_LABEL={active:"접수중",upcoming:"접수예정",next_year:"2027 대비"};
+
+function card(i){
+  var fav=!!store.fav[i.id];
+  var sched=i.last_period?((i.status==="next_year"?"2026 일정: ":"일정: ")+esc(i.last_period)+(i.verified===false&&i.last_period.indexOf("추정")<0?" · 예년 기준 추정":"")):"";
+  return '<article class="card u-'+esc(i.urgency)+'" data-id="'+esc(i.id)+'"><div class="cin">'+
+    '<div class="chead">'+dateBlock(i)+'<div class="ht"><p class="org">'+esc(i.org)+'</p><h3 class="ttl">'+esc(i.title)+'</h3></div>'+
+    '<button class="star" type="button" data-fav="'+esc(i.id)+'" aria-pressed="'+fav+'" aria-label="찜하기"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>'+
+    '<div class="well"><div class="prize">'+prizeLine(i)+'</div><p class="tip"><b>멍스쿨 포인트</b>'+esc(i.strategy_tip)+"</p></div>"+
+    (sched?'<p class="meta">'+sched+"</p>":"")+
+    '<div class="chips"><span class="stat">'+STATUS_LABEL[i.status]+'</span><span class="fit">적합도 '+i.fit_score+"</span>"+(i.tags||[]).map(function(t){return '<span class="tchip">'+esc(t)+"</span>"}).join("")+"</div>"+
+    '<div class="acts"><a class="btn pri" href="'+esc(safeUrl(i.url))+'" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><button class="btn" type="button" data-open="'+esc(i.id)+'">메모·체크리스트 '+progress(i.id)+"</button></div>"+
+    "</div></article>";
+}
+
+function renderCards(items){
+  if(!items.length)return '<div class="grid"><div class="empty">조건에 맞는 공고가 없어요. 필터를 바꿔 보세요.</div></div>';
+  return '<div class="grid">'+items.map(card).join("")+"</div>";
+}
+function tlBtn(i){return '<button type="button" class="tlitem" data-open="'+esc(i.id)+'"><span class="dot '+esc(i.urgency)+'"></span><span>'+esc(i.title)+(store.fav[i.id]?' <span class="s">★</span>':"")+"</span></button>"}
+function renderTimeline(items){
+  var now=items.filter(function(i){return i.status!=="next_year"&&(!i.deadline||i.deadline<"2027-01-01")});
+  var months=[];for(var m=1;m<=12;m++)months.push([]);
+  items.forEach(function(i){
+    if(now.indexOf(i)>=0)return;
+    var mm=i.status==="next_year"?i.expected_month:(i.deadline?+i.deadline.slice(5,7):i.expected_month);
+    if(mm>=1&&mm<=12)months[mm-1].push(i);
+  });
+  var h="";
+  if(now.length)h+='<div class="now"><h2>지금 접수중 (2026.12)</h2>'+now.map(tlBtn).join("")+"</div>";
+  h+='<div class="tl">'+months.map(function(list,k){return '<section class="month'+(list.length?"":" zero")+'"><div class="mi"><header><h2>'+(k+1)+'월</h2><span class="cnt">'+(list.length?list.length+"건":"없음")+"</span></header>"+list.map(tlBtn).join("")+"</div></section>"}).join("")+"</div>";
+  return h;
+}
+
+function render(){
+  var items=filtered();
+  $("#count").textContent=items.length+"건 표시 · "+(st.view==="cards"?"카드 보기":"2027 연간 타임라인 (예상 공고 월 기준)");
+  $("#view").innerHTML=st.view==="cards"?renderCards(items):renderTimeline(items);
+}
+
+document.addEventListener("click",function(e){
+  var f=e.target.closest("[data-fav]");
+  if(f){var id=f.dataset.fav;if(store.fav[id])delete store.fav[id];else store.fav[id]=1;save();f.setAttribute("aria-pressed",String(!!store.fav[id]));if(st.status==="fav")render();return}
+  var o=e.target.closest("[data-open]");
+  if(o){openDialog(o.dataset.open)}
+});
+
+var dlg=$("#dlg");
+function openDialog(id){
+  var i=DATA.items.filter(function(x){return x.id===id})[0];if(!i)return;
+  var n=store.notes[id]||{memo:"",checks:[]};
+  $("#dlgBody").innerHTML='<p class="org" style="margin:0">'+esc(i.org)+'</p><h2 id="dlgTitle">'+esc(i.title)+"</h2>"+
+    "<dl><dt>상태</dt><dd>"+STATUS_LABEL[i.status]+(i.dday!=null?" · D-"+i.dday:"")+(i.status==="next_year"&&i.expected_month?" · 2027년 "+i.expected_month+"월 예상":"")+"</dd>"+
+    (i.last_period?"<dt>지난 일정</dt><dd>"+esc(i.last_period)+(i.verified===false?" (예년 기준 추정)":"")+"</dd>":"")+
+    (i.target?"<dt>대상</dt><dd>"+esc(i.target)+"</dd>":"")+
+    '<dt>상금·표창</dt><dd>'+prizeLine(i).replace(/<[^>]+>/g," ").replace(/\s+/g," ")+"</dd>"+
+    "<dt>활용 포인트</dt><dd>"+esc(i.strategy_tip)+"</dd>"+
+    '<dt>원문</dt><dd><a href="'+esc(safeUrl(i.url))+'" target="_blank" rel="noopener noreferrer">'+esc(i.url)+"</a></dd></dl>"+
+    '<div class="checks" role="group" aria-label="준비 체크리스트">'+CHECKS.map(function(c,k){return '<label><input type="checkbox" data-ck="'+k+'"'+(n.checks&&n.checks[k]?" checked":"")+"> "+esc(c)+"</label>"}).join("")+"</div>"+
+    '<label><span class="sr">준비 메모</span><textarea id="memo" placeholder="준비 메모 (예: 오레오 관찰일지 3월분 스캔, 공동 제출자 확인)">'+esc(n.memo||"")+"</textarea></label>"+
+    '<div class="drow"><span class="saved" id="saved"></span><button class="btn" type="button" id="dlgFav" style="flex:none;padding:0 14px">'+(store.fav[id]?"★ 찜 해제":"☆ 찜하기")+'</button><button class="btn pri" type="button" id="dlgClose" style="flex:none;padding:0 18px">닫기</button></div>';
+  function persist(){var checks=$$("[data-ck]",dlg).map(function(x){return x.checked});var memo=$("#memo").value;if(!memo&&!checks.some(Boolean))delete store.notes[id];else store.notes[id]={memo:memo,checks:checks,updated:new Date().toISOString()};save();$("#saved").textContent="자동 저장됨"}
+  $$("[data-ck]",dlg).forEach(function(x){x.addEventListener("change",persist)});
+  $("#memo").addEventListener("input",persist);
+  $("#dlgFav").addEventListener("click",function(){if(store.fav[id])delete store.fav[id];else store.fav[id]=1;save();this.textContent=store.fav[id]?"★ 찜 해제":"☆ 찜하기"});
+  $("#dlgClose").addEventListener("click",function(){dlg.close()});
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+}
+dlg.addEventListener("close",render);
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+function exportBackup(){
+  var blob=new Blob([JSON.stringify({app:"animal-contest-radar",version:1,exported_at:new Date().toISOString(),fav:store.fav,notes:store.notes},null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="멍스쿨-레이더-메모백업-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function importBackup(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=="object"||(!d.fav&&!d.notes))throw 0;
+    Object.keys(d.fav||{}).forEach(function(k){store.fav[k]=1});Object.keys(d.notes||{}).forEach(function(k){var n=d.notes[k];if(n&&typeof n==="object")store.notes[k]={memo:String(n.memo||"").slice(0,5000),checks:(n.checks||[]).slice(0,CHECKS.length).map(Boolean),updated:n.updated||""}});
+    save();render();alert("백업을 불러왔어요.")}catch(err){alert("백업 파일 형식이 올바르지 않아요.")}e.target.value=""};r.readAsText(f);
+}
+
+function applyData(d){
+  DATA=d;
+  var g=new Date(d.generated_at);
+  $("#stamp").textContent=isNaN(g)?d.generated_at:g.toLocaleString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+  var ss=d.source_stats||{};
+  $("#src").innerHTML=Object.keys(ss).map(function(k){var s=ss[k];return "<span>"+esc(s.name)+" · "+(s.ok?s.count+"건":"수집 실패")+"</span>"}).join("");
+  buildTags();render();
+}
+applyData(DATA);
+if(location.protocol!=="file:"&&window.fetch){
+  fetch("./data.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items&&d.generated_at!==DATA.generated_at)applyData(d)}).catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
