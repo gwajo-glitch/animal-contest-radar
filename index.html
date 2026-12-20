@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' http://minipc:8786/hidden; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="멍스쿨(경기도동물교감복지교육연구회)을 위한 교사·연구회 대상 공모전·연구사업 레이더">
 <title>멍스쿨 공모전·연구사업 레이더</title>
@@ -710,6 +710,14 @@ footer .src span{
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .card:hover,.tlitem:hover,.orbit-node:hover{transform:none}
 }
+.seg [data-status="hidden"]{color:var(--sky-ink);background:var(--sky-tint);font-weight:750;white-space:nowrap}
+.seg [data-status="hidden"][aria-pressed="true"]{background:var(--act-bg);color:var(--act-ink)}
+.seg .n{margin-left:5px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  .seg{display:flex;max-width:100%}
+  .seg button{flex:1 0 auto;white-space:nowrap;padding:8px 4px;font-size:12px}
+}
+@media(max-width:370px){.seg button{font-size:11px;padding:7px 2px}.seg .n{margin-left:2px}}
 </style>
 </head>
 <body>
@@ -725,6 +733,7 @@ footer .src span{
         <div class="seg" role="group" aria-label="보기 전환">
           <button type="button" data-view="cards" aria-pressed="true">카드 보기</button>
           <button type="button" data-view="timeline" aria-pressed="false">2027 연간 타임라인</button>
+          <button type="button" data-status="hidden" aria-pressed="false">숨긴 공고</button>
         </div>
         <button class="iconbtn" id="theme" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">
           <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -770,7 +779,7 @@ footer .src span{
       <button class="chip" type="button" data-status="next_year" aria-pressed="false">2027 내년 대비</button>
       <button class="chip" type="button" data-status="fav" aria-pressed="false">★ 찜한 공고</button>
       <button class="chip" type="button" data-status="animal" aria-pressed="false" title="공고 제목에 동물 관련 단어가 있는 경우">동물 관련</button>
-      <button class="chip" type="button" data-status="hidden" aria-pressed="false">숨긴 공고</button>
+
     </div>
     <div class="frow" role="group" aria-label="활동 태그" id="tagrow"><span class="flabel">활동</span></div>
     <div class="frow">
@@ -815,7 +824,7 @@ var store=loadStore();
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
-function loadStore(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");return {fav:s.fav||{},notes:s.notes||{},hidden:s.hidden||{},pending:s.pending||{}}}catch(e){return {fav:{},notes:{},hidden:{}}}}
+function loadStore(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");return {fav:s.fav||{},notes:s.notes||{},hidden:s.hidden||{},pending:s.pending||{},migrated:!!s.migrated}}catch(e){return {fav:{},notes:{},hidden:{}}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){alert("이 브라우저에 저장하지 못했어요. 백업을 내보내 주세요.")}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safeUrl(u){return /^https?:\/\//.test(u||"")?u:"#"}
@@ -838,11 +847,11 @@ applyTheme(savedTheme||(window.matchMedia&&matchMedia("(prefers-color-scheme: da
 $("#theme").addEventListener("click",function(){var t=root.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(t);try{localStorage.setItem(KEY+":theme",t)}catch(e){}});
 
 /* controls */
-$$(".seg button").forEach(function(b){b.addEventListener("click",function(){st.view=b.dataset.view;$$(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
+$$(".seg [data-view]").forEach(function(b){b.addEventListener("click",function(){if(st.status==="hidden")$('[data-status="all"]').click();st.view=b.dataset.view;$$(".seg [data-view]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
 $$("[data-status]").forEach(function(b){b.addEventListener("click",function(){if(st.status==="hidden"||b.dataset.status==="hidden"){
     st.tags=[];st.q="";$("#q").value="";
   }
-  st.status=b.dataset.status;buildTags();syncOrbitStates();$$("[data-status]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
+  if(b.dataset.status==="hidden")st.view="cards";st.status=b.dataset.status;buildTags();syncOrbitStates();$$("[data-status]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
 $("#sort").addEventListener("change",function(e){st.sort=e.target.value;syncOrbitStates();render()});
 $("#q").addEventListener("input",function(e){st.q=e.target.value.trim().toLowerCase();render()});
 $("#exp").addEventListener("click",exportBackup);
@@ -880,11 +889,14 @@ function syncOrbitStates(){
 }
 
 var privateSync=false;
+var onPages=location.origin==="https://gwajo-glitch.github.io" && location.pathname.indexOf("/animal-contest-radar/")===0;
+var syncEnabled=privateSync||onPages, checkedServer=privateSync;
+var endpoint=onPages?"http://minipc:8786/hidden":"/hidden";
 var busy=false, feedbackTimer;
 var pending=store.pending||{};
 function queueChange(id,value){
   if(value)store.hidden[id]=1;else delete store.hidden[id];
-  if(privateSync){pending[id]=value;store.pending=pending;$("#syncState").textContent="숨김 목록 저장 중…"}
+  if(syncEnabled){pending[id]=value;store.pending=pending;$("#syncState").textContent="숨김 목록 저장 중…"}
 }
 function setHidden(id,value){
   queueChange(id,value);
@@ -897,18 +909,20 @@ function setHidden(id,value){
   clearTimeout(feedbackTimer);feedbackTimer=setTimeout(function(){box.textContent=""},4000);
 }
 async function syncHidden(){
-  if(!privateSync||busy)return;
+  if(!syncEnabled||busy)return;
   busy=true;
-  var state=$("#syncState"), sent=Object.assign({},pending), writing=Object.keys(sent).length>0;
+  var state=$("#syncState"), sent=checkedServer?Object.assign({},pending):{}, writing=Object.keys(sent).length>0;
   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},7000);
   try{
     var options={cache:"no-store",signal:controller.signal};
+    if(onPages)Object.assign(options,{targetAddressSpace:"local",credentials:"omit",redirect:"error"});
     if(writing){
       state.textContent="숨김 목록 저장 중…";
       Object.assign(options,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sent),keepalive:true});
     }
-    var response=await fetch("/hidden",options);
-    if(!response.ok)throw Error();
+    var response=await fetch(endpoint,options);
+    if(!response.ok||(onPages&&response.headers.get("X-Radar-Sync")!=="animal-radar-v1"))throw Error();
+    checkedServer=true;
     var remote=await response.json();
     Object.keys(sent).forEach(function(k){if(pending[k]===sent[k])delete pending[k]});
     Object.keys(pending).forEach(function(k){if(pending[k])remote[k]=1;else delete remote[k]});
@@ -922,7 +936,10 @@ async function syncHidden(){
     }
     state.textContent=Object.keys(pending).length?"숨김 목록 저장 중…":"✓ 숨김 목록 동기화 완료";
     if(Object.keys(pending).length)setTimeout(syncHidden,0);
-  }catch(err){state.textContent="동기화 대기 중 · Tailscale 연결 후 자동 재시도"}
+  }catch(err){
+    checkedServer=privateSync;
+    state.textContent="동기화 대기 · Tailscale 연결"+(onPages?" 및 로컬 네트워크 권한":"")+" 확인 · 자동 재시도";
+  }
   finally{clearTimeout(timer);busy=false}
 }
 function isHidden(i){return store.hidden[i.id]===1}
@@ -1057,6 +1074,7 @@ function renderTimeline(items){
 }
 
 function render(){
+  $$(".seg [data-view]").forEach(function(x){x.setAttribute("aria-pressed",String(st.status!=="hidden"&&x.dataset.view===st.view))});
   updateStatusCounts();
   var items=filtered();
   var hasFilter=st.status!=="all"||st.tags.length>0||!!st.q||st.sort!=="deadline";
@@ -1128,9 +1146,13 @@ function applyData(d){
   $("#src").innerHTML=Object.keys(ss).map(function(k){var s=ss[k];return "<span>"+esc(s.name)+" · "+(s.ok?s.count+"건":"수집 실패")+"</span>"}).join("");
   buildTags();syncOrbitStates();render();
 }
-if(location.hash==="#timeline"){st.view="timeline";$$(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.view==="timeline"))})}
+if(location.hash==="#timeline"){st.view="timeline";$$(".seg [data-view]").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.view==="timeline"))})}
 applyData(DATA);
-if(privateSync){
+if(syncEnabled){
+  if(onPages&&!store.migrated){
+    Object.keys(store.hidden).forEach(function(id){if(store.hidden[id]===1&&DATA.items.some(function(i){return i.id===id}))pending[id]=true});
+    store.pending=pending;store.migrated=true;save();
+  }
   $("#syncState").textContent="숨김 목록 연결 중…";
   syncHidden();
   setInterval(function(){if(!document.hidden||Object.keys(pending).length)syncHidden()},4000);
