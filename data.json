@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T17:48:53+09:00",
+ "generated_at": "2026-12-21T08:31:32+09:00",
  "url": "https://gwajo-glitch.github.io/animal-contest-radar/",
  "title": "멍스쿨 공모전·연구사업 레이더",
  "summary": {
@@ -13,40 +13,40 @@
    "name": "동물사랑배움터 게시판(공지·배움학교·늘봄학교)",
    "ok": true,
    "count": 4,
-   "ms": 523
+   "ms": 610
   },
   "apms_contest": {
    "name": "동물보호·복지 공모전 페이지",
    "ok": true,
    "count": 1,
-   "ms": 122
+   "ms": 250
   },
   "keep": {
    "name": "국가환경교육센터 KEEP 공지",
    "ok": true,
    "count": 0,
-   "ms": 568
+   "ms": 750
   },
   "wevity": {
    "name": "위비티 동물·교육 18개 검색어",
    "ok": true,
    "count": 4,
-   "ms": 85419
+   "ms": 91391
   },
   "contestkorea": {
    "name": "콘테스트코리아 동물·교육 17개 검색어",
    "ok": true,
    "count": 0,
-   "ms": 66430
+   "ms": 72718
   },
   "gise": {
    "name": "경기도교육청미래과학교육원 대회자료실(교원 대상)",
    "ok": true,
    "count": 0,
-   "ms": 143
+   "ms": 235
   },
   "seed": {
-   "name": "연례 시드 DB",
+   "name": "연례 시드 DB(2026 마감 → 2027 대비)",
    "ok": true,
    "count": 20
   },
@@ -66,7 +66,7 @@
    "status": "active",
    "start": "2026-11-23",
    "deadline": "2026-12-22",
-   "dday": 2,
+   "dday": 1,
    "urgency": "red",
    "expected_month": 12,
    "last_period": "2026-11-23 ~ 2026-12-22 (현재 접수중, 결과발표 2026-12-29)",
@@ -106,7 +106,7 @@
    "status": "active",
    "start": "2026-12-07",
    "deadline": "2026-12-24",
-   "dday": 4,
+   "dday": 3,
    "urgency": "red",
    "expected_month": 12,
    "last_period": "2026.12.07.(월) ~ 2026.12.24.(목) 18:00 (2027년도 사업 현재 접수중)",
@@ -137,6 +137,43 @@
    "source": "생태전환지원재단 (kengo.or.kr)"
   },
   {
+   "id": "teacher-miraen-korean-2026",
+   "title": "2026 초등 국어 교과서 단원 설계 콘테스트",
+   "org": "㈜미래엔 (후원: 국정도서국어편찬위원회·한국초등국어교육연구소)",
+   "category": "수업사례·교육연구",
+   "url": "https://www.mirae-n.com",
+   "status": "active",
+   "start": "2026-09-01",
+   "deadline": "2026-12-31",
+   "dday": 10,
+   "urgency": "orange",
+   "expected_month": 9,
+   "last_period": "2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)",
+   "period_text": "2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)",
+   "verified": true,
+   "target": "초등학교 교사 및 예비 초등학교 교사 (개인 또는 3명 이하 팀)",
+   "prize_text": "최우수상(1편) 500만 원+아이세움 도서 100권 학교 기증, 우수상(2편) 각 300만 원, 장려상(3편) 각 200만 원, 입선(5편) 각 100만 원 (총상금 1,900만 원)",
+   "prize_amount_krw": 5000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "육지거북",
+    "강아지",
+    "동물복지 특화",
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "육지거북",
+    "강아지",
+    "사회정서·인성",
+    "수업사례·교육연구",
+    "현재접수중"
+   ],
+   "fit_score": 100,
+   "strategy_tip": "2022 개정 국어과 성취기준을 골라 5차시 내외 단원을 설계·집필. 오레오(육지거북) 관찰일기·생명존중 그림책 토의·보리(강아지) 공감 글쓰기 흐름을 실제 교실 사례 기반 교과서 단원으로 구성해 2026-12-31 마감 전 즉시 출품하세요.",
+   "source": "미래엔 공식 홈페이지(mirae-n.com) · 공모전 포털(올콘·씽유·캠펑) 교차 확인"
+  },
+  {
    "id": "cp-gimpo-pet-2026",
    "title": "2026년 제2회 김포시 반려동물 사진·영상 콘테스트",
    "org": "김포시 (가족문화과 반려문화팀)",
@@ -144,7 +181,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=110926",
    "status": "active",
    "start": "2026-09-03",
-   "deadline": "2026-12-30",
+   "deadline": "2026-12-31",
    "dday": 10,
    "urgency": "orange",
    "expected_month": 9,
@@ -184,7 +221,7 @@
    "org": "(주)해냄에듀",
    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112487",
    "status": "active",
-   "deadline": "2026-12-30",
+   "deadline": "2026-12-31",
    "dday": 10,
    "urgency": "orange",
    "expected_month": 12,
@@ -200,43 +237,6 @@
    "prize_estimate": false
   },
   {
-   "id": "teacher-miraen-korean-2026",
-   "title": "2026 초등 국어 교과서 단원 설계 콘테스트",
-   "org": "㈜미래엔 (후원: 국정도서국어편찬위원회·한국초등국어교육연구소)",
-   "category": "수업사례·교육연구",
-   "url": "https://www.mirae-n.com",
-   "status": "active",
-   "start": "2026-09-01",
-   "deadline": "2026-12-31",
-   "dday": 11,
-   "urgency": "orange",
-   "expected_month": 9,
-   "last_period": "2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)",
-   "period_text": "2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)",
-   "verified": true,
-   "target": "초등학교 교사 및 예비 초등학교 교사 (개인 또는 3명 이하 팀)",
-   "prize_text": "최우수상(1편) 500만 원+아이세움 도서 100권 학교 기증, 우수상(2편) 각 300만 원, 장려상(3편) 각 200만 원, 입선(5편) 각 100만 원 (총상금 1,900만 원)",
-   "prize_amount_krw": 5000000,
-   "prize_estimate": false,
-   "has_award": true,
-   "tags": [
-    "육지거북",
-    "강아지",
-    "동물복지 특화",
-    "사회정서·인성"
-   ],
-   "activity_tags": [
-    "육지거북",
-    "강아지",
-    "사회정서·인성",
-    "수업사례·교육연구",
-    "현재접수중"
-   ],
-   "fit_score": 100,
-   "strategy_tip": "2022 개정 국어과 성취기준을 골라 5차시 내외 단원을 설계·집필. 오레오(육지거북) 관찰일기·생명존중 그림책 토의·보리(강아지) 공감 글쓰기 흐름을 실제 교실 사례 기반 교과서 단원으로 구성해 2026-12-31 마감 전 즉시 출품하세요.",
-   "source": "미래엔 공식 홈페이지(mirae-n.com) · 공모전 포털(올콘·씽유·캠펑) 교차 확인"
-  },
-  {
    "id": "cp-sangha-photo-8",
    "title": "제8회 상하사진전 (인물·동물·풍경)",
    "org": "상하농원(유) (후원: 매일유업)",
@@ -245,7 +245,7 @@
    "status": "active",
    "start": "2026-12-01",
    "deadline": "2027-03-31",
-   "dday": 101,
+   "dday": 100,
    "urgency": "cool",
    "expected_month": 12,
    "last_period": "2026-12-01 ~ 2027-03-31 (현재 접수중, 2027년 4월 시상)",
@@ -349,7 +349,7 @@
    "status": "upcoming",
    "start": "2027-03-02",
    "deadline": "2027-03-31",
-   "dday": 101,
+   "dday": 100,
    "urgency": "cool",
    "expected_month": 3,
    "last_period": "2027-03-02 09:00 ~ 2027-03-31 17:00 (접수예정)",
