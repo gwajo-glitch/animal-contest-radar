@@ -1131,7 +1131,10 @@ function openDialog(id){
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
 }
 dlg.addEventListener("close",render);
-dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+function outsideBox(el,e){var r=el.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom}
+var dlgDownOutside=false;
+dlg.addEventListener("pointerdown",function(e){dlgDownOutside=e.target===dlg&&outsideBox(dlg,e)});
+dlg.addEventListener("click",function(e){if(dlgDownOutside&&e.target===dlg&&outsideBox(dlg,e))dlg.close();dlgDownOutside=false});
 
 function exportBackup(){
   var blob=new Blob([JSON.stringify({app:"animal-contest-radar",version:1,exported_at:new Date().toISOString(),fav:store.fav,notes:store.notes,hidden:store.hidden},null,2)],{type:"application/json"});
