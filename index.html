@@ -462,7 +462,14 @@ select{
 .tip b{color:var(--teal-ink);font-weight:700;margin-right:5px}
 
 .meta{font-size:12px;color:var(--mute);margin:0;line-height:1.45;word-break:keep-all}
-.hide-action{margin-left:auto;min-height:32px;padding:4px 10px} .chips{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.card-tools{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.card-tools .hide-action,.dlg-card .hide-action{flex:none;min-height:34px;padding:4px 10px;color:var(--sky-ink);background:var(--sky-tint);font-weight:700}
+#syncState{font-size:12px;color:var(--mute)}
+#syncState a{color:var(--sky-ink);font-weight:700}
+#feedback{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;color:white;background:#182536;padding:12px 18px;border-radius:18px;box-shadow:0 4px 18px #0002;font-size:14px;white-space:nowrap}
+#feedback:empty{display:none}
+#feedback button{color:white;background:none;border:0;text-decoration:underline;margin-left:10px;cursor:pointer}
+ .chips{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 .stat{
   font-size:11px;
   border-radius:999px;
@@ -782,13 +789,13 @@ footer .src span{
 
   <div class="meta-bar">
     <p class="count" id="count" aria-live="polite"></p>
-    <button class="clear-btn" type="button" id="reset" hidden>필터 초기화</button>
+    <span id="syncState">이 브라우저에만 저장 · <a href="http://minipc:8786/" rel="noreferrer">PC 동기화용 레이더 열기 ↗</a> (Tailscale)</span><button class="clear-btn" type="button" id="reset" hidden>필터 초기화</button>
   </div>
 
-  <main id="view"></main>
+  <div id="feedback" role="status"></div><main id="view"></main>
 
   <footer>
-    <div>상금·지원금 금액 옆 <b>(추정)</b>은 예년·유사 사업 기준 추정치예요. 지원 전 반드시 원문 공고를 확인하세요. 숨김·찜·메모·체크리스트는 이 브라우저에만 저장돼요.</div>
+    <div>상금·지원금 금액 옆 <b>(추정)</b>은 예년·유사 사업 기준 추정치예요. 지원 전 반드시 원문 공고를 확인하세요. 찜·메모·체크리스트는 이 브라우저에만 저장돼요.</div>
     <div class="src" id="src"></div>
   </footer>
 </div>
@@ -808,7 +815,7 @@ var store=loadStore();
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
-function loadStore(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");return {fav:s.fav||{},notes:s.notes||{},hidden:s.hidden||{}}}catch(e){return {fav:{},notes:{},hidden:{}}}}
+function loadStore(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");return {fav:s.fav||{},notes:s.notes||{},hidden:s.hidden||{},pending:s.pending||{}}}catch(e){return {fav:{},notes:{},hidden:{}}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){alert("이 브라우저에 저장하지 못했어요. 백업을 내보내 주세요.")}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safeUrl(u){return /^https?:\/\//.test(u||"")?u:"#"}
@@ -872,6 +879,52 @@ function syncOrbitStates(){
   });
 }
 
+var privateSync=false;
+var busy=false, feedbackTimer;
+var pending=store.pending||{};
+function queueChange(id,value){
+  if(value)store.hidden[id]=1;else delete store.hidden[id];
+  if(privateSync){pending[id]=value;store.pending=pending;$("#syncState").textContent="숨김 목록 저장 중…"}
+}
+function setHidden(id,value){
+  queueChange(id,value);
+  save();buildTags();render();syncHidden();
+  var box=$("#feedback");
+  box.textContent=value?"숨긴 공고로 옮겼어요.":"숨김을 해제했어요.";
+  var undo=document.createElement("button");undo.textContent="실행 취소";
+  undo.onclick=function(){setHidden(id,!value);box.textContent=""};
+  box.appendChild(undo);
+  clearTimeout(feedbackTimer);feedbackTimer=setTimeout(function(){box.textContent=""},4000);
+}
+async function syncHidden(){
+  if(!privateSync||busy)return;
+  busy=true;
+  var state=$("#syncState"), sent=Object.assign({},pending), writing=Object.keys(sent).length>0;
+  var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},7000);
+  try{
+    var options={cache:"no-store",signal:controller.signal};
+    if(writing){
+      state.textContent="숨김 목록 저장 중…";
+      Object.assign(options,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sent),keepalive:true});
+    }
+    var response=await fetch("/hidden",options);
+    if(!response.ok)throw Error();
+    var remote=await response.json();
+    Object.keys(sent).forEach(function(k){if(pending[k]===sent[k])delete pending[k]});
+    Object.keys(pending).forEach(function(k){if(pending[k])remote[k]=1;else delete remote[k]});
+    var changed=JSON.stringify(store.hidden)!==JSON.stringify(remote);
+    store.hidden=remote;store.pending=pending;
+    if(changed||writing)save();
+    if(changed){
+      buildTags();render();
+      var h=$("#dlg [data-hide]");
+      if(h)h.outerHTML=hideButton({id:h.dataset.hide});
+    }
+    state.textContent=Object.keys(pending).length?"숨김 목록 저장 중…":"✓ 숨김 목록 동기화 완료";
+    if(Object.keys(pending).length)setTimeout(syncHidden,0);
+  }catch(err){state.textContent="동기화 대기 중 · Tailscale 연결 후 자동 재시도"}
+  finally{clearTimeout(timer);busy=false}
+}
 function isHidden(i){return store.hidden[i.id]===1}
 function isAnimal(i){return /동물|반려|강아지|유기견|고양이|펫|거북|파충류|유기묘|댕댕|입양후기/.test(i.title)}
 function inFolder(i){return isHidden(i)===(st.status==="hidden")}
@@ -963,10 +1016,10 @@ function card(i){
   var sched=period?((i.status==="next_year"?"예년 일정 · ":"일정 · ")+esc(period)+(i.verified===false&&period.indexOf("추정")<0?" (추정)":"")):"";
   return '<article class="card u-'+esc(i.urgency)+'" data-id="'+esc(i.id)+'">'+
     '<div class="chead">'+dateBlock(i)+'<div class="ht"><p class="org">'+esc(i.org)+'</p><h3 class="ttl">'+esc(i.title)+'</h3></div>'+
-    '<button class="star" type="button" data-fav="'+esc(i.id)+'" aria-pressed="'+fav+'" aria-label="찜하기"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>'+
+    '<div class="card-tools"><button class="star" type="button" data-fav="'+esc(i.id)+'" aria-pressed="'+fav+'" aria-label="찜하기"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>'+hideButton(i)+'</div></div>'+
     '<div class="float-box">'+prizeBlock(i)+'<p class="tip"><b>멍스쿨 포인트</b>'+esc(i.strategy_tip)+"</p></div>"+
     (sched?'<p class="meta">'+sched+"</p>":"")+
-    '<div class="chips"><span class="stat">'+STATUS_LABEL[i.status]+'</span><span class="fit">적합도 '+i.fit_score+"</span>"+(i.tags||[]).slice(0,4).map(function(t){return '<span class="tchip">'+esc(t)+"</span>"}).join("")+hideButton(i)+"</div>"+
+    '<div class="chips"><span class="stat">'+STATUS_LABEL[i.status]+'</span><span class="fit">적합도 '+i.fit_score+"</span>"+(i.tags||[]).slice(0,4).map(function(t){return '<span class="tchip">'+esc(t)+"</span>"}).join("")+"</div>"+
     '<div class="acts"><a class="btn pri" href="'+esc(safeUrl(i.url))+'" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><button class="btn" type="button" data-open="'+esc(i.id)+'">메모·체크리스트 '+progress(i.id)+"</button></div>"+
     "</article>";
 }
@@ -1016,9 +1069,9 @@ document.addEventListener("click",function(e){
   var h=e.target.closest("[data-hide]");
   if(h){
     var key=h.dataset.hide;
-    if(store.hidden[key])delete store.hidden[key];else store.hidden[key]=1;
+
     if(dlg.open)dlg.close();
-    save();buildTags();render();return;
+    setHidden(key,!store.hidden[key]);return;
   }
   var f=e.target.closest("[data-fav]");
   if(f){var id=f.dataset.fav;if(store.fav[id])delete store.fav[id];else store.fav[id]=1;save();f.setAttribute("aria-pressed",String(!!store.fav[id]));updateStatusCounts();if(st.status==="fav")render();return}
@@ -1063,8 +1116,8 @@ function importBackup(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
   var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=="object"||(!d.fav&&!d.notes))throw 0;
     Object.keys(d.fav||{}).forEach(function(k){store.fav[k]=1});Object.keys(d.notes||{}).forEach(function(k){var n=d.notes[k];if(n&&typeof n==="object")store.notes[k]={memo:String(n.memo||"").slice(0,5000),checks:(n.checks||[]).slice(0,CHECKS.length).map(Boolean),updated:n.updated||""}});
-    Object.keys(d.hidden||{}).forEach(function(k){if(d.hidden[k]===1)store.hidden[k]=1});
-    save();buildTags();render();alert("백업을 불러왔어요.")}catch(err){alert("백업 파일 형식이 올바르지 않아요.")}e.target.value=""};r.readAsText(f);
+    Object.keys(d.hidden||{}).forEach(function(k){if(d.hidden[k]===1&&DATA.items.some(function(i){return i.id===k}))queueChange(k,true)});
+    save();buildTags();render();syncHidden();alert("백업을 불러왔어요.")}catch(err){alert("백업 파일 형식이 올바르지 않아요.")}e.target.value=""};r.readAsText(f);
 }
 
 function applyData(d){
@@ -1077,6 +1130,14 @@ function applyData(d){
 }
 if(location.hash==="#timeline"){st.view="timeline";$$(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.view==="timeline"))})}
 applyData(DATA);
+if(privateSync){
+  $("#syncState").textContent="숨김 목록 연결 중…";
+  syncHidden();
+  setInterval(function(){if(!document.hidden||Object.keys(pending).length)syncHidden()},4000);
+  window.addEventListener("focus",syncHidden);
+  window.addEventListener("online",syncHidden);
+  document.addEventListener("visibilitychange",syncHidden);
+}
 if(location.protocol!=="file:"&&window.fetch){
   fetch("./data.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items&&d.generated_at!==DATA.generated_at)applyData(d)}).catch(function(){});
 }
