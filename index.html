@@ -9,170 +9,748 @@
 <title>멍스쿨 공모전·연구사업 레이더</title>
 <style>
 :root{
-  --canvas:#EEF3F8; --card:#FFFFFF; --well:#F4F8FB; --track:#E3ECF4; --line:#D6E2EE;
-  --ink:#102030; --ink2:#43576B; --mute:#5A6F84;
-  --p1:#0284C7; --p1-ink:#0369A1; --p1-tint:#E0F2FE;
-  --p2:#0D9488; --p2-ink:#0F766E; --p2-tint:#CCFBF1;
-  --u-red-bg:#FEE2E2; --u-red:#B91C1C; --u-red-bar:#DC2626;
-  --u-orange-bg:#FFEDD5; --u-orange:#C2410C; --u-orange-bar:#EA580C;
-  --u-amber-bg:#FEF3C7; --u-amber:#92400E; --u-amber-bar:#D97706;
-  --u-cool-bg:#CCFBF1; --u-cool:#0F766E; --u-cool-bar:#0D9488;
-  --u-slate-bg:#E8EEF4; --u-slate:#475569; --u-slate-bar:#94A3B8;
-  --star:#0284C7; --shadow:0 1px 2px rgba(16,32,48,.05),0 6px 20px rgba(16,32,48,.06);
-  --focus:0 0 0 3px rgba(2,132,199,.35);
+  --canvas:#FFFFFF;
+  --bento:#F6F7F8;
+  --bento-border:#ECEEF1;
+  --surface:#FFFFFF;
+  --surface-border:#ECEEF1;
+  --ink:#111827;
+  --ink2:#475569;
+  --mute:#5B6B7F;
+  --act-bg:#111827;
+  --act-ink:#FFFFFF;
+  --sky:#0284C7;
+  --sky-ink:#0369A1;
+  --sky-tint:#F0F9FF;
+  --sky-line:#BAE6FD;
+  --teal-ink:#0F766E;
+  --teal-tint:#F0FDFA;
+  --teal-line:#CCFBF1;
+  --radar-ring:rgba(99,102,241,0.16);
+  --radar-ring-strong:rgba(99,102,241,0.24);
+  --u-red-bg:#FEF2F2; --u-red:#B91C1C; --u-red-bar:#DC2626;
+  --u-orange-bg:#FFF7ED; --u-orange:#C2410C; --u-orange-bar:#EA580C;
+  --u-amber-bg:#FFFBEB; --u-amber:#92400E; --u-amber-bar:#D97706;
+  --u-cool-bg:#F0F9FF; --u-cool:#0369A1; --u-cool-bar:#0284C7;
+  --u-slate-bg:#F1F5F9; --u-slate:#475569; --u-slate-bar:#94A3B8;
+  --star:#0284C7;
+  --shadow-float:0 2px 8px rgba(15,23,42,0.04),0 1px 2px rgba(15,23,42,0.03);
+  --shadow-hover:0 8px 24px rgba(15,23,42,0.07),0 2px 6px rgba(15,23,42,0.03);
+  --shadow-badge:0 6px 16px rgba(15,23,42,0.07),0 1px 3px rgba(15,23,42,0.04);
+  --focus:0 0 0 3px rgba(2,132,199,0.28);
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --canvas:#0F172A; --card:#1E293B; --well:#263449; --track:#172235; --line:#33435C;
-  --ink:#E6EEF7; --ink2:#B4C3D4; --mute:#94A6BA;
-  --p1:#38BDF8; --p1-ink:#7DD3FC; --p1-tint:#0C3550;
-  --p2:#2DD4BF; --p2-ink:#5EEAD4; --p2-tint:#0F3B3A;
-  --u-red-bg:#4A1D24; --u-red:#FCA5A5; --u-red-bar:#F87171;
-  --u-orange-bg:#4A2A16; --u-orange:#FDBA74; --u-orange-bar:#FB923C;
-  --u-amber-bg:#45351A; --u-amber:#FCD34D; --u-amber-bar:#FBBF24;
-  --u-cool-bg:#0F3B3A; --u-cool:#5EEAD4; --u-cool-bar:#2DD4BF;
-  --u-slate-bg:#2A3649; --u-slate:#CBD5E1; --u-slate-bar:#64748B;
-  --star:#38BDF8; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-  --focus:0 0 0 3px rgba(56,189,248,.45);
+  --canvas:#0B1120;
+  --bento:#131C2E;
+  --bento-border:#1E293B;
+  --surface:#1E293B;
+  --surface-border:#2B394F;
+  --ink:#F8FAFC;
+  --ink2:#CBD5E1;
+  --mute:#94A3B8;
+  --act-bg:#38BDF8;
+  --act-ink:#082F49;
+  --sky:#38BDF8;
+  --sky-ink:#7DD3FC;
+  --sky-tint:#0C2D48;
+  --sky-line:#1E4E75;
+  --teal-ink:#5EEAD4;
+  --teal-tint:#0F3538;
+  --teal-line:#1D5256;
+  --radar-ring:rgba(129,140,248,0.22);
+  --radar-ring-strong:rgba(129,140,248,0.34);
+  --u-red-bg:#3B1720; --u-red:#FCA5A5; --u-red-bar:#F87171;
+  --u-orange-bg:#3D2212; --u-orange:#FDBA74; --u-orange-bar:#FB923C;
+  --u-amber-bg:#3A2C14; --u-amber:#FCD34D; --u-amber-bar:#FBBF24;
+  --u-cool-bg:#0C2D48; --u-cool:#7DD3FC; --u-cool-bar:#38BDF8;
+  --u-slate-bg:#1E293B; --u-slate:#CBD5E1; --u-slate-bar:#64748B;
+  --star:#38BDF8;
+  --shadow-float:0 2px 10px rgba(0,0,0,0.28);
+  --shadow-hover:0 10px 28px rgba(0,0,0,0.4);
+  --shadow-badge:0 6px 18px rgba(0,0,0,0.38);
+  --focus:0 0 0 3px rgba(56,189,248,0.4);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--canvas);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
-a{color:var(--p1-ink)}
+body{
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  font-size:14.5px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s ease,color .2s ease;
+}
+a{color:var(--sky-ink)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:none;box-shadow:var(--focus);border-radius:10px}
-.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 68px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* header */
-.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.mark{width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;box-shadow:var(--shadow)}
-.mark svg{width:24px;height:24px;fill:var(--p1)}
-h1{font-size:21px;margin:0;letter-spacing:-.02em;line-height:1.25}
-.sub{margin:2px 0 0;color:var(--ink2);font-size:13px}
-.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.stamp{font-size:12.5px;color:var(--mute);padding:0 4px}
+/* Signal Bento Hero */
+.hero{
+  background:var(--bento);
+  border:1px solid var(--bento-border);
+  border-radius:20px;
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(300px,0.95fr);
+  align-items:stretch;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.hero-copy{
+  padding:28px 28px 26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+  min-width:0;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  align-self:flex-start;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  border-radius:999px;
+  padding:4px 12px 4px 9px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink2);
+  box-shadow:var(--shadow-float);
+}
+.eyebrow .pulse{
+  width:7px;height:7px;border-radius:999px;background:var(--sky);
+  box-shadow:0 0 0 3px var(--sky-tint);
+}
+.hero h1{
+  font-size:26px;
+  font-weight:800;
+  margin:8px 0 6px;
+  letter-spacing:-0.025em;
+  line-height:1.22;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.hero .sub{
+  margin:0;
+  color:var(--ink2);
+  font-size:14px;
+  line-height:1.55;
+  max-width:52ch;
+  word-break:keep-all;
+}
+.hero-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-top:4px;
+}
+.seg{
+  display:inline-flex;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  border-radius:999px;
+  padding:3px;
+  box-shadow:var(--shadow-float);
+}
+.seg button{
+  border:0;
+  background:transparent;
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  color:var(--ink2);
+  font-weight:650;
+  font-size:13px;
+  transition:background .15s,color .15s;
+}
+.seg button[aria-pressed="true"]{
+  background:var(--act-bg);
+  color:var(--act-ink);
+}
+.iconbtn{
+  height:36px;
+  width:36px;
+  border-radius:999px;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  cursor:pointer;
+  display:inline-grid;
+  place-items:center;
+  box-shadow:var(--shadow-float);
+  transition:border-color .15s,transform .15s;
+}
+.iconbtn:hover{border-color:var(--sky)}
+.iconbtn svg{width:17px;height:17px;fill:none;stroke:var(--ink2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stamp{font-size:12px;color:var(--mute)}
 .stamp b{color:var(--ink2);font-weight:600}
-.iconbtn{height:38px;min-width:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-grid;place-items:center;padding:0 10px}
-.iconbtn svg{width:18px;height:18px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pill{display:inline-flex;background:var(--track);border:1px solid var(--line);border-radius:999px;padding:3px}
-.pill button{border:0;background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink2);font-weight:600;font-size:13.5px}
-.pill button[aria-pressed="true"]{background:var(--card);color:var(--p1-ink);box-shadow:0 1px 3px rgba(16,32,48,.12)}
 
-/* filter bar */
-.filters{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:10px;margin-bottom:16px;box-shadow:var(--shadow)}
-.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.flabel{font-size:12px;font-weight:700;color:var(--mute);margin-right:2px;min-width:34px}
-.chip{border:1px solid var(--line);background:var(--well);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink2);white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--p1-tint);border-color:var(--p1);color:var(--p1-ink);font-weight:700}
-.chip.tag[aria-pressed="true"]{background:var(--p2-tint);border-color:var(--p2);color:var(--p2-ink)}
-.chip .n{font-size:11.5px;opacity:.75;margin-left:3px}
-.grow{flex:1}
-.search{flex:1 1 220px;min-width:180px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--well);padding:0 14px 0 36px;background-image:none;position:relative}
-.swrap{position:relative;flex:1 1 240px;display:flex}
-.swrap svg{position:absolute;left:12px;top:10px;width:17px;height:17px;stroke:var(--mute);fill:none;stroke-width:2}
-select{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--well);padding:0 12px;cursor:pointer}
-.ghost{height:34px;border-radius:999px;border:1px dashed var(--line);background:transparent;padding:0 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
-.count{font-size:13px;color:var(--mute);margin:0 4px 10px}
+/* Signal Radar Visual (Homage to Semiflat Signal top-left card) */
+.hero-radar{
+  position:relative;
+  min-height:218px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-left:1px solid var(--bento-border);
+  background:radial-gradient(circle at 50% 96%,rgba(99,102,241,0.05) 0%,transparent 70%);
+}
+.radar-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.radar-ring{
+  fill:none;
+  stroke:var(--radar-ring);
+  stroke-width:1.15;
+}
+.radar-ring.strong{stroke:var(--radar-ring-strong)}
+.radar-hub{
+  position:absolute;
+  left:50%;
+  bottom:20px;
+  transform:translateX(-50%);
+  width:56px;
+  height:56px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  box-shadow:0 0 0 6px rgba(255,255,255,0.55),var(--shadow-badge);
+  display:grid;
+  place-items:center;
+  z-index:2;
+}
+:root[data-theme="dark"] .radar-hub{
+  box-shadow:0 0 0 6px rgba(30,41,59,0.55),var(--shadow-badge);
+}
+.radar-hub svg{width:24px;height:24px;fill:var(--sky)}
+.orbit-node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:36px;
+  padding:0 11px 0 7px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  box-shadow:var(--shadow-badge);
+  cursor:pointer;
+  font-size:12px;
+  font-weight:650;
+  color:var(--ink);
+  white-space:nowrap;
+  z-index:3;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.orbit-node:hover{
+  transform:translate(-50%,calc(-50% - 2px));
+  border-color:var(--sky);
+  box-shadow:var(--shadow-hover);
+}
+.orbit-node .ico{
+  width:24px;height:24px;border-radius:999px;
+  background:var(--bento);
+  display:grid;place-items:center;
+  font-size:13px;line-height:1;
+}
+.orbit-node[data-active="true"]{
+  border-color:var(--sky);
+  background:var(--sky-tint);
+  color:var(--sky-ink);
+}
+.orbit-node.n1{left:22%;top:30%}
+.orbit-node.n2{left:50%;top:18%}
+.orbit-node.n3{left:78%;top:30%}
+.orbit-node.n4{left:25%;top:64%}
+.orbit-node.n5{left:75%;top:64%}
 
-/* cards */
+/* Filter Bento Bar */
+.filters{
+  background:var(--bento);
+  border:1px solid var(--bento-border);
+  border-radius:18px;
+  padding:14px 16px;
+  display:grid;
+  gap:10px;
+  margin-bottom:14px;
+}
+.frow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.flabel{font-size:11.5px;font-weight:700;color:var(--mute);margin-right:4px;min-width:30px;letter-spacing:.01em}
+.chip{
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:12.5px;
+  font-weight:550;
+  cursor:pointer;
+  color:var(--ink2);
+  white-space:nowrap;
+  box-shadow:var(--shadow-float);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.chip:hover{border-color:var(--sky);color:var(--ink)}
+.chip[aria-pressed="true"]{
+  background:var(--act-bg);
+  border-color:var(--act-bg);
+  color:var(--act-ink);
+  font-weight:700;
+}
+.chip.tag[aria-pressed="true"]{
+  background:var(--sky-tint);
+  border-color:var(--sky);
+  color:var(--sky-ink);
+  font-weight:700;
+}
+.chip .n{font-size:11px;opacity:.72;margin-left:4px;font-variant-numeric:tabular-nums}
+.swrap{position:relative;flex:1 1 240px;display:flex;min-width:180px}
+.swrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+.search{
+  width:100%;
+  height:36px;
+  border-radius:999px;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  padding:0 14px 0 36px;
+  font-size:13px;
+  box-shadow:var(--shadow-float);
+}
+.search::placeholder{color:var(--mute)}
+select{
+  height:36px;
+  border-radius:999px;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  padding:0 14px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+  box-shadow:var(--shadow-float);
+}
+.ghost{
+  height:34px;
+  border-radius:999px;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  padding:0 12px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink2);
+  cursor:pointer;
+  box-shadow:var(--shadow-float);
+}
+.ghost:hover{border-color:var(--sky);color:var(--sky-ink)}
+
+.meta-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:0 4px 12px;
+}
+.count{font-size:13px;color:var(--mute);margin:0;font-weight:500}
+.count b{color:var(--ink);font-weight:700}
+.clear-btn{
+  border:0;background:transparent;color:var(--sky-ink);
+  font-size:12.5px;font-weight:650;cursor:pointer;padding:2px 6px;border-radius:8px;
+}
+.clear-btn:hover{background:var(--sky-tint)}
+
+/* Bento Cards */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:16px 12px 48px}h1{font-size:18px}.tools{width:100%;justify-content:space-between}.stamp{flex-basis:100%}.flabel{min-width:100%}.swrap{flex-basis:100%}.ghost{flex:1}}
-.card{min-width:0;background:var(--track);border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow);display:flex;transition:transform .2s ease,box-shadow .2s ease}
-.card:hover{transform:translateY(-2px)}
-.cin{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:11px;width:100%;min-width:0;border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.card{
+  min-width:0;
+  background:var(--bento);
+  border:1px solid var(--bento-border);
+  border-radius:18px;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--sky) 35%,var(--bento-border));
+  box-shadow:var(--shadow-hover);
+}
 .chead{display:flex;gap:12px;align-items:flex-start}
-.date{flex:none;width:62px;border-radius:12px;padding:7px 4px 6px;text-align:center;background:var(--u-cool-bg);color:var(--u-cool);position:relative;overflow:hidden}
-.date::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--u-cool-bar)}
-.date .m{display:block;font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-top:2px}
-.date .d{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
-.date .dd{display:block;font-size:11.5px;font-weight:800;margin-top:2px}
-.u-red .date{background:var(--u-red-bg);color:var(--u-red)}.u-red .date::before{background:var(--u-red-bar)}
-.u-orange .date{background:var(--u-orange-bg);color:var(--u-orange)}.u-orange .date::before{background:var(--u-orange-bar)}
-.u-amber .date{background:var(--u-amber-bg);color:var(--u-amber)}.u-amber .date::before{background:var(--u-amber-bar)}
-.u-slate .date{background:var(--u-slate-bg);color:var(--u-slate)}.u-slate .date::before{background:var(--u-slate-bar)}
+.date{
+  flex:none;
+  width:60px;
+  border-radius:12px;
+  padding:8px 4px 6px;
+  text-align:center;
+  background:var(--u-cool-bg);
+  color:var(--u-cool);
+  position:relative;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--u-cool-bar) 18%,transparent);
+}
+.date::before{content:"";position:absolute;left:0;right:0;top:0;height:3.5px;background:var(--u-cool-bar)}
+.date .m{display:block;font-size:10.5px;font-weight:700;letter-spacing:.01em;margin-top:1px;opacity:.9}
+.date .d{display:block;font-size:19px;font-weight:800;line-height:1.15;letter-spacing:-0.03em;margin-top:1px}
+.date .dd{display:block;font-size:10.5px;font-weight:750;margin-top:2px}
+.u-red .date{background:var(--u-red-bg);color:var(--u-red);border-color:color-mix(in srgb,var(--u-red-bar) 22%,transparent)}.u-red .date::before{background:var(--u-red-bar)}
+.u-orange .date{background:var(--u-orange-bg);color:var(--u-orange);border-color:color-mix(in srgb,var(--u-orange-bar) 22%,transparent)}.u-orange .date::before{background:var(--u-orange-bar)}
+.u-amber .date{background:var(--u-amber-bg);color:var(--u-amber);border-color:color-mix(in srgb,var(--u-amber-bar) 22%,transparent)}.u-amber .date::before{background:var(--u-amber-bar)}
+.u-slate .date{background:var(--u-slate-bg);color:var(--u-slate);border-color:color-mix(in srgb,var(--u-slate-bar) 22%,transparent)}.u-slate .date::before{background:var(--u-slate-bar)}
 .ht{flex:1 1 0;min-width:0}
-.org{font-size:12.5px;color:var(--mute);margin:0 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ttl{font-size:16px;font-weight:750;margin:0;letter-spacing:-.015em;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere}
-.star{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--well);cursor:pointer;display:grid;place-items:center}
-.star svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linejoin:round}
-.star[aria-pressed="true"]{background:var(--p1-tint);border-color:var(--p1)}
+.org{font-size:12px;color:var(--mute);margin:0 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.ttl{font-size:15.5px;font-weight:750;margin:0;letter-spacing:-0.02em;line-height:1.36;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.star{
+  flex:none;
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  box-shadow:var(--shadow-float);
+  transition:border-color .15s,background .15s;
+}
+.star svg{width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:1.9;stroke-linejoin:round}
+.star[aria-pressed="true"]{background:var(--sky-tint);border-color:var(--sky)}
 .star[aria-pressed="true"] svg{fill:var(--star);stroke:var(--star)}
-.well{background:var(--well);border-radius:12px;padding:10px 12px;display:grid;gap:6px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.prize{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.prize .amt{color:var(--p1-ink)}
-.prize .aw{color:var(--p2-ink)}
-.prize .est{font-size:11px;font-weight:600;color:var(--mute)}
-.tip{overflow-wrap:anywhere;font-size:13px;color:var(--ink2);margin:0;line-height:1.5}
-.tip b{color:var(--p2-ink);font-weight:700;margin-right:4px}
-.meta{font-size:12px;color:var(--mute);margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.tchip{font-size:11.5px;border-radius:999px;padding:2px 9px;background:var(--p2-tint);color:var(--p2-ink);font-weight:600}
-.fit{font-size:11.5px;border-radius:999px;padding:2px 9px;background:var(--p1-tint);color:var(--p1-ink);font-weight:700}
-.stat{font-size:11.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--ink2);font-weight:600}
-.acts{display:flex;gap:8px;margin-top:auto}
-.btn{flex:1;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
-.btn.pri{background:var(--p1);border-color:var(--p1);color:#fff}
-:root[data-theme="dark"] .btn.pri{color:#06243A}
-.btn .prog{font-size:11.5px;color:var(--p2-ink);font-weight:700}
-.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:18px}
 
-/* timeline */
-.now{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.now h2,.month h2{font-size:14px;margin:0 6px 0 0}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:1100px){.tl{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.month{background:var(--track);border:1px solid var(--line);border-radius:18px;padding:5px;min-height:150px}
-.month{min-width:0}.month .mi{min-width:0;background:var(--card);border-radius:14px;padding:10px;height:100%;display:flex;flex-direction:column;gap:6px}
-.month header{display:flex;justify-content:space-between;align-items:baseline}
-.month .cnt{font-size:11.5px;color:var(--mute)}
-.month.zero .mi{background:var(--well)}
-.tlitem{display:flex;gap:6px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--well);border-radius:10px;padding:5px 8px;cursor:pointer;font-size:12.5px;line-height:1.35;color:var(--ink)}
-.tlitem:hover{border-color:var(--p1)}
-.dot{flex:none;width:8px;height:8px;border-radius:999px;margin-top:5px;background:var(--u-slate-bar)}
+/* Floating pure-white inner card */
+.float-box{
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  border-radius:12px;
+  padding:11px 13px;
+  display:grid;
+  gap:7px;
+  box-shadow:var(--shadow-float);
+}
+.prize{
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 8px;
+  align-items:center;
+}
+.prize .amt{color:var(--sky-ink);font-size:14px;font-weight:800;letter-spacing:-0.015em}
+.prize .aw{
+  font-size:11.5px;
+  font-weight:650;
+  color:var(--teal-ink);
+  background:var(--teal-tint);
+  border:1px solid var(--teal-line);
+  border-radius:999px;
+  padding:1px 8px;
+}
+.prize .est{font-size:11px;font-weight:600;color:var(--mute)}
+.prize-sub{font-size:12px;color:var(--mute);margin:0;line-height:1.45;word-break:keep-all}
+.tip{overflow-wrap:anywhere;font-size:12.5px;color:var(--ink2);margin:0;line-height:1.5;word-break:keep-all}
+.tip b{color:var(--teal-ink);font-weight:700;margin-right:5px}
+
+.meta{font-size:12px;color:var(--mute);margin:0;line-height:1.45;word-break:keep-all}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.stat{
+  font-size:11px;
+  border-radius:999px;
+  padding:2px 8px;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  color:var(--ink);
+  font-weight:700;
+}
+.fit{
+  font-size:11px;
+  border-radius:999px;
+  padding:2px 8px;
+  background:var(--sky-tint);
+  border:1px solid var(--sky-line);
+  color:var(--sky-ink);
+  font-weight:700;
+}
+.tchip{
+  font-size:11px;
+  border-radius:999px;
+  padding:2px 8px;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  color:var(--ink2);
+  font-weight:600;
+}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:2px}
+.btn{
+  flex:1;
+  height:36px;
+  border-radius:999px;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  cursor:pointer;
+  font-size:12.5px;
+  font-weight:650;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:var(--shadow-float);
+  transition:border-color .15s,background .15s,color .15s;
+}
+.btn:hover{border-color:var(--sky);color:var(--sky-ink)}
+.btn.pri{background:var(--act-bg);border-color:var(--act-bg);color:var(--act-ink);box-shadow:none}
+.btn.pri:hover{opacity:.9;color:var(--act-ink)}
+.btn .prog{font-size:11px;color:var(--teal-ink);font-weight:750}
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:52px 20px;
+  color:var(--mute);
+  background:var(--bento);
+  border:1px dashed var(--bento-border);
+  border-radius:18px;
+  font-size:14px;
+}
+
+/* Signal Floating-Pill Timeline View */
+.now{
+  background:var(--bento);
+  border:1px solid var(--bento-border);
+  border-radius:18px;
+  padding:14px 16px;
+  margin-bottom:14px;
+  display:grid;
+  gap:10px;
+}
+.now-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.now h2,.month h2{font-size:14px;font-weight:750;margin:0;letter-spacing:-0.015em;color:var(--ink)}
+.now-list{display:flex;flex-wrap:wrap;gap:8px}
+.now-list .tlitem{width:auto;max-width:100%}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.month{
+  min-width:0;
+  background:var(--bento);
+  border:1px solid var(--bento-border);
+  border-radius:18px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height:140px;
+}
+.month.zero{opacity:.68}
+.month header{display:flex;justify-content:space-between;align-items:center;padding:0 2px 2px}
+.month .cnt{
+  font-size:11px;
+  font-weight:700;
+  color:var(--mute);
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  border-radius:999px;
+  padding:1px 8px;
+}
+.tl-stack{display:flex;flex-direction:column;gap:7px}
+.tlitem{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  text-align:left;
+  width:100%;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  border-radius:12px;
+  padding:8px 11px;
+  cursor:pointer;
+  font-size:12.5px;
+  line-height:1.38;
+  color:var(--ink);
+  box-shadow:var(--shadow-float);
+  transition:border-color .15s,transform .15s,box-shadow .15s;
+}
+.tlitem:hover{
+  border-color:var(--sky);
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-hover);
+}
+.dot{flex:none;width:7px;height:7px;border-radius:999px;margin-top:5px;background:var(--u-slate-bar)}
 .dot.red{background:var(--u-red-bar)}.dot.orange{background:var(--u-orange-bar)}.dot.amber{background:var(--u-amber-bar)}.dot.cool{background:var(--u-cool-bar)}
+.tl-txt{flex:1 1 0;min-width:0;word-break:keep-all;overflow-wrap:anywhere;font-weight:550}
+.tl-prize{
+  flex:none;
+  font-size:11px;
+  font-weight:700;
+  color:var(--sky-ink);
+  background:var(--sky-tint);
+  border-radius:999px;
+  padding:1px 7px;
+  white-space:nowrap;
+}
 .tlitem .s{color:var(--star);font-size:11px}
 
-/* dialog */
-dialog{border:0;padding:0;border-radius:20px;background:var(--track);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 24px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(15,23,42,.45)}
-.dlg{background:var(--card);margin:5px;border-radius:16px;padding:18px;display:grid;gap:12px}
-.dlg h2{font-size:18px;margin:0;letter-spacing:-.015em;word-break:keep-all}
-.dlg dl{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;margin:0;font-size:13.5px}
-.dlg dt{color:var(--mute);font-weight:600}
-.dlg dd{margin:0;color:var(--ink2);word-break:break-all}
-.checks{display:grid;gap:6px;background:var(--well);border-radius:12px;padding:10px 12px}
-.checks label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
-.checks input{width:18px;height:18px;accent-color:var(--p2)}
-textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--line);background:var(--well);padding:10px 12px;resize:vertical}
-.drow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.saved{font-size:12px;color:var(--p2-ink);margin-right:auto;align-self:center}
-footer{margin-top:28px;font-size:12px;color:var(--mute);text-align:center;line-height:1.7}
-footer .src{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
-footer .src span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--card)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+/* Modal Dialog */
+dialog{
+  border:1px solid var(--bento-border);
+  padding:14px;
+  border-radius:20px;
+  background:var(--bento);
+  color:var(--ink);
+  width:min(640px,calc(100vw - 24px));
+  max-height:calc(100vh - 32px);
+  box-shadow:0 24px 60px rgba(15,23,42,0.22);
+}
+dialog::backdrop{background:rgba(15,23,42,0.45);backdrop-filter:blur(2px)}
+.dlg{display:grid;gap:12px}
+.dlg-card{
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:var(--shadow-float);
+  display:grid;
+  gap:10px;
+}
+.dlg h2{font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;word-break:keep-all;line-height:1.35}
+.dlg dl{display:grid;grid-template-columns:84px 1fr;gap:7px 12px;margin:0;font-size:13px}
+.dlg dt{color:var(--mute);font-weight:650}
+.dlg dd{margin:0;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere;line-height:1.5}
+.checks{
+  display:grid;
+  gap:8px;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  border-radius:14px;
+  padding:12px 14px;
+  box-shadow:var(--shadow-float);
+}
+.checks label{display:flex;gap:9px;align-items:center;font-size:13.5px;cursor:pointer;color:var(--ink);font-weight:550}
+.checks input{width:17px;height:17px;accent-color:var(--sky)}
+textarea{
+  width:100%;
+  min-height:104px;
+  border-radius:14px;
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  padding:12px 14px;
+  resize:vertical;
+  box-shadow:var(--shadow-float);
+  font-size:13.5px;
+}
+.drow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.saved{font-size:12px;color:var(--teal-ink);margin-right:auto;font-weight:600}
+
+footer{
+  margin-top:36px;
+  padding-top:20px;
+  border-top:1px solid var(--bento-border);
+  font-size:12px;
+  color:var(--mute);
+  text-align:center;
+  line-height:1.7;
+}
+footer .src{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+footer .src span{
+  border:1px solid var(--bento-border);
+  border-radius:999px;
+  padding:2px 10px;
+  background:var(--bento);
+  color:var(--ink2);
+  font-size:11.5px;
+}
+
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-radar{border-left:0;border-top:1px solid var(--bento-border);min-height:190px}
+}
+@media (max-width:700px){
+  .wrap{padding:14px 12px 52px}
+  .hero-copy{padding:18px 16px 16px;gap:12px}
+  .hero h1{font-size:20px}
+  .hero .sub{font-size:13px}
+  .hero-radar{min-height:176px}
+  .orbit-node{height:32px;padding:0 9px 0 6px;font-size:11.5px;gap:4px}
+  .orbit-node .ico{width:21px;height:21px;font-size:12px}
+  .orbit-node.n1{left:22%;top:28%}
+  .orbit-node.n2{left:50%;top:16%}
+  .orbit-node.n3{left:78%;top:28%}
+  .orbit-node.n4{left:23%;top:62%}
+  .orbit-node.n5{left:77%;top:62%}
+  .radar-hub{width:46px;height:46px;bottom:14px}
+  .radar-hub svg{width:20px;height:20px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .filters{padding:12px}
+  .flabel{min-width:100%}
+  .swrap{flex-basis:100%;min-width:0}
+  .ghost{flex:1}
+  .seg{width:100%}
+  .seg button{flex:1;padding:7px 10px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .card:hover,.tlitem:hover,.orbit-node:hover{transform:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="5.8" r="2.2"/><circle cx="14.5" cy="5.8" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c-3.2 0-6.2 3.6-6.2 6.2 0 1.9 1.5 2.8 3.1 2.8 1.3 0 2-.7 3.1-.7s1.8.7 3.1.7c1.6 0 3.1-.9 3.1-2.8C18.2 14.6 15.2 11 12 11z"/></svg></div>
+  <header class="hero">
+    <div class="hero-copy">
       <div>
+        <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>경기도동물교감복지교육연구회 · 매주 자동 갱신</span>
         <h1>멍스쿨 공모전·연구사업 레이더</h1>
-        <p class="sub">경기도동물교감복지교육연구회를 위한 교사·연구회 대상 공모전과 지원사업을 매주 모아요</p>
+        <p class="sub">육지거북 ‘오레오’·강아지 ‘보리’ 동물교감 수업과 연구회 활동에 바로 연결할 수 있는 교사·연구회 대상 공모전과 지원사업을 모아요.</p>
+      </div>
+      <div class="hero-bar">
+        <div class="seg" role="group" aria-label="보기 전환">
+          <button type="button" data-view="cards" aria-pressed="true">카드 보기</button>
+          <button type="button" data-view="timeline" aria-pressed="false">2027 연간 타임라인</button>
+        </div>
+        <button class="iconbtn" id="theme" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">
+          <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <span class="stamp">마지막 수집 <b id="stamp">-</b></span>
       </div>
     </div>
-    <div class="tools">
-      <span class="stamp">마지막 수집 <b id="stamp">-</b></span>
-      <button class="iconbtn" id="theme" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-      <div class="pill" role="group" aria-label="보기 전환">
-        <button type="button" data-view="cards" aria-pressed="true">카드 보기</button>
-        <button type="button" data-view="timeline" aria-pressed="false">2027 연간 타임라인</button>
+
+    <div class="hero-radar" aria-label="멍스쿨 주요 트랙 레이더">
+      <svg class="radar-svg" viewBox="0 0 460 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="rgFade" cx="50%" cy="88%" r="65%">
+            <stop offset="0%" stop-color="white" stop-opacity="1"/>
+            <stop offset="78%" stop-color="white" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="rmask"><rect width="460" height="220" fill="url(#rgFade)"/></mask>
+        </defs>
+        <g mask="url(#rmask)">
+          <circle class="radar-ring strong" cx="230" cy="184" r="56"/>
+          <circle class="radar-ring" cx="230" cy="184" r="92"/>
+          <circle class="radar-ring strong" cx="230" cy="184" r="128"/>
+          <circle class="radar-ring" cx="230" cy="184" r="164"/>
+          <circle class="radar-ring" cx="230" cy="184" r="200"/>
+        </g>
+      </svg>
+      <button type="button" class="orbit-node n1" data-quick-tag="육지거북" title="육지거북 관련 공고 필터"><span class="ico" aria-hidden="true">🐢</span><span>육지거북</span></button>
+      <button type="button" class="orbit-node n2" data-quick-sort="prize" title="상금·지원금 높은순 정렬"><span class="ico" aria-hidden="true">🏆</span><span>상금</span></button>
+      <button type="button" class="orbit-node n3" data-quick-tag="생태전환" title="생태전환 관련 공고 필터"><span class="ico" aria-hidden="true">🌿</span><span>생태</span></button>
+      <button type="button" class="orbit-node n4" data-quick-tag="강아지" title="강아지 관련 공고 필터"><span class="ico" aria-hidden="true">🐶</span><span>강아지</span></button>
+      <button type="button" class="orbit-node n5" data-quick-tag="지역학습·공유학교" title="교육청·지역학습 공고 필터"><span class="ico" aria-hidden="true">🏫</span><span>교육청</span></button>
+      <div class="radar-hub" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2.1"/><circle cx="9.5" cy="5.8" r="2.1"/><circle cx="14.5" cy="5.8" r="2.1"/><circle cx="18.5" cy="10" r="2.1"/><path d="M12 11.2c-3.1 0-6 3.5-6 6 0 1.8 1.4 2.7 3 2.7 1.3 0 2-.7 3-.7s1.7.7 3 .7c1.6 0 3-.9 3-2.7 0-2.5-2.9-6-6-6z"/></svg>
       </div>
     </div>
   </header>
@@ -193,14 +771,18 @@ footer .src span{border:1px solid var(--line);border-radius:999px;padding:1px 9p
         <option value="prize">상금·지원금 높은순</option>
         <option value="fit">적합도 높은순</option>
       </select>
-      <label class="swrap"><span class="sr">키워드 검색</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="q" type="search" placeholder="키워드 검색 (예: 거북, 교육청, 수업사례)"></label>
+      <label class="swrap"><span class="sr">키워드 검색</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="q" type="search" placeholder="키워드 검색 (예: 거북, 교육청, 수업사례, 지원금)"></label>
       <button class="ghost" type="button" id="exp">메모 백업 내보내기</button>
       <button class="ghost" type="button" id="impbtn">불러오기</button>
       <input type="file" id="imp" accept="application/json,.json" hidden>
     </div>
   </section>
 
-  <p class="count" id="count" aria-live="polite"></p>
+  <div class="meta-bar">
+    <p class="count" id="count" aria-live="polite"></p>
+    <button class="clear-btn" type="button" id="reset" hidden>필터 초기화</button>
+  </div>
+
   <main id="view"></main>
 
   <footer>
@@ -211,7 +793,7 @@ footer .src span{border:1px solid var(--line);border-radius:999px;padding:1px 9p
 
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
 
-<script id="initial-data" type="application/json">{"generated_at":"2026-12-20T16:18:13+09:00","url":"https://gwajo-glitch.github.io/animal-contest-radar/","title":"멍스쿨 공모전·연구사업 레이더","summary":{"total":21,"active":1,"upcoming":0,"next_year":20},"source_stats":{"apms":{"name":"동물사랑배움터 게시판(공지·배움학교·늘봄학교)","ok":true,"count":4,"ms":477},"apms_contest":{"name":"동물보호·복지 공모전 페이지","ok":true,"count":1,"ms":101},"keep":{"name":"국가환경교육센터 KEEP 공지","ok":true,"count":0,"ms":599},"wevity":{"name":"위비티 키워드(동물·반려·교사·교원·수업·생명존중)","ok":true,"count":3,"ms":16256},"contestkorea":{"name":"콘테스트코리아 키워드(동물·반려·교사·교원·수업)","ok":true,"count":0,"ms":17416},"gise":{"name":"경기도교육청미래과학교육원 대회자료실(교원 대상)","ok":true,"count":0,"ms":126},"seed":{"name":"연례 시드 DB(2026 마감 → 2027 대비)","ok":true,"count":20}},"items":[{"id":"wev-0304d20941","title":"제3.5회 올해의 미술 수업 공모전","org":"(주)해냄에듀","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112487","status":"active","deadline":"2026-12-30","dday":10,"urgency":"orange","expected_month":12,"verified":true,"target":"","prize_text":"","prize_amount_krw":0,"has_award":false,"tags":[],"fit_score":47,"strategy_tip":"오레오 초상화·출입증 만들기 같은 동물교감 미술 활동을 한 차시 수업사례로 다듬어 출품해 보세요.","source":"wevity","prize_estimate":false},{"id":"seed-goe-share","title":"경기공유학교 프로그램 운영 공모","org":"경기도교육청 · 교육지원청","category":"지역학습·공유학교","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":2,"last_period":"2026년 초 (예년 주기 추정)","verified":false,"target":"교원·지역 기관","prize_text":"강사 수당·운영비 지원","prize_amount_krw":1000000,"prize_estimate":true,"has_award":false,"tags":["강아지","지역학습·공유학교","연구·지원사업"],"fit_score":87,"strategy_tip":"2025 공유학교 운영 경험을 살려 ‘반려동물과 함께하는 화성 공유학교’ 강좌로 재신청하세요.","source":"seed"},{"id":"seed-goe-research-club","title":"교육연구회 운영 지원 공모 (교과·정책 연구회)","org":"경기도교육청","category":"연구·지원사업","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 2~3월 (예년 주기 추정)","verified":false,"target":"경기도 교원 연구회","prize_text":"연구회 운영비 지원","prize_amount_krw":3000000,"prize_estimate":true,"has_award":false,"tags":["동물복지 특화","지역학습·공유학교","연구·지원사업"],"fit_score":95,"strategy_tip":"멍스쿨 연간 계획(거북 교감·반려마루·사회정서 프로젝트)과 교사 연수 실적을 묶어 운영비 지원을 신청하세요.","source":"seed"},{"id":"seed-gise-local","title":"교원주도 지역학습 콘텐츠 개발단","org":"경기도교육청미래과학교육원","category":"연구·지원사업","url":"https://www.gise.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 상반기 모집 (예년 주기 추정)","verified":false,"target":"경기도 교원","prize_text":"개발 수당·위촉장 (공고문 확인)","prize_amount_krw":1000000,"prize_estimate":true,"has_award":false,"tags":["강아지","지역학습·공유학교","연구·지원사업"],"fit_score":94,"strategy_tip":"2026 ‘반려마루 화성’ 연계 콘텐츠 경험을 그대로 이어 화성 지역 동물보호 학습 콘텐츠 2기로 지원하세요.","source":"seed"},{"id":"seed-gg-banryeomaru","title":"경기 반려마루 화성 학교 연계 동물보호 교육·체험","org":"경기도 동물보호과 · 반려마루","category":"지역학습·공유학교","url":"https://www.gg.go.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 학기 중 상시·연초 신청 (예년 주기 추정)","verified":false,"target":"도내 학교 단체","prize_text":"체험·교육 무료 (공고문 확인)","prize_amount_krw":0,"has_award":false,"tags":["강아지","동물복지 특화","지역학습·공유학교"],"fit_score":85,"strategy_tip":"학기 초에 단체 체험을 예약해 지역학습 콘텐츠·공모전 결과물의 현장 사진 자료로 쓰세요.","source":"seed","prize_estimate":false},{"id":"seed-gie-teacher-research","title":"현장 교원 연구 지원 사업","org":"경기도교육연구원","category":"연구·지원사업","url":"https://www.gie.re.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"경기도 교원(개인·팀)","prize_text":"연구비 지원 (공고문 확인)","prize_amount_krw":2000000,"prize_estimate":true,"has_award":false,"tags":["사회정서·인성","지역학습·공유학교","연구·지원사업"],"fit_score":83,"strategy_tip":"‘교실 동물 교감이 초등 사회정서 역량에 미치는 효과’처럼 측정 가능한 연구 질문으로 지원하세요.","source":"seed"},{"id":"seed-apms-neulbom","title":"동물복지 늘봄학교 운영 학교 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=28","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2025-08-04 추가모집 공고 (본모집은 상반기)","verified":true,"target":"초등학교 늘봄 담당·교사","prize_text":"1~4차시 교재·교안·강사 지원","prize_amount_krw":0,"has_award":false,"tags":["강아지","동물복지 특화","연구·지원사업"],"fit_score":82,"strategy_tip":"늘봄 4차시 교재를 오레오 관찰·펫티켓 활동과 연결해 방과후 확장형 동물교감 프로그램으로 운영해 보세요.","source":"seed","prize_estimate":false},{"id":"seed-apms-policy","title":"동물복지 정책참여단 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=15","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026-03-13 공고 (2026-04-13 선정 발표)","verified":true,"target":"국민 누구나","prize_text":"활동 수당·위촉 (공고문 확인)","prize_amount_krw":0,"has_award":false,"tags":["동물복지 특화","연구·지원사업"],"fit_score":74,"strategy_tip":"학교 동물교감교육 현장 목소리를 정책 제안으로 연결할 수 있는 통로. 경기교육 정책제안 수상 경험을 살리세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"seed-gol-content","title":"경기온라인학교 학습 콘텐츠 공모","org":"경기도교육청 · 경기온라인학교","category":"연구·지원사업","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"경기도 교원","prize_text":"콘텐츠 개발비 지원 (공고문 확인)","prize_amount_krw":1500000,"prize_estimate":true,"has_award":false,"tags":["동물복지 특화","사회정서·인성","지역학습·공유학교","연구·지원사업"],"fit_score":86,"strategy_tip":"정책가 시나리오 작업을 바탕으로 ‘온라인 동물교감·생명존중’ 차시형 콘텐츠로 확장하세요.","source":"seed"},{"id":"seed-kfta-material","title":"전국 교육자료전","org":"한국교원단체총연합회 · 시도교육청","category":"수업사례·정책제안","url":"https://www.kfta.or.kr/","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 상반기 시도 예선 (예년 주기 추정)","verified":false,"target":"유·초·중등 교원(개인·팀)","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상(교육부장관상 등)","tags":["육지거북","강아지","연구·지원사업"],"fit_score":80,"strategy_tip":"간식·집·놀잇감 만들기 키트, 거북 관찰 학습지를 실물 교구 세트로 묶어 팀 출품하세요.","source":"seed","prize_estimate":false},{"id":"seed-keep-program","title":"우수환경교육프로그램 지정","org":"기후에너지환경부 · 국가환경교육센터(KEEP)","category":"생태전환","url":"https://www.keep.go.kr/front/bbs/1/main.html","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 상반기 신청 (12월 결과보고 공지 확인)","verified":false,"target":"환경교육 프로그램 운영 기관·학교","prize_text":"우수 프로그램 지정서 · 홍보 지원","prize_amount_krw":0,"has_award":true,"award_text":"우수환경교육프로그램 지정","tags":["동물복지 특화","사회정서·인성","생태전환","연구·지원사업"],"fit_score":72,"strategy_tip":"생물다양성·서식지 관점에서 거북 생태와 동물복지를 엮은 프로그램으로 구성하면 환경교육 지정 요건과 맞아요.","source":"seed","prize_estimate":false},{"id":"seed-goe-policy","title":"경기교육 정책제안 공모","org":"경기도교육청","category":"수업사례·정책제안","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":5,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"교직원·도민","prize_text":"교육감 표창 · 소정의 시상금","prize_amount_krw":500000,"prize_estimate":true,"has_award":true,"award_text":"경기도교육감 표창","tags":["동물복지 특화","사회정서·인성","지역학습·공유학교"],"fit_score":90,"strategy_tip":"수상 이력 트랙. ‘학급 반려동물(거북) 사육 가이드라인·안전 매뉴얼’처럼 도 단위 확산 가능한 제안으로 준비하세요.","source":"seed"},{"id":"seed-class-innovation","title":"수업혁신사례 연구대회","org":"교육부 · 경기도교육청","category":"수업사례·정책제안","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":5,"last_period":"2026년 상반기 공문 (예년 주기 추정)","verified":false,"target":"유·초·중등 교원","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상","tags":["육지거북","사회정서·인성","지역학습·공유학교"],"fit_score":84,"strategy_tip":"교과 성취기준과 연결된 동물교감 프로젝트 수업(과학·도덕·미술 융합)으로 수업 영상·성찰을 준비하세요.","source":"seed","prize_estimate":false},{"id":"seed-insung-research","title":"인성교육 실천사례 연구발표대회","org":"교육부 · 한국교원단체총연합회","category":"수업사례·정책제안","url":"https://www.kfta.or.kr/","status":"next_year","urgency":"slate","expected_month":6,"last_period":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"유·초·중등 교원","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상(교육부장관상 등)","tags":["육지거북","강아지","사회정서·인성"],"fit_score":89,"strategy_tip":"‘동물 돌봄 → 공감·책임감’ 사회정서 변화(사전·사후 설문)를 근거로 실천사례 보고서를 쓰세요.","source":"seed","prize_estimate":false},{"id":"seed-apms-school","title":"찾아가는 동물사랑배움학교 참여희망 학교 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=27","status":"next_year","urgency":"slate","expected_month":6,"last_period":"2026-06-23 공고","verified":true,"target":"초·중·고 학교(교사 신청)","prize_text":"전문강사 파견·교안 무상 지원","prize_amount_krw":0,"has_award":false,"tags":["동물복지 특화","지역학습·공유학교","연구·지원사업"],"fit_score":88,"strategy_tip":"외부 강사 수업을 연구회 공개수업·교사 연수 소재로 활용하고 교안·스크립트를 멍스쿨 자료로 재가공하세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"seed-apms-contest","title":"동물보호·복지 공모전 ‘함께해요, 동물과 행복한 세상’","org":"농림축산식품부 · 농림수산식품교육문화정보원(동물사랑배움터)","category":"동물복지 특화","url":"https://apms.epis.or.kr/home/kor/learn/contest/index.do?menuPos=21","status":"next_year","urgency":"slate","expected_month":8,"last_period":"2026-08-26 ~ 2026-09-15","verified":true,"target":"국민 누구나(학생·일반 부문, 교사 지도작 포함)","prize_text":"부문별 시상 · 농림축산식품부장관상 등","prize_amount_krw":1000000,"prize_estimate":true,"has_award":true,"award_text":"농림축산식품부장관상","tags":["육지거북","강아지","동물복지 특화"],"fit_score":98,"strategy_tip":"금·은상 이력 트랙. 2027은 ‘보리’에 이어 육지거북 ‘오레오’ 교감 이야기로 주제를 바꿔 차별화하세요.","source":"seed","live_sources":["apms_contest"]},{"id":"seed-apms-bestcase","title":"동물복지 우수사례 공모전 (동물사랑배움학교)","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"동물복지 특화","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=27","status":"next_year","urgency":"slate","expected_month":8,"last_period":"2026-08-25 공고 (9월 수상자 발표)","verified":true,"target":"동물사랑배움학교 운영 학교·교원","prize_text":"우수사례 시상 (공고문 확인)","prize_amount_krw":0,"has_award":true,"award_text":"우수사례 시상","tags":["육지거북","강아지","동물복지 특화","사회정서·인성"],"fit_score":96,"strategy_tip":"펫티켓·심장소리 듣기·거북 당번 수업을 학교 단위 ‘우수사례’ 1편으로 묶어 사진·학생 소감과 함께 제출하세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"seed-knue-class","title":"창의적 수업사례 공모전","org":"한국교원대학교 교육연구원","category":"수업사례·정책제안","url":"https://ier.knue.ac.kr/","status":"next_year","urgency":"slate","expected_month":9,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"전국 유·초·중등 교원","prize_text":"부문별 시상금 · 상장","prize_amount_krw":1000000,"prize_estimate":true,"has_award":true,"award_text":"한국교원대 총장상 등","tags":["육지거북","강아지","사회정서·인성"],"fit_score":92,"strategy_tip":"오레오 당번·관찰·초상화·출입증까지 이어지는 ‘파충류 교감수업’ 한 학기 흐름을 수업사례로 정리하세요.","source":"seed"},{"id":"seed-keep-bestcase","title":"기후·환경교육 우수사례 공모","org":"국가환경교육센터(KEEP)","category":"생태전환","url":"https://www.keep.go.kr/front/bbs/1/main.html","status":"next_year","urgency":"slate","expected_month":9,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"교원·환경교육 종사자","prize_text":"기관장상 · 시상금 (공고문 확인)","prize_amount_krw":500000,"prize_estimate":true,"has_award":true,"award_text":"기관장상","tags":["육지거북","생태전환"],"fit_score":70,"strategy_tip":"파충류 서식 환경·기후 변화와 동물의 삶을 연결한 생태전환 수업으로 출품하세요.","source":"seed"},{"id":"seed-goe-sel","title":"사회정서교육(마음건강) 우수사례 공모","org":"경기도교육청","category":"사회정서·인성","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":10,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"경기도 교원","prize_text":"교육감 표창 (공고문 확인)","prize_amount_krw":0,"has_award":true,"award_text":"경기도교육감 표창","tags":["육지거북","강아지","사회정서·인성","지역학습·공유학교"],"fit_score":91,"strategy_tip":"2026 ‘사회정서 연계 동물교감 프로젝트’를 정서 조절·관계 기술 성취와 연결해 사례 보고서로 제출하세요.","source":"seed","prize_estimate":false},{"id":"seed-goe-eco","title":"생태전환교육 우수사례 공모","org":"경기도교육청","category":"생태전환","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":10,"last_period":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"경기도 교원·학교","prize_text":"교육감 표창 (공고문 확인)","prize_amount_krw":0,"has_award":true,"award_text":"경기도교육감 표창","tags":["생태전환","지역학습·공유학교"],"fit_score":76,"strategy_tip":"반려마루 화성 탐방·유기동물 보호 활동을 ‘생명 공존’ 생태전환 사례로 정리하세요.","source":"seed","prize_estimate":false}]}</script>
+<script id="initial-data" type="application/json">{"generated_at":"2026-12-20T16:30:31+09:00","url":"https://gwajo-glitch.github.io/animal-contest-radar/","title":"멍스쿨 공모전·연구사업 레이더","summary":{"total":94,"active":8,"upcoming":10,"next_year":76},"source_stats":{"apms":{"name":"동물사랑배움터 게시판(공지·배움학교·늘봄학교)","ok":true,"count":4,"ms":484},"apms_contest":{"name":"동물보호·복지 공모전 페이지","ok":true,"count":1,"ms":112},"keep":{"name":"국가환경교육센터 KEEP 공지","ok":true,"count":0,"ms":546},"wevity":{"name":"위비티 키워드(동물·반려·교사·교원·수업·생명존중)","ok":true,"count":3,"ms":18343},"contestkorea":{"name":"콘테스트코리아 키워드(동물·반려·교사·교원·수업)","ok":true,"count":0,"ms":18782},"gise":{"name":"경기도교육청미래과학교육원 대회자료실(교원 대상)","ok":true,"count":0,"ms":148},"seed":{"name":"연례 시드 DB(2026 마감 → 2027 대비)","ok":true,"count":20},"discoveries":{"name":"헬륨 발굴 DB(5개 분야)","ok":true,"count":87}},"items":[{"id":"cp-kkot-life-care-2026","title":"우리 삶 속의 생명과 돌봄 이야기 공모전","org":"가톨릭꽃동네대학교 (후원: 교육부 · 충청북도 · 충북지역대학혁신지원센터)","category":"일반·콘텐츠 공모","url":"http://www.kkot.ac.kr/base/board/read?boardManagementNo=1261&boardNo=26640&menuLevel=3&menuNo=60","status":"active","start":"2026-11-23","deadline":"2026-12-22","dday":2,"urgency":"red","expected_month":12,"last_period":"2026-11-23 ~ 2026-12-22 (현재 접수중, 결과발표 2026-12-29)","period_text":"2026-11-23 ~ 2026-12-22 (현재 접수중, 결과발표 2026-12-29)","verified":true,"target":"대한민국 국민 누구나 (제한없음)","prize_text":"총 350만 원 상당 상품 (대상 1점 스마트워치, 우수상 5점 무선이어폰, 참가상 기프티콘)","prize_amount_krw":3500000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","강아지","생명존중","돌봄","수필·영상·그림","현재접수중"],"fit_score":95,"strategy_tip":"마감(12/22) D-2 초임박 공모전으로 형식·분량 제한 없이 만화·영상·수필·시·사진·그림 모두 가능합니다. 육지거북 '오레오'를 돌보며 배운 생명존중·자기돌봄 이야기나 강아지 '보리'와의 교감 에세이·짧은 숏폼으로 즉시 출품할 수 있습니다.","source":"콘테스트코리아 · 링커리어 · 가톨릭꽃동네대학교"},{"id":"eco_kengo_2027_support","title":"2027년도 민간환경단체 환경보전활동 지원사업 (커뮤니티 유형 포함)","org":"생태전환지원재단 (구 한국환경민간단체진흥회)","category":"생태·환경교육","url":"https://www.kengo.or.kr","status":"active","start":"2026-12-07","deadline":"2026-12-24","dday":4,"urgency":"red","expected_month":12,"last_period":"2026.12.07.(월) ~ 2026.12.24.(목) 18:00 (2027년도 사업 현재 접수중)","period_text":"2026.12.07.(월) ~ 2026.12.24.(목) 18:00 (2027년도 사업 현재 접수중)","verified":true,"target":"비영리민간단체·비영리법인·환경시민단체 협의체, 커뮤니티 유형은 학습모임·동아리 등 소규모 모임 가능","prize_text":"총 지원규모 3억 2,000만 원 / 커뮤니티 유형 모임당 300만 원 이내 (참고: 전략 최대 4,000만 원, 지역거점·연구조사정책 최대 2,000만 원)","prize_amount_krw":3000000,"prize_estimate":false,"has_award":false,"tags":["육지거북","동물복지 특화","생태전환","지역학습·공유학교","연구·지원사업"],"activity_tags":["생태전환","교사연구회","동물교감","육지거북","환경교육","활동비지원"],"fit_score":100,"strategy_tip":"마감(12/24)이 임박한 2027년 활동비 지원사업입니다. '멍스쿨'을 학습모임·동아리(커뮤니티 유형)로 신청해 육지거북 '오레오' 관찰과 반려동물 생태윤리·탄소중립을 결합한 초등 생태전환 수업 모델 운영비로 기획하면 적합합니다.","source":"생태전환지원재단 (kengo.or.kr)"},{"id":"cp-gimpo-pet-2026","title":"2026년 제2회 김포시 반려동물 사진·영상 콘테스트","org":"김포시 (가족문화과 반려문화팀)","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=110926","status":"active","start":"2026-09-03","deadline":"2026-12-30","dday":10,"urgency":"orange","expected_month":9,"last_period":"2026-09-03 ~ 2026-12-31 (사진 60건·영상 15건 선착순 마감 시까지 현재 접수중)","period_text":"2026-09-03 ~ 2026-12-31 (사진 60건·영상 15건 선착순 마감 시까지 현재 접수중)","verified":true,"target":"김포시민 한정 (영상 부문은 보호소 유기견·유기묘 입양 김포시민)","prize_text":"총 121만 원 상당 김포페이 (영상 최우수 25만·우수 20만·장려 15만, 사진 최우수 15만·우수 10만·장려 7만×2, 추첨 1만×22)","prize_amount_krw":1210000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화"],"activity_tags":["강아지","육지거북","반려동물","사진·숏폼","동물복지 특화","현재접수중"],"fit_score":34,"strategy_tip":"연구회 소속 교사 중 김포 거주·입양 가정이 있으면 연말(12/31) 선착순 마감 전 반려동물과의 일상 사진(보리/오레오) 또는 입양 후 긍정적 변화 숏폼으로 즉시 지원 가능합니다. 위비티 표기 오류(1등 250만 원)와 달리 실제 김포시 요강 기준 영상 최우수상은 25만 원입니다.","source":"위비티(wevity.com) · 김포시청","live_sources":["wevity","wevity"]},{"id":"wev-0304d20941","title":"제3.5회 올해의 미술 수업 공모전","org":"(주)해냄에듀","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112487","status":"active","deadline":"2026-12-30","dday":10,"urgency":"orange","expected_month":12,"verified":true,"target":"","prize_text":"","prize_amount_krw":0,"has_award":false,"tags":[],"fit_score":47,"strategy_tip":"오레오 초상화·출입증 만들기 같은 동물교감 미술 활동을 한 차시 수업사례로 다듬어 출품해 보세요.","source":"wevity","prize_estimate":false},{"id":"teacher-miraen-korean-2026","title":"2026 초등 국어 교과서 단원 설계 콘테스트","org":"㈜미래엔 (후원: 국정도서국어편찬위원회·한국초등국어교육연구소)","category":"수업사례·교육연구","url":"https://www.mirae-n.com","status":"active","start":"2026-09-01","deadline":"2026-12-31","dday":11,"urgency":"orange","expected_month":9,"last_period":"2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)","period_text":"2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)","verified":true,"target":"초등학교 교사 및 예비 초등학교 교사 (개인 또는 3명 이하 팀)","prize_text":"최우수상(1편) 500만 원+아이세움 도서 100권 학교 기증, 우수상(2편) 각 300만 원, 장려상(3편) 각 200만 원, 입선(5편) 각 100만 원 (총상금 1,900만 원)","prize_amount_krw":5000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성"],"activity_tags":["육지거북","강아지","사회정서·인성","수업사례·교육연구","현재접수중"],"fit_score":87,"strategy_tip":"2022 개정 국어과 성취기준을 골라 5차시 내외 단원을 설계·집필. 오레오(육지거북) 관찰일기·생명존중 그림책 토의·보리(강아지) 공감 글쓰기 흐름을 실제 교실 사례 기반 교과서 단원으로 구성해 2026-12-31 마감 전 즉시 출품하세요.","source":"미래엔 공식 홈페이지(mirae-n.com) · 공모전 포털(올콘·씽유·캠펑) 교차 확인"},{"id":"cp-sangha-photo-8","title":"제8회 상하사진전 (인물·동물·풍경)","org":"상하농원(유) (후원: 매일유업)","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112800","status":"active","start":"2026-12-01","deadline":"2027-03-31","dday":101,"urgency":"cool","expected_month":12,"last_period":"2026-12-01 ~ 2027-03-31 (현재 접수중, 2027년 4월 시상)","period_text":"2026-12-01 ~ 2027-03-31 (현재 접수중, 2027년 4월 시상)","verified":true,"target":"제한없음 (전 국민 누구나)","prize_text":"총상금 650만 원 + 숙박권 (대상 300만 원, 최우수 100만 원, 동물·풍경·인물 부문 우수 각 50만 원, 장려 10만 원×10명)","prize_amount_krw":6500000,"prize_estimate":false,"has_award":true,"tags":["동물복지 특화"],"activity_tags":["동물","사진","겨울·초봄","상하농원","현재접수중"],"fit_score":31,"strategy_tip":"현재 2027년 3월 31일까지 여유 있게 접수 중인 상금 650만 원 규모 사진전이며 '동물 부문'이 별도 운영됩니다. 단, 고창 상하농원 현장 촬영 사진이 필요하므로 겨울방학·초봄 현장 탐방(가족/교사연수) 시 촬영한 동물 교감·생태 사진으로 도전하세요.","source":"위비티(wevity.com) · 상하농원 공식 홈페이지"},{"id":"goe-epolicymarket-ongoing","title":"경기도교육청 정책구매제 상시제안 (e정책장터)","org":"경기도교육청 정책기획관","category":"정책·지원사업","url":"https://www.epolicymarket.goe.go.kr","status":"active","urgency":"cool","expected_month":1,"last_period":"연중 상시 접수 (e정책장터 온라인)","period_text":"연중 상시 접수 (e정책장터 온라인)","verified":true,"target":"학생, 학부모, 교직원, 경기도민 누구나 (개인 또는 팀)","prize_text":"금상 200만~400만 원, 은상 100만~200만 원, 동상 10만~50만 원 + 경기도교육감 상장 (창안등급별·예산 범위 내 지급)","prize_amount_krw":4000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"fit_score":82,"strategy_tip":"반려마루 화성 연계 동물교감·생명존중 교육 모델을 경기도 전역 학교·공유학교에 확산하는 정책 및 교육콘텐츠 제안서로 상시 등록 가능. 현장 실효성·지속가능성·예산 절감 근거를 '멍스쿨' 운영 사례(오레오·보리 수업 결과)로 뒷받침하면 유리함.","source":"e정책장터 공식 포털(2026-12-20 접속 확인) 및 경기도교육청 정책구매제 안내"},{"id":"gg-yesan-resident-budget","title":"경기도 주민참여예산 주민제안사업 (상시·집중접수)","org":"경기도청 예산담당관","category":"정책·지원사업","url":"https://www.gg.go.kr/yesan/","status":"active","start":"2026-02-04","urgency":"cool","expected_month":2,"last_period":"연중 상시 접수 (2026년 집중접수: 2026-02-04 ~ 2026-04-06, 2027년 반영분 마감 후 상시 전환)","period_text":"연중 상시 접수 (2026년 집중접수: 2026-02-04 ~ 2026-04-06, 2027년 반영분 마감 후 상시 전환)","verified":true,"target":"경기도민 누구나 (개인·단체)","prize_text":"최종 선정 시 10만 원 상당 시상금 + 우수 제안자 경기도지사 표창 (제안자 추첨 1만 원 모바일 상품권) ※ 실제 채택 사례로 '장애인 동물교감 및 생명존중 교육(2,000만 원)' 예산 편성","prize_amount_krw":100000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성","지역학습·공유학교","연구·지원사업"],"activity_tags":["강아지","육지거북","지역학습·공유학교","연구·지원사업"],"fit_score":100,"strategy_tip":"단기 상금뿐 아니라 2026년 '장애인 동물교감 및 생명존중 교육(2,000만 원)'처럼 실제 도 예산사업을 신설할 수 있는 핵심 통로. 2027년 2월 집중접수 전에 '화성·경기남부 초등학생·특수학급 연계 동물교감 생명존중 교육'을 도정참여형·민관협치형으로 준비하면 사업화 파급력이 큼.","source":"경기도 주민참여예산 공식 홈페이지(yesan.gg.go.kr, 2026-12-20 접속 확인)"},{"id":"cp-greenstage-play-2","title":"제2회 그린스테이지 희곡 공모전","org":"서강대학교 커뮤니케이션센터","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112620","status":"upcoming","start":"2027-03-02","deadline":"2027-03-31","dday":101,"urgency":"cool","expected_month":3,"last_period":"2027-03-02 09:00 ~ 2027-03-31 17:00 (접수예정)","period_text":"2027-03-02 09:00 ~ 2027-03-31 17:00 (접수예정)","verified":true,"target":"개인 작가 누구나 (신인·기성, 나이 제한 없음, 단독 집필)","prize_text":"그린스테이지 희곡상(1명) 단독 상금 400만 원","prize_amount_krw":4000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["육지거북","기후·환경","희곡·연극","생태전환","접수예정"],"fit_score":54,"strategy_tip":"2027년 3월 접수 시작 예정인 상금 400만 원 단독 시상 공모전입니다. 교실에 사는 육지거북 '오레오'를 화자·상징으로 삼아 기후위기와 생명 공존을 다루는 50분 내외 청소년극(지정 양식 30매)으로 집필하면 겨울방학 준비에 딱 맞습니다.","source":"위비티(wevity.com) · 서강대학교"},{"id":"gg-disability-animal-edu-2026","title":"경기도 장애인 동물교감 및 생명존중 교육 지원 사업 (보조사업자 공모)","org":"경기도청 동물복지과","category":"정책·지원사업","url":"https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=69911","status":"upcoming","urgency":"cool","expected_month":1,"last_period":"2026년 기준 1월 말 공개모집 → 3월 선정 → 4월~11월 운영 (2027년 초 유사 일정 예상)","period_text":"2026년 기준 1월 말 공개모집 → 3월 선정 → 4월~11월 운영 (2027년 초 유사 일정 예상)","verified":true,"target":"비영리법인·민간단체 등 전문 보조사업자 (1개 기관 선정, 도내 특수학교·일반학교 특수학급 방문 운영)","prize_text":"총 사업비 2,000만 원 (2026 도정참여형 주민참여예산, 전액 보조사업비)","prize_amount_krw":20000000,"prize_estimate":false,"has_award":false,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성","지역학습·공유학교","연구·지원사업"],"activity_tags":["강아지","육지거북","연구·지원사업"],"fit_score":100,"strategy_tip":"반려견 '보리' 및 소동물 교감 경험을 특수학급·통합교육 대상 생명존중 프로그램으로 확장하기에 가장 직접적인 사업. 수혜 대상(학교·특수학급) 신청 참여와 함께, 지역 비영리 교육단체와 컨소시엄을 구성해 강사·교육자료 개발로 공동 참여 가능.","source":"경기도 뉴스포털 공식 보도자료(2026-04-02, number=69911)"},{"id":"gg-wildlife-eco-edu-2026","title":"경기도 야생동물 생태보전학습 교육 운영 사업자 공모","org":"경기도청 동물복지과","category":"정책·지원사업","url":"https://www.gg.go.kr/bbs/boardView.do?bsIdx=469&bIdx=214237321&page=1&menuId=1547&bcIdx=601","status":"upcoming","start":"2026-01-05","urgency":"cool","expected_month":1,"last_period":"2026년 기준 2026-01-05 ~ 2026-01-23 (고시 제2026-5007호, 매년 1월 초 공모 예상)","period_text":"2026년 기준 2026-01-05 ~ 2026-01-23 (고시 제2026-5007호, 매년 1월 초 공모 예상)","verified":true,"target":"생태·동물 보전교육 기획 및 운영 역량을 갖춘 보조사업자 (평택·연천 야생동물구조관리센터 2개소 분산 운영)","prize_text":"총 사업비 1억 5,000만 원 (도비 100%, 230회×20명/회 운영 보조사업비)","prize_amount_krw":150000000,"prize_estimate":false,"has_award":false,"tags":["육지거북","동물복지 특화","생태전환","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","지역학습·공유학교","연구·지원사업"],"fit_score":100,"strategy_tip":"남부 거점이 화성 인근 평택시 진위면 야생동물구조관리센터임. 육지거북 '오레오' 등 파충류·생태보전 교육 콘텐츠를 보유한 점이 강점이며, 수탁기관 협력·강사 참여 또는 한울초 학급·연구회 단체 현장체험 연계 모두 검토할 수 있음.","source":"경기도청 공식 고시·공고(제2026-5007호, 2026-01-05 등록 확인)"},{"id":"goehs-osan-narae-gongu-2026","title":"화성오산교육지원청 오산나래 공유학교 프로그램 운영 기관(민간위탁) 공모","org":"경기도화성오산교육지원청","category":"정책·지원사업","url":"https://www.goehs.kr","status":"upcoming","urgency":"cool","expected_month":1,"last_period":"2026년 기준 1월 중순 공모 → 2월 선정 발표 (2027년 1월 공모 예상)","period_text":"2026년 기준 1월 중순 공모 → 2월 선정 발표 (2027년 1월 공모 예상)","verified":true,"target":"지역 유관기관, 대학, 비영리단체 등 프로그램 운영 역량 기관 (공유학교 연계)","prize_text":"총 사업비 1억 2,200만 원 (분야별 5개 기관 선정·위탁 운영, 기관당 평균 약 2,440만 원)","prize_amount_krw":122000000,"prize_estimate":false,"has_award":false,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["지역학습·공유학교","강아지","육지거북","연구·지원사업"],"fit_score":82,"strategy_tip":"화성오산교육지원청 관내 공유학교 민간위탁 정례 공모(매년 1월). '멍스쿨'의 동물교감·생태·인성 융합 커리큘럼을 지역 비영리단체·대학과 공동 제안하거나, 공유학교 강사·프로그램 개발 협력으로 확장하는 발판으로 적합함.","source":"화성오산교육지원청 공지사항 검색 및 요약 검증 (goehs.kr)"},{"id":"goe-teacher-research-province-2026","title":"경기도교육연구회 (도 단위 교육연구회·정책실행연구회) 지원사업","org":"경기도교육청","category":"정책·지원사업","url":"https://more.goe.go.kr/edup/index.do","status":"upcoming","urgency":"cool","expected_month":1,"last_period":"매년 1월 말 ~ 3월 초 공모 (연 1회 선정, 11월 경기교육연구 페스타 성과 공유)","period_text":"매년 1월 말 ~ 3월 초 공모 (연 1회 선정, 11월 경기교육연구 페스타 성과 공유)","verified":true,"target":"경기도 내 유·초·중·고·특수 교원 연구회 (도 단위, 재지정·신규·정책실행)","prize_text":"도 단위 연구회별 약 300만 원 운영·연구비 지원 (연도별 예산 계획 및 유형에 따라 변동 가능)","prize_amount_krw":3000000,"prize_estimate":false,"has_award":false,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"fit_score":82,"strategy_tip":"한울초 동물교감교육연구회('멍스쿨')가 가장 직접적으로 수령 가능한 정례 연구비 지원사업. '생태전환교육·인성·생명존중·공유학교 연계' 정책 키워드로 도 단위 신규 또는 정책실행연구회 트랙을 노리면 약 300만 원 규모 운영비와 경기교육연구 페스타 부스 발표 기회를 동시에 확보할 수 있음. (2026년 말 조례 개정으로 학교 간·지역 거점형 연구 지원 확대)","source":"경기교육모아(more.goe.go.kr) 및 경기도의회 교원 연구활동 지원 조례 자료"},{"id":"goe-teacher-research-local-2026","title":"경기도교육연구회 (지역 단위 교육연구회) 지원사업","org":"경기도교육청·화성오산교육지원청","category":"정책·지원사업","url":"https://more.goe.go.kr/edup/index.do","status":"upcoming","urgency":"cool","expected_month":2,"last_period":"매년 2월 ~ 3월 초 공모 (교육지원청별 운영계획 공고)","period_text":"매년 2월 ~ 3월 초 공모 (교육지원청별 운영계획 공고)","verified":true,"target":"화성·오산 관내 유·초·중·고·특수 교원 연구회","prize_text":"지역 단위 연구회별 약 150만 원 운영·연구비 지원 (연도별 예산 계획에 따라 변동 가능)","prize_amount_krw":1500000,"prize_estimate":false,"has_award":false,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"fit_score":82,"strategy_tip":"도 단위 연구회 진입이 부담되거나 인근 화성·오산 교사들과 협력 시작 단계라면 지역 단위 트랙이 진입 장벽이 낮고 안정적. 반려마루 화성 현장 답사·수업자료 인쇄·워크숍 비용으로 즉시 집행 가능함.","source":"경기교육모아(more.goe.go.kr) 및 경기도의회 교원 연구활동 지원 조례 자료"},{"id":"ggeea-climate-edu-grant-2026","title":"2026년 기후교육·체험 프로그램 지원사업","org":"(재)경기환경에너지진흥원·경기도환경교육센터","category":"정책·지원사업","url":"https://www.ggeec.or.kr/bbs/board.php?bo_table=notice&wr_id=77","status":"upcoming","urgency":"cool","expected_month":3,"last_period":"2026년 기준 2026년 3월 모집 공고 (사업기간 2026-03 ~ 2026-11)","period_text":"2026년 기준 2026년 3월 모집 공고 (사업기간 2026-03 ~ 2026-11)","verified":true,"target":"경기도 소재 비영리법인·민간단체, 협동조합 등","prize_text":"총 사업비 1억 원 / 10개 단체 차등 지원 (단체당 평균 약 1,000만 원)","prize_amount_krw":10000000,"prize_estimate":false,"has_award":false,"tags":["육지거북","생태전환","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","지역학습·공유학교","연구·지원사업"],"fit_score":76,"strategy_tip":"육지거북 '오레오' 생태·서식지 보전·기후위기 대응 체험 프로그램과 직결됨. 교원연구회 단독보다는 화성 지역 비영리 환경·교육단체나 협동조합과 공동 컨소시엄으로 제안해 초등학생 대상 학교·공유학교 연계 체험 프로그램으로 운영하면 선정 가능성이 높음.","source":"경기도환경교육센터 공식 공지사항(wr_id=77, 2026-03-17)"},{"id":"gg-banryeo-interaction-2026","title":"경기도 반려동물 교감 활동 프로그램 수행사업자 공모 (반려마루 화성 거점)","org":"경기도청 반려동물과 (반려마루2팀)","category":"정책·지원사업","url":"https://www.gg.go.kr","status":"upcoming","start":"2025-12-30","urgency":"cool","expected_month":12,"last_period":"전년도 공고 기준 2025-12-30 ~ 2026-01-20 (2027년도 공모 2026년 12월 말~2027년 1월 예상)","period_text":"전년도 공고 기준 2025-12-30 ~ 2026-01-20 (2027년도 공모 2026년 12월 말~2027년 1월 예상)","verified":true,"target":"반려동물 교감·생명존중 교육 운영 역량을 갖춘 기관·단체·법인 (학교·연구회 단독 지원 불가, 연계 협력 가능)","prize_text":"총 사업비 1억 원 (도비 100%, 연간 약 160회·회당 15명 내외 운영 위탁예산)","prize_amount_krw":100000000,"prize_estimate":false,"has_award":false,"tags":["강아지","동물복지 특화","사회정서·인성","지역학습·공유학교","연구·지원사업"],"activity_tags":["강아지","지역학습·공유학교","연구·지원사업"],"fit_score":100,"strategy_tip":"'멍스쿨'이 이미 연계 중인 반려마루 화성 거점 사업으로, 12월 말 공고 개시 가능성이 매우 높음. 학교 연구회 단독 응모가 어렵다면 지역 비영리 동물복지·교육단체와 컨소시엄/자문협약을 맺어 초등 교육과정·워크북 개발 및 강사 파견 역할로 참여하는 전략이 현실적임.","source":"경기도청 고시·공고 보도자료 (반려동물과 031-8030-4372, 경기저널 등 교차 검증)"},{"id":"teacher-korea-master-award-16","title":"제16회 대한민국 스승상 (후보자 추천)","org":"교육부 · 한국교직원공제회","category":"수업사례·교육연구","url":"https://www.ktcu.or.kr","status":"upcoming","start":"2025-12-22","urgency":"cool","expected_month":12,"last_period":"매년 12월 중순~익년 1월 중순 추천 접수 (제15회 기준 2025-12-22 시작, 국민추천 2026-01-15 마감, 5월 시상)","period_text":"매년 12월 중순~익년 1월 중순 추천 접수 (제15회 기준 2025-12-22 시작, 국민추천 2026-01-15 마감, 5월 시상)","verified":true,"target":"유·초·중·고·특수·대안·대학 교육경력 10년 이상 현직 교원 (기관장 또는 학생·학부모·동료 20인 이상 국민 추천)","prize_text":"대상(1명) 2,000만 원 및 훈·포장·상패, 부문별 수상자(초등 3명 등 총 10명) 각 1,000만 원 및 훈·포장·상패","prize_amount_krw":20000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성"],"activity_tags":["강아지","육지거북","사회정서·인성","동물복지","교사상"],"fit_score":98,"strategy_tip":"제16회 공고가 매년 12월 말~1월 초(www.대한민국스승상.kr 및 한국교직원공제회) 개시되는 최고 권위 교사상. 경력 10년 이상 충족 시 멍스쿨의 장기 생명존중·동물교감 교육 성과와 학부모·학생 20인 이상 국민추천서를 지금 준비하세요.","source":"교육부 · 한국교직원공제회(ktcu.or.kr) · 교육언론(제15회 공고·제16회 주기 확인)"},{"id":"goehs-hwaseong-dagachi-gongu-2026","title":"화성오산교육지원청 화성다가치 공유학교 공공위탁 운영 공모","org":"경기도화성오산교육지원청 지역교육과","category":"정책·지원사업","url":"https://www.goehs.kr/goehs/na/ntt/selectNttInfo.do?mi=17846&nttSn=1229764&bbsId=9826","status":"upcoming","urgency":"cool","expected_month":12,"last_period":"2026년 기준 2026-01-05 최종 선정 결과 발표 (차년도 공모 11~12월~1월 초 예상)","period_text":"2026년 기준 2026-01-05 최종 선정 결과 발표 (차년도 공모 11~12월~1월 초 예상)","verified":true,"target":"화성시 공공기관·대학·유관기관 및 연계 학교·연구회","prize_text":"공공위탁 사업비 지원 (개별 금액은 당해 연도 모집 공고문 기준)","prize_amount_krw":0,"prize_estimate":false,"has_award":false,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["지역학습·공유학교","강아지","육지거북","연구·지원사업"],"fit_score":82,"strategy_tip":"한울초 소속 지역 대표 공유학교 브랜드인 '화성다가치 공유학교'는 반려마루 화성(공공시설)·지역 대학과 연계한 '동물교감·생명존중 공유학교' 개설 제안에 최적임. 지역교육과 공고 시기를 12월~1월 초 집중 모니터링해야 함.","source":"화성오산교육지원청 공식 공지사항(nttSn=1229764, 2026-01-05)"},{"id":"awg-12","title":"2026 야생동물 사진 공모전","org":"강원 야생동물구조센터 (강원대학교 수의과대학)","category":"동물복지 특화","url":"https://wildlife.kangwon.ac.kr","status":"next_year","start":"2026-01-01","deadline":"2026-08-10","urgency":"slate","expected_month":1,"last_period":"2026-01-01 ~ 2026-08-10 (2027년 1월 차기 회차 공고 예정)","period_text":"2026-01-01 ~ 2026-08-10 (2027년 1월 차기 회차 공고 예정)","verified":true,"target":"야생동물을 사랑하는 누구나 (포유류·조류·어류·양서류·파충류·곤충류 자연 촬영 사진)","prize_text":"총상금 330만 원 (대상 100만 원, 최우수 50만 원, 우수 30만 원×4, 장려 10만 원×6 / 특별상 3점·아차상 10점 기념품)","prize_amount_krw":3300000,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","사회정서·인성"],"activity_tags":["육지거북","파충류","생명존중","동물복지 특화","사진"],"fit_score":44,"strategy_tip":"1월 초 가장 먼저 열리는 정례 야생동물 공모전입니다. 반려동물·가축은 제외되나 파충류·양서류가 공식 대상에 포함되므로, 야외 자연 서식지(남생이·도마뱀·개구리 등) 보호 관점의 사진으로 '오레오' 연계 파충류 생태교육 외연을 넓혀 보세요.","source":"강원 야생동물구조센터 / 더메이드"},{"id":"cp-ida-action-2026","title":"생명이다 행동 지원사업 2026","org":"환경과생명문화재단 이다","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=105125","status":"next_year","start":"2026-02-11","urgency":"slate","expected_month":2,"last_period":"2026-02-11 ~ 2026-03-10 (2027년판 2~3월 공고 예상)","period_text":"2026-02-11 ~ 2026-03-10 (2027년판 2~3월 공고 예상)","verified":true,"target":"생명권을 위해 행동하는 모든 개인 및 단체 (종교·정치 목적 제외)","prize_text":"사업별 활동비 최대 500만 원 지급 + 네트워킹·홍보 지원","prize_amount_krw":5000000,"prize_estimate":false,"has_award":false,"tags":["육지거북","강아지","동물복지 특화","생태전환","연구·지원사업"],"activity_tags":["육지거북","강아지","동물복지 특화","생태계보전","활동비지원","교사연구회"],"fit_score":100,"strategy_tip":"주제가 '생태계 보전, 비인간 동물과의 공존, 지역 기반 생명권'으로 연구회 방향과 완벽히 일치하며 곧 2027년 2~3월 공고가 열릴 최우선 타깃입니다. 비인간 동물('오레오'·'보리')과 초등학생의 공존 실천 프로젝트를 사업계획서로 지금부터 준비하세요.","source":"위비티(wevity.com) · 올콘 · 환경과생명문화재단 이다"},{"id":"cp-ida-publish-2026","title":"생명이다 출판 지원사업 2026","org":"환경과생명문화재단 이다","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=105431","status":"next_year","start":"2026-01-30","urgency":"slate","expected_month":2,"last_period":"2026-01-30 ~ 2026-06-30 (2027년판 1~2월 공고 예상)","period_text":"2026-01-30 ~ 2026-06-30 (2027년판 1~2월 공고 예상)","verified":true,"target":"제한없음 (미출간 완성 원고 보유 개인·단체·출판사)","prize_text":"출판사 부문 편당 최대 700만 원 / 개인·단체 부문 대상 500만 원, 우수상 300만 원, 장려상 100만 원","prize_amount_krw":7000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성","생태전환","연구·지원사업"],"activity_tags":["육지거북","강아지","그림책","수필·비문학","생명존중","동물복지 특화"],"fit_score":100,"strategy_tip":"그림책·수필·르포·인터뷰집 등 미출간 완성 원고 대상 고액 지원사업입니다. 2027년 1월 말 공고를 대비해 '교실의 느린 생명 오레오 관찰기' 그림책이나 '강아지 보리와 함께 배운 생명존중 교감 수업 에세이' 원고를 겨울방학 중 완성하면 대상(500만 원)에 직결됩니다.","source":"위비티(wevity.com) · 올콘 · 환경과생명문화재단 이다"},{"id":"seed-goe-share","title":"경기공유학교 프로그램 운영 공모","org":"경기도교육청 · 교육지원청","category":"지역학습·공유학교","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":2,"last_period":"2026년 초 (예년 주기 추정)","period_text":"2026년 초 (예년 주기 추정)","verified":false,"target":"교원·지역 기관","prize_text":"강사 수당·운영비 지원","prize_amount_krw":1000000,"prize_estimate":true,"has_award":false,"tags":["강아지","지역학습·공유학교","연구·지원사업"],"fit_score":87,"strategy_tip":"2025 공유학교 운영 경험을 살려 ‘반려동물과 함께하는 화성 공유학교’ 강좌로 재신청하세요.","source":"seed"},{"id":"eco_excellent_school","title":"2026년 환경교육 우수학교 지정","org":"기후에너지환경부 / 한국환경보전원","category":"생태·환경교육","url":"https://keep.go.kr","status":"next_year","start":"2026-03-30","urgency":"slate","expected_month":3,"last_period":"2026.03.30.(월) ~ 2026.04.30.(목) (연장 마감 기준)","period_text":"2026.03.30.(월) ~ 2026.04.30.(목) (연장 마감 기준)","verified":true,"target":"전국 초·중·고등학교 (학교 단위 응모, 지정기간 3년)","prize_text":"지정 첫해 포상금 1,000만 원, 지정서·현판 수여, 우수환경도서·교구 등 환경교육 교보재 지원","prize_amount_krw":10000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","사회정서·인성","생태전환","연구·지원사업"],"activity_tags":["육지거북","생태전환","환경교육","동물교감","학교단위","교보재지원"],"fit_score":100,"strategy_tip":"연구회 소속 교사의 학교 교육과정과 연계해 '오레오' 생태관찰 학습장과 강아지 생명존중 교감 프로그램을 학교 대표 생태전환 특색사업으로 패키징하면 1,000만 원 포상금 획득에 유리합니다.","source":"기후에너지환경부·국가기후에너지환경교육플랫폼 (keep.go.kr)"},{"id":"seed-goe-research-club","title":"교육연구회 운영 지원 공모 (교과·정책 연구회)","org":"경기도교육청","category":"연구·지원사업","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 2~3월 (예년 주기 추정)","period_text":"2026년 2~3월 (예년 주기 추정)","verified":false,"target":"경기도 교원 연구회","prize_text":"연구회 운영비 지원","prize_amount_krw":3000000,"prize_estimate":true,"has_award":false,"tags":["동물복지 특화","지역학습·공유학교","연구·지원사업"],"fit_score":95,"strategy_tip":"멍스쿨 연간 계획(거북 교감·반려마루·사회정서 프로젝트)과 교사 연수 실적을 묶어 운영비 지원을 신청하세요.","source":"seed"},{"id":"seed-gise-local","title":"교원주도 지역학습 콘텐츠 개발단","org":"경기도교육청미래과학교육원","category":"연구·지원사업","url":"https://www.gise.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 상반기 모집 (예년 주기 추정)","period_text":"2026년 상반기 모집 (예년 주기 추정)","verified":false,"target":"경기도 교원","prize_text":"개발 수당·위촉장 (공고문 확인)","prize_amount_krw":1000000,"prize_estimate":true,"has_award":false,"tags":["강아지","지역학습·공유학교","연구·지원사업"],"fit_score":94,"strategy_tip":"2026 ‘반려마루 화성’ 연계 콘텐츠 경험을 그대로 이어 화성 지역 동물보호 학습 콘텐츠 2기로 지원하세요.","source":"seed"},{"id":"seed-gg-banryeomaru","title":"경기 반려마루 화성 학교 연계 동물보호 교육·체험","org":"경기도 동물보호과 · 반려마루","category":"지역학습·공유학교","url":"https://www.gg.go.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 학기 중 상시·연초 신청 (예년 주기 추정)","period_text":"2026년 학기 중 상시·연초 신청 (예년 주기 추정)","verified":false,"target":"도내 학교 단체","prize_text":"체험·교육 무료 (공고문 확인)","prize_amount_krw":0,"has_award":false,"tags":["강아지","동물복지 특화","지역학습·공유학교"],"fit_score":85,"strategy_tip":"학기 초에 단체 체험을 예약해 지역학습 콘텐츠·공모전 결과물의 현장 사진 자료로 쓰세요.","source":"seed","prize_estimate":false},{"id":"seed-gie-teacher-research","title":"현장 교원 연구 지원 사업","org":"경기도교육연구원","category":"연구·지원사업","url":"https://www.gie.re.kr/","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026년 상반기 (예년 주기 추정)","period_text":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"경기도 교원(개인·팀)","prize_text":"연구비 지원 (공고문 확인)","prize_amount_krw":2000000,"prize_estimate":true,"has_award":false,"tags":["사회정서·인성","지역학습·공유학교","연구·지원사업"],"fit_score":83,"strategy_tip":"‘교실 동물 교감이 초등 사회정서 역량에 미치는 효과’처럼 측정 가능한 연구 질문으로 지원하세요.","source":"seed"},{"id":"seed-apms-neulbom","title":"동물복지 늘봄학교 운영 학교 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=28","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2025-08-04 추가모집 공고 (본모집은 상반기)","period_text":"2025-08-04 추가모집 공고 (본모집은 상반기)","verified":true,"target":"초등학교 늘봄 담당·교사","prize_text":"1~4차시 교재·교안·강사 지원","prize_amount_krw":0,"has_award":false,"tags":["강아지","동물복지 특화","연구·지원사업"],"fit_score":82,"strategy_tip":"늘봄 4차시 교재를 오레오 관찰·펫티켓 활동과 연결해 방과후 확장형 동물교감 프로그램으로 운영해 보세요.","source":"seed","prize_estimate":false},{"id":"seed-apms-policy","title":"동물복지 정책참여단 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=15","status":"next_year","urgency":"slate","expected_month":3,"last_period":"2026-03-13 공고 (2026-04-13 선정 발표)","period_text":"2026-03-13 공고 (2026-04-13 선정 발표)","verified":true,"target":"국민 누구나","prize_text":"활동 수당·위촉 (공고문 확인)","prize_amount_krw":0,"has_award":false,"tags":["동물복지 특화","연구·지원사업"],"fit_score":74,"strategy_tip":"학교 동물교감교육 현장 목소리를 정책 제안으로 연결할 수 있는 통로. 경기교육 정책제안 수상 경험을 살리세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"eco_mabik_ai_storybook","title":"2026 AI 해양 동화책 공모전 (일반부)","org":"국립해양생물자원관","category":"생태·환경교육","url":"https://mabik.spectory.net/story","status":"next_year","start":"2026-03-25","urgency":"slate","expected_month":3,"last_period":"2026.03.25.(수) ~ 2026.04.29.(수)","period_text":"2026.03.25.(수) ~ 2026.04.29.(수)","verified":true,"target":"학생부·일반부 (초등학생 대상 창작 동화, 스토리 직접 창작·그림 생성형 AI 필수)","prize_text":"총상금 1,000만 원 / 대상(학생부·일반부 각 1점) 해양수산부장관상 및 각 200만 원, 최우수상 각 100만 원, 우수상 각 50만 원","prize_amount_krw":2000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["AI창작","동화책","생물다양성","육지거북","초등수업","장관상"],"fit_score":54,"strategy_tip":"육지거북 '오레오'가 바다거북·해양보호생물 친구를 만나 미세플라스틱과 기후위기를 함께 배우는 20~22쪽 그림동화로 구성하면 초등 교육적 완성도와 AI 삽화 매력을 동시에 살릴 수 있습니다.","source":"국립해양생물자원관 (mabik.spectory.net/story)"},{"id":"teacher-kyobo-edu-award-28","title":"제28회 교보교육대상 (참사람육성·창의인재육성·미래혁신 부문)","org":"교보교육재단","category":"수업사례·교육연구","url":"https://www.kbedu.or.kr","status":"next_year","start":"2026-05-31","urgency":"slate","expected_month":4,"last_period":"제28회 2026-05-31 후보자 접수 마감, 2026-11-25 시상식 완료 (매년 상반기 공모)","period_text":"제28회 2026-05-31 후보자 접수 마감, 2026-11-25 시상식 완료 (매년 상반기 공모)","verified":true,"target":"참사람육성·창의인재육성 부문 개인(교사·교육자), 평생교육·미래혁신 부문 개인 또는 단체","prize_text":"부문별 대상(총 4개 부문) 각 3,000만 원 및 상패 (총상금 1억 2,000만 원)","prize_amount_krw":30000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성"],"activity_tags":["육지거북","강아지","사회정서·인성","생명존중","교사상"],"fit_score":98,"strategy_tip":"‘타인·공동체·자연과 더불어 살아가는 참사람’ 철학이 오레오·보리 동물교감 프로젝트와 완벽히 부합. 2027년 상반기(5월 마감 전) 연구회 차원의 장기 기록과 학생·학부모 변화 데이터를 공적조서로 정리해 참사람육성 또는 미래혁신 부문에 도전하세요.","source":"교보교육재단 공식 홈페이지(kbedu.or.kr) · 언론 보도 확인"},{"id":"seed-gol-content","title":"경기온라인학교 학습 콘텐츠 공모","org":"경기도교육청 · 경기온라인학교","category":"연구·지원사업","url":"https://online.goe.go.kr/goe/posts/Qm9hcmRQb3N0OjAxOWY0YThkLTg0NjAtNzIwYS1iYzI4LTNmNzBlZDA4ZjMwNw%3D%3D","status":"next_year","start":"2026-07-20","deadline":"2026-08-21","urgency":"slate","expected_month":4,"last_period":"2026-07-20 ~ 2026-08-21 (공고 7/15, 1차 심사 8/26, 결과 발표 10월)","period_text":"2026-07-20 ~ 2026-08-21 (공고 7/15, 1차 심사 8/26, 결과 발표 10월)","verified":true,"target":"경기도 관내 교원 (개인 또는 2~3인 팀, 입상 시 영상 제작 참여 가능자)","prize_text":"금상 200만~400만 원, 은상 100만~200만 원, 동상 10만~50만 원 + 경기도교육감 상장 (입상 시 전체 시나리오·출연 등 콘텐츠 제작 참여 수당 별도 지급)","prize_amount_krw":4000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"fit_score":86,"strategy_tip":"비교과·인성·생태 영역 10~15차시 기획안 + 3차시 시나리오 제출 형식이라 '오레오와 보리가 들려주는 생명존중·동물교감 학교' 같은 브이로그·실습형 시리즈로 압도적 차별화 가능. 상금(최대 400만 원)+교육감상+이듬해 제작 참여 수당까지 3중 보상이 있는 2027년 최우선 타깃 공모전!","source":"seed","live_sources":["경기온라인학교 공식 공지 및 첨부 운영계획 PDF(1~15p 직접 확인)"]},{"id":"teacher-kotrf-research-club-2026","title":"2026년 교사 교과서연구회 지원 사업","org":"한국교과서연구재단","category":"수업사례·교육연구","url":"https://www.kotrf.re.kr","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 4월 공모·선정, 2026-12-17 성과포럼 및 우수연구회 시상 완료","period_text":"2026년 4월 공모·선정, 2026-12-17 성과포럼 및 우수연구회 시상 완료","verified":true,"target":"전국 초·중등 현장 교사 연구회 (2026년 68팀 응모 중 24팀 선정)","prize_text":"연구비 지원: 아름드리연구회 400만 원, 줄기연구회 350만 원, 새싹연구회 300만 원 (총 1억 8,000만 원 재원)","prize_amount_krw":4000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성","연구·지원사업"],"activity_tags":["육지거북","강아지","사회정서·인성","연구비지원"],"fit_score":84,"strategy_tip":"멍스쿨 연구회 이름으로 2027년 4월 지원하기에 최적화된 연구비 트랙. 초등 과학·도덕·국어 교과서 성취기준과 동물교감(생명존중·생태)을 재구성한 교수·학습자료 개발 계획서로 아름드리(400만 원) 또는 새싹(300만 원) 유형에 응모하세요.","source":"한국교과서연구재단(kotrf.re.kr) · 에듀프레스·아이뉴스24 확인"},{"id":"teacher-moe-arts-research-club-2026","title":"2026년 학교예술교육 교사연구회 공모","org":"교육부 · 17개 시·도교육청","category":"수업사례·교육연구","url":"https://www.moe.go.kr","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 ~05-18 공모 접수 마감, 6~12월 연구활동 및 11~12월 우수팀 시상","period_text":"2026년 ~05-18 공모 접수 마감, 6~12월 연구활동 및 11~12월 우수팀 시상","verified":true,"target":"전국 초·중등 교사 연합팀 (2개 이상 서로 다른 시·도교육청 소속 교사 포함 필수, 휴직 교사 제외)","prize_text":"연구회당 연구비 300만 원 지원(전국 12팀 내외) 및 우수 연구회 교육부장관상(2점)","prize_amount_krw":3000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성","연구·지원사업"],"activity_tags":["육지거북","강아지","사회정서·인성","연구비지원"],"fit_score":84,"strategy_tip":"타 시·도 교사와 연합팀을 꾸리면 지원 가능. ‘동물교감 × 생태미술·그림책·동물 노래·연극’ 융합 예술교육 수업자료를 기획해 2027년 4~5월 공고 시 응모하세요.","source":"교육부 공식 보도자료(moe.go.kr) · 대한민국 정책브리핑(korea.kr) 확인"},{"id":"gg-regulation-idea-2026","title":"2026년 경기도 민생규제 개선 아이디어 공모전","org":"경기도청 규제개혁과","category":"정책·지원사업","url":"https://www.gg.go.kr/gongmo/bbs/boardView.do?bsIdx=923&bIdx=110895736&menuId=4433","status":"next_year","start":"2026-04-29","deadline":"2026-05-31","urgency":"slate","expected_month":4,"last_period":"2026-04-29 ~ 2026-05-31 (기간 연장 마감)","period_text":"2026-04-29 ~ 2026-05-31 (기간 연장 마감)","verified":true,"target":"경기도민 누구나","prize_text":"총 상금 300만 원 (최우수 3건 각 50만 원, 우수 3건 각 30만 원, 장려 3건 각 20만 원)","prize_amount_krw":500000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["강아지","육지거북","지역학습·공유학교","연구·지원사업"],"fit_score":82,"strategy_tip":"학교 내 교육용 반려·생태동물 사육 및 외부 동물교감 체험학습 운영 시 겪는 불합리한 절차·안전·행정 규제 개선안을 간결하게 정리해 응모 가능. 작성 분량 대비 ROI가 좋은 소규모 정례 정책공모.","source":"경기도 통합공모 공식 게시판(bsIdx=923, bIdx=110895736)"},{"id":"seed-kfta-material","title":"전국 교육자료전","org":"한국교원단체총연합회 · 시도교육청","category":"수업사례·정책제안","url":"https://www.kfta.or.kr/","status":"next_year","urgency":"slate","expected_month":4,"last_period":"시·도 제작계획서 전년도 12월~4월, 본선 설명서 7월, 본선 심사 10월, 11~12월 최종 시상 (제57회 2026년 완료)","period_text":"시·도 제작계획서 전년도 12월~4월, 본선 설명서 7월, 본선 심사 10월, 11~12월 최종 시상 (제57회 2026년 완료)","verified":true,"target":"전국 유·초·중등 현직 교원 (개인 또는 공동연구팀, 시·도 1등급 입상작 본선 출품)","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상(교육부장관상 등)","tags":["육지거북","강아지","연구·지원사업"],"activity_tags":["육지거북","강아지","실물교구","연구실적평정점"],"fit_score":80,"strategy_tip":"2027년(제58회) 시·도 제작계획서 접수가 전년도 12월~4월에 시작되므로 지금 기획 타이밍! ‘반려동물 펫티켓 보드게임·오레오 생태관찰 키트·감정카드’ 실물 교구 세트로 팀 출품을 검토하세요.","source":"seed","live_sources":["한국교총(kfta.or.kr) · 한국교육신문·시도교총 요강 확인"],"prize_estimate":false},{"id":"seed-keep-program","title":"우수환경교육프로그램 지정","org":"기후에너지환경부 · 국가환경교육센터(KEEP)","category":"생태전환","url":"https://www.keep.go.kr/front/bbs/1/main.html","status":"next_year","urgency":"slate","expected_month":4,"last_period":"2026년 상반기 신청 (12월 결과보고 공지 확인)","period_text":"2026년 상반기 신청 (12월 결과보고 공지 확인)","verified":false,"target":"환경교육 프로그램 운영 기관·학교","prize_text":"우수 프로그램 지정서 · 홍보 지원","prize_amount_krw":0,"has_award":true,"award_text":"우수환경교육프로그램 지정","tags":["동물복지 특화","사회정서·인성","생태전환","연구·지원사업"],"fit_score":72,"strategy_tip":"생물다양성·서식지 관점에서 거북 생태와 동물복지를 엮은 프로그램으로 구성하면 환경교육 지정 요건과 맞아요.","source":"seed","prize_estimate":false},{"id":"eco_nsm_ai_teacher_group","title":"2026년 과학관 인공지능(AI) 교육 교사연구회","org":"국립중앙과학관","category":"생태·환경교육","url":"https://www.science.go.kr","status":"next_year","start":"2026-04-01","urgency":"slate","expected_month":4,"last_period":"2026.04.01.(수) ~ 2026.04.20.(월) (연구기간: 승인일~11.30.)","period_text":"2026.04.01.(수) ~ 2026.04.20.(월) (연구기간: 승인일~11.30.)","verified":true,"target":"국내 재직 초·중등 교원 (파견교사 제외, 연구진 10인 이내 자율 구성)","prize_text":"총 5~6팀 선정, 연구회별 연구지원금 최대 400만 원","prize_amount_krw":4000000,"prize_estimate":false,"has_award":false,"tags":["생태전환","연구·지원사업"],"activity_tags":["교사연구회","AI교육","과학수업","자연관찰","생태전환","연구비지원"],"fit_score":52,"strategy_tip":"국립중앙과학관 자연사관/생물 전시물과 '오레오'·생명존중 교실 관찰 데이터를 AI 분류·행동 분석 수업 자료로 연결해 신청하면 연구회 운영비 최대 400만 원을 확보할 수 있습니다.","source":"국립중앙과학관 (science.go.kr)"},{"id":"awg-06","title":"제11회 국립생태원 생태문학 공모전","org":"기후에너지환경부 / 국립생태원(NIE)","category":"동물복지 특화","url":"https://www.nie.re.kr","status":"next_year","start":"2026-05-01","deadline":"2026-08-14","urgency":"slate","expected_month":5,"last_period":"2026-05-01 ~ 2026-08-14 (매년 5~8월 정례 개최)","period_text":"2026-05-01 ~ 2026-08-14 (매년 5~8월 정례 개최)","verified":true,"target":"전 국민 (일반부문: 교사·성인 참가 가능 / 초등부문 별도)","prize_text":"총상금 1,000만 원 (일반부문 대상 200만 원·장관상, 최우수 100만 원×2, 우수 50만 원×3, 장려 30만 원×6 / 초등부문 대상 50만 원 등 총 28명)","prize_amount_krw":10000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성","생태전환"],"activity_tags":["육지거북","강아지","생명존중","동화·문학","장관상","동물교감","생태전환","생태문학","동시"],"fit_score":100,"strategy_tip":"동식물과 인간의 공존·생명의 소중함을 주제로 동화·문학 작품을 모집합니다. 초등학생과 함께 겪은 '오레오'와 '보리'의 실제 에피소드를 동화/스토리텔링으로 각색하면 교사(일반부)와 학생(초등부) 동시 도전도 가능합니다.","source":"국립생태원 / 지콘테스트 / 충북대학교","live_sources":["국립생태원 (nie.re.kr)"]},{"id":"eco_keep_school_env_research","title":"2026년 제2회 학교 환경교육 연구대회","org":"교육부 / 한국환경보전원·(사)한국환경교육학회","category":"생태·환경교육","url":"https://keep.go.kr","status":"next_year","start":"2026-05-04","urgency":"slate","expected_month":5,"last_period":"신청서 2026.05.04.(월)~05.29.(금) / 보고서 2026.08.03.(월)~08.28.(금) (시상식 2026.12.03.)","period_text":"신청서 2026.05.04.(월)~05.29.(금) / 보고서 2026.08.03.(월)~08.28.(금) (시상식 2026.12.03.)","verified":true,"target":"전국 유·초·중·고등학교 교원 (개인연구 및 기관연구)","prize_text":"총 60건 시상 / 교육부장관상 10건, 한국환경보전원장상 20건, 한국환경교육학회장상 30건 (별도 현금 상금 미확인, 우수사례집 제작·전국 확산)","prize_amount_krw":0,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","생태전환","연구·지원사업"],"activity_tags":["육지거북","동물교감","생태전환","환경교육","교원연구대회","장관상"],"fit_score":92,"strategy_tip":"현금 상금은 미확인이나 교육부 주최 대표 생태전환 교원 연구대회입니다. 육지거북 '오레오' 교실 돌봄과 반려동물 생태윤리를 2022 개정 교육과정과 연결한 실행연구 보고서로 반드시 대비하세요.","source":"국가기후에너지환경교육플랫폼 (keep.go.kr)"},{"id":"seed-goe-policy","title":"경기교육 정책제안 공모","org":"경기도교육청","category":"수업사례·정책제안","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":5,"last_period":"2026년 상반기 (예년 주기 추정)","period_text":"2026년 상반기 (예년 주기 추정)","verified":false,"target":"교직원·도민","prize_text":"교육감 표창 · 소정의 시상금","prize_amount_krw":500000,"prize_estimate":true,"has_award":true,"award_text":"경기도교육감 표창","tags":["동물복지 특화","사회정서·인성","지역학습·공유학교"],"fit_score":90,"strategy_tip":"수상 이력 트랙. ‘학급 반려동물(거북) 사육 가이드라인·안전 매뉴얼’처럼 도 단위 확산 가능한 제안으로 준비하세요.","source":"seed"},{"id":"seed-class-innovation","title":"수업혁신사례 연구대회","org":"교육부 · 경기도교육청","category":"수업사례·정책제안","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":5,"last_period":"매년 3월 시행계획 공고, 4~6월 시·도 예선, 7~10월 전국대회 심사, 11~12월 발표, 익년 1월 시상","period_text":"매년 3월 시행계획 공고, 4~6월 시·도 예선, 7~10월 전국대회 심사, 11~12월 발표, 익년 1월 시상","verified":true,"target":"전국 유·초·중등 현직 교원 (시·도 예선 거쳐 전국대회 보고서·수업동영상 심사)","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상","tags":["육지거북","강아지","사회정서·인성","지역학습·공유학교"],"activity_tags":["육지거북","강아지","사회정서·인성","연구실적평정점"],"fit_score":84,"strategy_tip":"현금 상금 대신 장관상·연구실적 평정점·해외연수 특전이 주어지는 대표 수업 연구대회. 과학·도덕·미술 융합 동물교감 프로젝트의 실제 수업 동영상과 보고서를 3월 공고부터 설계하세요.","source":"seed","live_sources":["교육부 공식 보도자료(moe.go.kr) · KICE 주관 확인"],"prize_estimate":false},{"id":"awg-04","title":"제21회 생물다양성 세밀화·AI 이미지 공모전","org":"기후에너지환경부 / 국립생물자원관(NIBR)","category":"동물복지 특화","url":"https://www.nibr.go.kr","status":"next_year","start":"2026-05-22","deadline":"2026-08-28","urgency":"slate","expected_month":5,"last_period":"2026.05.22.(금) ~ 2026.08.28.(금) 18:00 (온라인 1차 접수)","period_text":"2026.05.22.(금) ~ 2026.08.28.(금) 18:00 (온라인 1차 접수)","verified":true,"target":"대한민국 국민 (성인부: 세밀화·AI 이미지 부문 참가 가능 / 학생부 별도)","prize_text":"총상금 2,060만 원 (성인부 세밀화 대상 500만 원·AI 이미지 대상 300만 원, 기후에너지환경부 장관상 / 최우수 각 200만 원, 우수 각 100만 원 등)","prize_amount_krw":20600000,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","사회정서·인성","생태전환"],"activity_tags":["육지거북","CITES","동물복지 특화","AI이미지","생명존중","장관상","생물다양성","멸종위기종","세밀화","생태전환"],"fit_score":80,"strategy_tip":"공식 주제에 국제적멸종위기종(CITES) 불법 거래 피해와 공존 메시지가 포함됩니다. 다수 육지거북 종이 CITES 대상이므로 '오레오' 교실 돌봄·밀수 반대 생명존중 메시지를 생성형 AI 이미지 부문(성인 대상 300만 원)으로 풀어내기 좋습니다.","source":"국립생물자원관 / 기후에너지환경부 / 올콘","live_sources":["국립생물자원관 (nibr.go.kr)"]},{"id":"seed-insung-research","title":"인성교육 실천사례 연구발표대회","org":"교육부 · 한국교원단체총연합회","category":"수업사례·정책제안","url":"https://www.kfta.or.kr/","status":"next_year","urgency":"slate","expected_month":6,"last_period":"매년 4월 시·도 공고 및 4~5월 계획서 접수, 9~10월 시·도 심사, 10~11월 전국대회 심사, 12월 최종 발표","period_text":"매년 4월 시·도 공고 및 4~5월 계획서 접수, 9~10월 시·도 심사, 10~11월 전국대회 심사, 12월 최종 발표","verified":true,"target":"전국 유·초·중등 현직 교원 (시·도 예선 통과작 전국대회 출품)","prize_text":"연구대회 입상 등급 · 상장","prize_amount_krw":0,"has_award":true,"award_text":"연구대회 입상(교육부장관상 등)","tags":["육지거북","강아지","사회정서·인성"],"activity_tags":["사회정서·인성","육지거북","강아지","연구실적평정점"],"fit_score":89,"strategy_tip":"현금 상금은 없지만 장관상과 승진 연구실적 평정점이 부여되는 교육부 공인 핵심 인성대회. ‘교실 동물 돌봄 → 공감·책임·존중’ 인성 역량 변화를 사전·사후 검사로 입증해 2027년 4월 시·도 공고에 맞춰 계획서를 준비하세요.","source":"seed","live_sources":["교육부 · 시·도 교육연구정보원(serii.re.kr) · KEDI 자료 확인"],"prize_estimate":false},{"id":"seed-apms-school","title":"찾아가는 동물사랑배움학교 참여희망 학교 모집","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"연구·지원사업","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=27","status":"next_year","urgency":"slate","expected_month":6,"last_period":"2026-06-23 공고","period_text":"2026-06-23 공고","verified":true,"target":"초·중·고 학교(교사 신청)","prize_text":"전문강사 파견·교안 무상 지원","prize_amount_krw":0,"has_award":false,"tags":["동물복지 특화","지역학습·공유학교","연구·지원사업"],"fit_score":88,"strategy_tip":"외부 강사 수업을 연구회 공개수업·교사 연수 소재로 활용하고 교안·스크립트를 멍스쿨 자료로 재가공하세요.","source":"seed","live_sources":["apms"],"prize_estimate":false},{"id":"goemec-video-contest-2026","title":"경기교육가족 영상 공모전 (60초 숏폼, 상·하반기)","org":"경기도교육청미디어교육센터","category":"정책·지원사업","url":"https://www.goemec.kr","status":"next_year","start":"2026-06-15","deadline":"2026-11-19","urgency":"slate","expected_month":6,"last_period":"상반기 2026-06-15 ~ 2026-07-10 / 하반기 ~ 2026-11-19 (시상식 12/12)","period_text":"상반기 2026-06-15 ~ 2026-07-10 / 하반기 ~ 2026-11-19 (시상식 12/12)","verified":true,"target":"경기교육가족 누구나 (학생, 학부모, 교직원 / 개인 또는 팀)","prize_text":"최우수상(5명) 각 20만 원 기프트 쿠폰, 우수상(5명) 각 10만 원, 장려상(10명) 각 5만 원, 노력상(50명) 각 3만 원 + 경기도교육청미디어교육센터장상","prize_amount_krw":200000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["강아지","육지거북","지역학습·공유학교"],"fit_score":82,"strategy_tip":"연 2회 정례 개최되며 학생·교사·학부모 모두 참여 가능. 스마트폰 대신 오레오·보리와 함께하는 학교 생태·인성 하루를 60초 숏폼으로 담으면 하반기 '폰프리(Phone-Free)·RAS(독서·예술·스포츠)' 주제와 완벽히 맞아떨어지고 수상자 폭(70명)도 넓음.","source":"경기도교육청미디어교육센터(goemec.kr) 및 지콘테스트·보도자료 교차 확인"},{"id":"awg-09","title":"2026 섬과 연안 생태사진 공모전","org":"기후에너지환경부 / 국립호남권생물자원관","category":"동물복지 특화","url":"https://www.hnibr.re.kr","status":"next_year","start":"2026-06-25","deadline":"2026-08-02","urgency":"slate","expected_month":6,"last_period":"2026-06-25 ~ 2026-08-02 (매년 6~8월 정례 개최)","period_text":"2026-06-25 ~ 2026-08-02 (매년 6~8월 정례 개최)","verified":true,"target":"전 국민 누구나 (서식지·생태계 풍경, 행동·생태 순간 포착, 스마트폰 촬영 부문)","prize_text":"총상금 1,400만 원 (총 28점 선정, 대상 300만 원·기후에너지환경부 장관상 등)","prize_amount_krw":14000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","사회정서·인성","생태전환","연구·지원사업"],"activity_tags":["생명존중","사진","생태교육","스마트폰촬영","장관상","생물다양성","자연관찰","생태사진"],"fit_score":77,"strategy_tip":"스마트폰 촬영 부문이 있어 전문 카메라 없이도 접근성이 높습니다. 교사 개인 또는 연구회 워크숍·갯벌·연안 생태답사 시 촬영한 야생생물 행동·서식지 사진으로 생명존중·생물다양성 주제를 표현해 보세요.","source":"국립호남권생물자원관 / 대한민국 정책브리핑 / 위비티","live_sources":["국립호남권생물자원관 (hnibr.re.kr)"]},{"id":"awg-08","title":"2026 해양생물 콘텐츠 공모전","org":"해양수산부 / 국립해양생물자원관","category":"동물복지 특화","url":"https://www.meis.go.kr","status":"next_year","start":"2026-06-04","deadline":"2026-07-15","urgency":"slate","expected_month":6,"last_period":"2026-06-04 ~ 2026-07-15 (매년 6~7월 정례 개최)","period_text":"2026-06-04 ~ 2026-07-15 (매년 6~7월 정례 개최)","verified":true,"target":"전 국민 (세밀화·수중사진 부문 교사·성인 가능 / 그림 부문 초·중등부)","prize_text":"총상금 1,280만 원 (총 89명 시상, 대상·최우수 해양수산부 장관상 등)","prize_amount_krw":12800000,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","사회정서·인성"],"activity_tags":["육지거북","생명존중","세밀화·사진","해양보호생물","장관상"],"fit_score":69,"strategy_tip":"바다거북 등 해양보호생물을 주제로 세밀화(교사 가능) 및 그림(초등학생 연계)을 동시에 준비할 수 있습니다. 육지거북 '오레오' 수업과 바다거북 보호 수업을 비교·확장한 생태교육 프로젝트 결과물로 연계하기 좋습니다.","source":"해양환경정보포털 / 국립해양생물자원관 / 위비티"},{"id":"awg-02","title":"제19회 동물사랑 사진·영상 공모전","org":"농림축산식품부 / 농림축산검역본부","category":"동물복지 특화","url":"https://animallovecontest.kr","status":"next_year","start":"2026-06-22","deadline":"2026-07-31","urgency":"slate","expected_month":6,"last_period":"2026-06-22 ~ 2026-07-31 (매년 6~7월 정례 개최)","period_text":"2026-06-22 ~ 2026-07-31 (매년 6~7월 정례 개최)","verified":true,"target":"대한민국 국민 및 국내 거주 외국인 (개인 또는 팀 최대 3인)","prize_text":"총상금 710만 원 (사진 대상 300만 원·농림축산식품부 장관상, 사진·영상 최우수 각 100만 원, 우수 각 30만 원×4명, 장려 각 10만 원×9명)","prize_amount_krw":7100000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화"],"activity_tags":["강아지","육지거북","동물복지 특화","사진·영상","숏폼","장관상"],"fit_score":59,"strategy_tip":"2026년부터 영상(숏폼) 부문 시상이 대폭 확대(최우수 100만 원)되었습니다. 초등학생과 반려견 '보리'·육지거북 '오레오'가 함께 교감하며 배려를 배우는 순간을 숏폼과 고해상도 사진으로 각각 출품하기에 최적이며, 대상(300만 원·장관상) 도전이 가능합니다.","source":"농림축산식품부 / 공모전 공식 누리집 / 데일리벳"},{"id":"awg-07","title":"제24회 국립공원 사진 공모전","org":"기후에너지환경부 / 국립공원공단","category":"동물복지 특화","url":"https://contest.knps.or.kr","status":"next_year","start":"2025-06-16","deadline":"2025-07-31","urgency":"slate","expected_month":6,"last_period":"2025-06-16 ~ 2025-07-31 (정례 6~7월 개최, 차기 회차 공고 확인 필요)","period_text":"2025-06-16 ~ 2025-07-31 (정례 6~7월 개최, 차기 회차 공고 확인 필요)","verified":true,"target":"전 국민 (제한 없음, '자연과 사람이 공존하는 사진' 부문 포함)","prize_text":"총상금 4,400만 원 (대상 1,000만 원·장관상, 최우수 500만 원×2, 우수 100만 원×4, 장려 50만 원×10, 입선 30만 원×50)","prize_amount_krw":44000000,"prize_estimate":false,"has_award":true,"tags":["동물복지 특화","사회정서·인성","생태전환"],"activity_tags":["생명존중","동물복지 특화","사진","공존","장관상"],"fit_score":51,"strategy_tip":"단일 사진 공모전 중 최상위 상금 규모(대상 1,000만 원)입니다. 교내 사육동물 직접 출품보다는 연구회의 생태·야생동물 관찰 현장 체험학습 중 국립공원 내 자연과 인간의 공존·생태 보호 장면을 포착해 일반부문Ⅱ에 출품하세요.","source":"국립공원공단 / 한국관광공사 / 위비티"},{"id":"cp-jeonnam-eco-yt-2026","title":"2026년 유기농 생태마을 유튜브 크리에이터 활동 지원사업","org":"전남광주통합특별시 (친환경농업과)","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=111589","status":"next_year","start":"2026-06-08","urgency":"slate","expected_month":6,"last_period":"2026-06-08 ~ 2026-10-31 (2027년 6월경 공고 예상)","period_text":"2026-06-08 ~ 2026-10-31 (2027년 6월경 공고 예상)","verified":true,"target":"유튜브 영상 제작 및 홍보가 가능한 전 국민 (개인 또는 팀)","prize_text":"총 1,000만 원 규모 (선정 10팀 × 활동비 100만 원 지급)","prize_amount_krw":10000000,"prize_estimate":false,"has_award":false,"tags":["사회정서·인성","생태전환","지역학습·공유학교","연구·지원사업"],"activity_tags":["생태전환","유튜브·영상","치유·생태체험","활동비지원"],"fit_score":37,"strategy_tip":"전남 유기농 생태마을의 친환경 농업·힐링 체험을 브이로그/숏폼으로 제작·업로드하면 팀당 100만 원을 지원받는 실속형 사업입니다. 생태학습 체험 답사 영상을 육지거북 '오레오'의 건강한 먹이·생태 환경 스토리와 연계해 기획하면 차별화됩니다.","source":"위비티(wevity.com) · 전남도청"},{"id":"eco_keco_env_love","title":"2026년 대한민국 환경사랑공모전","org":"한국환경공단 (후원: 기후에너지환경부)","category":"생태·환경교육","url":"https://contest.keco.or.kr","status":"next_year","start":"2026-06-08","urgency":"slate","expected_month":6,"last_period":"2026.06.08.(월) ~ 2026.08.03.(월) 18:00","period_text":"2026.06.08.(월) ~ 2026.08.03.(월) 18:00","verified":true,"target":"전 국민 누구나 (사진, 에코디자인, 일러스트레이션 일반부·AI부 등)","prize_text":"총상금 6,000만 원 (76점) / 부문별 대상 기후에너지환경부 장관상 및 400만 원, 금상 이하 최고 200만 원","prize_amount_krw":4000000,"prize_estimate":false,"has_award":true,"tags":["생태전환"],"activity_tags":["환경교육","생태전환","에코디자인","일러스트","사진","장관상"],"fit_score":13,"strategy_tip":"수업에서 버려지는 폐자원을 활용해 육지거북 은신처·관찰교구나 반려견 친환경 장난감을 제작하는 업사이클링 결과를 '에코디자인' 또는 '일러스트레이션' 부문으로 출품해보세요.","source":"한국환경공단 (contest.keco.or.kr)"},{"id":"awg-03","title":"2026년 경기도 반려동물 창업 공모전","org":"경기도 / 경기도경제과학진흥원(GBSA)","category":"동물복지 특화","url":"https://www.all-con.co.kr/view/contest/539683","status":"next_year","start":"2026-07-06","deadline":"2026-08-24","urgency":"slate","expected_month":7,"last_period":"2026-07-06 ~ 2026-08-24 (매년 7~8월 정례 개최)","period_text":"2026-07-06 ~ 2026-08-24 (매년 7~8월 정례 개최)","verified":true,"target":"경기도 거주 예비창업자 및 도내 3년 이내 초기창업자 (도내 사회적경제조직 제품·기술 활용 아이템)","prize_text":"총상금 3,000만 원 (초기창업 대상 1,000만 원·최우수 500만 원·우수 200만 원·장려 100만 원×2 / 예비창업 대상 500만 원·최우수 300만 원·우수 100만 원×3, 경기도경제과학진흥원장상)","prize_amount_krw":30000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","지역학습·공유학교","연구·지원사업"],"activity_tags":["강아지","동물복지 특화","창업·아이디어","경기도","사회적경제","육지거북","연구·지원사업"],"fit_score":96,"strategy_tip":"단일 교원 신분(겸직 규정 유의)보다는 예비창업자·협력 사회적기업/협동조합과 팀을 꾸려 반려동물 교육 키트·ICT 교감 콘텐츠 등 사업화 아이디어를 출품할 때 참고 가치가 높음. 상금 규모가 경기도 반려동물 분야 최대급(총 3,000만 원).","source":"기업마당(bizinfo) / 경기도경제과학진흥원 / 위비티","live_sources":["올콘 공모전 정보(539683)·위비티·동아일보 결선 보도 교차 확인"]},{"id":"teacher-moe-innovation-award-2026","title":"2026년 올해의 수업 혁신 교사상","org":"교육부 · 한국교육방송공사(EBS)","category":"수업사례·교육연구","url":"https://www.moe.go.kr","status":"next_year","urgency":"slate","expected_month":7,"last_period":"2026년 서류·현장실사 거쳐 2026-11-27 시상식 완료 (대표 수상 사례 2027년 상반기 함께학교 탑재)","period_text":"2026년 서류·현장실사 거쳐 2026-11-27 시상식 완료 (대표 수상 사례 2027년 상반기 함께학교 탑재)","verified":true,"target":"전국 초·중등 현직 교사 (2026년 기준 최근 5년 공적 심사, 초등 28명·중등 30명 총 58명 선정)","prize_text":"교육부장관 표창, 상금 100만 원 및 해외 선진사례 연수 기회","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성","연구·지원사업"],"activity_tags":["육지거북","강아지","사회정서·인성","교사상"],"fit_score":84,"strategy_tip":"2026년부터 공적 심사 기간이 3년→5년으로 확대됨. 다년간의 동물교감 수업 개선·연구회 나눔·공개수업·교안 공유 이력을 연도별로 체계화해 2027년 공고에 대비하세요.","source":"교육부(moe.go.kr) · 한국교육신문·에듀프레스·뉴스핌 확인"},{"id":"awg-10","title":"제4회 메가주 2027 달력 일러스트 공모전","org":"케이펫페어(메가주)","category":"동물복지 특화","url":"https://k-pet.co.kr/community/notice/?uid=3230&mod=document&pageid=1","status":"next_year","start":"2026-07-10","deadline":"2026-08-10","urgency":"slate","expected_month":7,"last_period":"2026-07-10 ~ 2026-08-10 (매년 7~8월 정례 개최)","period_text":"2026-07-10 ~ 2026-08-10 (매년 7~8월 정례 개최)","verified":true,"target":"반려동물을 사랑하는 누구나 (반려인·비반려인 불문, 1인 1작품, 팀 불가)","prize_text":"총상금 640만 원 (일반 대상 150만 원, 최우수 100만 원, 우수 50만 원×2, 장려 30만 원×8, AI 특별상 50만 원 / 일러스트존 부스 특전)","prize_amount_krw":6400000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화"],"activity_tags":["강아지","육지거북","동물복지 특화","일러스트","AI특별상"],"fit_score":74,"strategy_tip":"AI 특별상(50만 원)이 별도로 마련되어 있어 생성형 AI 활용 역량이 있는 교사에게 유리합니다. '보리'와 '오레오'가 아이들과 함께 떠나는 생태·배려 여행 일러스트로 차별화하면 일반 분야 수상 및 전시 부스 홍보 효과도 기대할 수 있습니다.","source":"케이펫페어(메가주) 공식 공지 / 위비티"},{"id":"eco_science_teacher_award","title":"2026년 올해의 과학교사상","org":"과학기술정보통신부 / 한국과학창의재단·매일경제 (후원: 두산연강재단)","category":"생태·환경교육","url":"https://www.kosac.re.kr","status":"next_year","start":"2026-07-01","urgency":"slate","expected_month":7,"last_period":"2026-07-01 선정계획 공고, 2026-12-01 시상식 완료 (매년 7월 공고)","period_text":"2026-07-01 선정계획 공고, 2026-12-01 시상식 완료 (매년 7월 공고)","verified":true,"target":"초·중·고 과학교육 활성화 및 과학문화 확산에 공헌한 현직 교사 (매년 30명 내외 선발)","prize_text":"부총리 겸 과학기술정보통신부 장관상, 포상금 500만 원, 두산연강재단 후원 해외연수 기회","prize_amount_krw":5000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["육지거북","과학수업","자연관찰","생물다양성","교사포상","해외연수","생태전환","수업사례·교육연구","교사상"],"fit_score":69,"strategy_tip":"단순 돌봄이 아닌 육지거북 ‘오레오’의 서식환경·온습도 센서 관찰, 파충류 생태 탐구, 생물다양성·과학동아리·지역 과학문화 확산 실적을 축적하면 초등 과학 융합 트랙으로 경쟁력이 높습니다.","source":"한국과학창의재단 (kosac.re.kr)","live_sources":["과기정통부(msit.go.kr) · 한국과학창의재단(kosac.re.kr) 확인"]},{"id":"eco_nie_ai_video","title":"국립생태원과 함께하는 AI 생태 이야기 영상 공모전","org":"국립생태원","category":"생태·환경교육","url":"https://www.nie.re.kr","status":"next_year","start":"2026-07-01","urgency":"slate","expected_month":7,"last_period":"2026.07.01.(수) ~ 2026.07.31.(금)","period_text":"2026.07.01.(수) ~ 2026.07.31.(금)","verified":true,"target":"전 국민 누구나 (개인 또는 팀, 생성형 AI 활용 세로형 30초~1분 숏폼)","prize_text":"총상금 200만 원 / 대상(1팀) 100만 원, 최우수상(1팀) 50만 원, 우수상(2팀) 각 15만 원, 장려상(2팀) 각 10만 원","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["AI영상","숏폼","생태전환","자연관찰","육지거북"],"fit_score":42,"strategy_tip":"짧은 숏폼(30초~1분) 형식이라 제작 부담이 낮습니다. 국립생태원 캐릭터와 육지거북 '오레오' 같은 생명체의 시선으로 생태계 보전 메시지를 전하는 미니 수업 도입 영상으로 제작해보세요.","source":"국립생태원 (nie.re.kr)"},{"id":"seed-apms-contest","title":"동물보호·복지 공모전 ‘함께해요, 동물과 행복한 세상’","org":"농림축산식품부 · 농림수산식품교육문화정보원(동물사랑배움터)","category":"동물복지 특화","url":"https://apms.epis.or.kr/home/kor/learn/contest/index.do?menuPos=21","status":"next_year","urgency":"slate","expected_month":8,"last_period":"2026-08-26 ~ 2026-09-15","period_text":"2026-08-26 ~ 2026-09-15","verified":true,"target":"국민 누구나(학생·일반 부문, 교사 지도작 포함)","prize_text":"부문별 시상 · 농림축산식품부장관상 등","prize_amount_krw":1000000,"prize_estimate":true,"has_award":true,"award_text":"농림축산식품부장관상","tags":["육지거북","강아지","동물복지 특화"],"fit_score":98,"strategy_tip":"금·은상 이력 트랙. 2027은 ‘보리’에 이어 육지거북 ‘오레오’ 교감 이야기로 주제를 바꿔 차별화하세요.","source":"seed","live_sources":["apms_contest"]},{"id":"seed-apms-bestcase","title":"동물복지 우수사례 공모전 (동물사랑배움학교)","org":"농림수산식품교육문화정보원 · 동물사랑배움터","category":"동물복지 특화","url":"https://apms.epis.or.kr/home/kor/board.do?menuPos=27","status":"next_year","start":"2026-08-26","deadline":"2026-09-15","urgency":"slate","expected_month":8,"last_period":"2026-08-26 ~ 2026-09-15 접수, 2026-09-21 결과 발표","period_text":"2026-08-26 ~ 2026-09-15 접수, 2026-09-21 결과 발표","verified":true,"target":"전국 초등학교 교원 (개인 또는 팀) — 학생 그림 부문 별도 운영","prize_text":"총상금 400만 원 (교사·학생 각 부문 대상 100만 원, 최우수 60만 원, 우수 40만 원 / 교사 부문 소계 200만 원, 농림축산식품부 장관상 등)","prize_amount_krw":4000000,"prize_estimate":false,"has_award":true,"award_text":"우수사례 시상","tags":["육지거북","강아지","동물복지 특화","사회정서·인성"],"activity_tags":["육지거북","강아지","동물복지 특화","교사 부문","수업사례","생명존중","동물복지","사회정서·인성"],"fit_score":96,"strategy_tip":"멍스쿨 1순위 타깃 공모전입니다. 동물사랑배움터 교재를 연계해 2026년 육지거북 '오레오' 교실 사육·교감 수업 사례(PDF 보고서·수업 사진·학생 변화 기록)를 정리하고, 2024~2025년 강아지 '보리' PET 교육과의 연속성을 강조하면 대상(100만 원) 경쟁력이 매우 높습니다.","source":"seed","live_sources":["동물사랑배움터 / 위비티 / 올콘","동물사랑배움터(apms.epis.or.kr) · 올콘·위비티 확인","apms"]},{"id":"cp-rda-story-2026","title":"[농촌진흥청] 2026 농업·농촌 스토리텔링 콘텐츠 공모전","org":"농촌진흥청 · (주)아그로플러스","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=110326","status":"next_year","start":"2026-08-25","urgency":"slate","expected_month":8,"last_period":"2026-08-25 ~ 2026-10-14 (매년 8~10월 접수 예상)","period_text":"2026-08-25 ~ 2026-10-14 (매년 8~10월 접수 예상)","verified":true,"target":"대한민국 모든 국민 (1인 1작품)","prize_text":"총상금 650만 원 (대상 100만 원, 최우수 70만 원×2, 우수 50만 원×4, 장려 30만 원×7 / 농촌진흥청장상 등)","prize_amount_krw":6500000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성"],"activity_tags":["강아지","육지거북","반려동물","치유농업","스토리·웹툰"],"fit_score":86,"strategy_tip":"공모 소재에 '치유농업, 반려 동·식물'이 명시되어 있습니다! 이야기(에세이) 또는 인스타툰/컷툰 부문으로 강아지 '보리'·육지거북 '오레오'와 함께하는 치유·생명존중 교실 이야기를 제출하기에 적합하며 대상(100만 원·청장상) 수상을 노릴 수 있습니다.","source":"위비티(wevity.com) · 농촌진흥청"},{"id":"eco_keep_climate_action","title":"2026년 기후행동 실천모임","org":"기후에너지환경부 / 한국환경보전원 (국가환경교육센터)","category":"생태·환경교육","url":"https://keep.go.kr","status":"next_year","start":"2026-08-28","urgency":"slate","expected_month":8,"last_period":"2026.08.28.(금) ~ 2026.09.13.(일)","period_text":"2026.08.28.(금) ~ 2026.09.13.(일)","verified":true,"target":"기후·환경에 관심 있는 누구나 (교사 포함 3인 이상 팀·공동체, 30개 팀 내외)","prize_text":"팀당 활동비 최대 100만~150만 원 지원 + 우수팀 기후에너지환경부 장관상(2팀, 50만 원 상당)·한국환경보전원장상(3팀, 30만 원)·센터장상(5팀, 10만 원)","prize_amount_krw":1500000,"prize_estimate":false,"has_award":true,"tags":["동물복지 특화","생태전환","연구·지원사업"],"activity_tags":["생태전환","교사연구회","동물교감","환경교육","활동비지원","장관상"],"fit_score":78,"strategy_tip":"3인 이상 팀 조건이므로 '멍스쿨' 교사들이 학교 문제해결형으로 신청해 교실 생물 돌봄·친환경 사료·기후위기 채식/생태 실천 캠페인을 운영하고 활동비와 장관상을 동시에 노릴 수 있습니다.","source":"국가기후에너지환경교육플랫폼 (keep.go.kr)"},{"id":"eco_science_fair_teacher","title":"제72회 전국과학전람회 (교원·일반부)","org":"과학기술정보통신부 / 국립중앙과학관","category":"생태·환경교육","url":"https://www.science.go.kr","status":"next_year","urgency":"slate","expected_month":8,"last_period":"전국대회 원서접수 2026.08.12.(수) (시·도 교육청 지역대회는 상반기 별도 진행)","period_text":"전국대회 원서접수 2026.08.12.(수) (시·도 교육청 지역대회는 상반기 별도 진행)","verified":true,"target":"유·초·중·고 교원 및 일반인 (단독 1인 또는 공동 3인 이내, 교원은 시·도 지역대회 경유)","prize_text":"대통령상(교원·일반부 1팀) 1,000만 원, 국무총리상(1팀) 500만 원, 부문별 최우수상(장관상) 100만 원, 특상 40만 원, 우수상 20만 원","prize_amount_krw":10000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환","지역학습·공유학교"],"activity_tags":["육지거북","자연관찰","생물","과학수업","생태전환","장관상이상"],"fit_score":64,"strategy_tip":"교실 사육 육지거북 '오레오'의 온도·습도·일조량에 따른 활동량·섭식 행동·성장 데이터를 정량 측정·분석해 '생물' 또는 '지구 및 환경' 부문 탐구 보고서로 출품하면 초등 교원부 최상위 경쟁력이 있습니다.","source":"국립중앙과학관 (science.go.kr)"},{"id":"awg-16","title":"2026년 제2회 아산시 동물보호의 날 콘텐츠 공모전","org":"충청남도 아산시","category":"동물복지 특화","url":"https://www.asan.go.kr","status":"next_year","start":"2026-08-03","deadline":"2026-08-14","urgency":"slate","expected_month":8,"last_period":"2026-08-03 ~ 2026-08-14 (법정기념일 동물보호의 날 10월 4일 대비 매년 8월 정례)","period_text":"2026-08-03 ~ 2026-08-14 (법정기념일 동물보호의 날 10월 4일 대비 매년 8월 정례)","verified":true,"target":"대한민국 국민 누구나 (전국 시민 제한 없음 / 사진·숏폼·만화·수기)","prize_text":"총상금 100만 원 (대상 40만 원, 최우수 25만 원, 우수 15만 원, 장려 10만 원×2 / 아산시장상)","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화"],"activity_tags":["강아지","육지거북","동물복지 특화","숏폼·만화·수기","동물보호의날"],"fit_score":59,"strategy_tip":"사진·숏폼·만화·수기 등 진입장벽이 낮고 전국 누구나 응모 가능합니다. 10월 4일 동물보호의 날 기념 콘텐츠 수요가 매년 커지는 추세이므로, 기존 교실 동물보호 수업 영상·카드뉴스·수기를 재가공해 효율적으로 출전하세요.","source":"아산시청 / 위비티 / 링커리어"},{"id":"eco_nie_5river_photo","title":"제1회 5대강 사진 공모전 (섬진강의 자연과 생태)","org":"국립생태원 (후원: 기후에너지환경부)","category":"생태·환경교육","url":"https://www.nie.re.kr","status":"next_year","start":"2026-08-18","urgency":"slate","expected_month":8,"last_period":"2026.08.18.(화) ~ 2026.10.06.(화) (시상식 2026.12.08.)","period_text":"2026.08.18.(화) ~ 2026.10.06.(화) (시상식 2026.12.08.)","verified":true,"target":"전 국민 누구나 (청년부 만 34세 이하 / 일반부 만 35세 이상)","prize_text":"총상금 1,800만 원 / 부문별 대상 기후에너지환경부 장관상 및 200만 원, 최우수상 150만 원, 우수상(국립생태원장상) 100만 원, 장려상 50만 원","prize_amount_krw":2000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["생물다양성","자연관찰","생태사진","멸종위기종","장관상"],"fit_score":27,"strategy_tip":"5대강을 순회하는 장기 생태 기록 시리즈로 차년도에는 다른 강 권역으로 이어질 가능성이 높으니, 교사연구회 주말 생태 탐사와 연계해 사전 촬영 소재를 확보해두세요.","source":"국립생태원·기후에너지환경부 (nie.re.kr)"},{"id":"cp-busan-pet-photo-2026","title":"2026 부산 반려동물 사진 공모전","org":"부산광역시","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=110234","status":"next_year","start":"2026-08-24","urgency":"slate","expected_month":8,"last_period":"2026-08-24 ~ 2026-09-07 (매년 8~9월 접수 예상)","period_text":"2026-08-24 ~ 2026-09-07 (매년 8~9월 접수 예상)","verified":true,"target":"동물등록 완료 반려동물(개·고양이) 양육 부산 시민","prize_text":"총상금 270만 원 (대상 60만 원, 금상 40만 원, 은상 30만 원×2, 동상 20만 원×3, 입선 5만 원×10)","prize_amount_krw":2700000,"prize_estimate":false,"has_award":true,"tags":["강아지","동물복지 특화"],"activity_tags":["강아지","반려동물","펫티켓","사진","동물복지 특화"],"fit_score":20,"strategy_tip":"펫티켓('우리의 배려가 모두의 행복')이 주제인 지자체 사진 공모전입니다. 부산 거주 및 동물등록(개·고양이) 조건에 해당하는 경우 강아지 '보리' 산책·배려 장면으로 응모 가능합니다.","source":"위비티(wevity.com) · 콘테스트코리아 · 부산광역시"},{"id":"seed-knue-class","title":"창의적 수업사례 공모전","org":"한국교원대학교 교육연구원","category":"수업사례·정책제안","url":"https://ier.knue.ac.kr/","status":"next_year","urgency":"slate","expected_month":9,"last_period":"제17회 2026년 11월 중순 본선발표, 2026-12-12 시상식 및 워크숍 완료 (매년 4~5월 공고, 6~7월 예선 접수)","period_text":"제17회 2026년 11월 중순 본선발표, 2026-12-12 시상식 및 워크숍 완료 (매년 4~5월 공고, 6~7월 예선 접수)","verified":true,"target":"전국 국·공·사립 유치원·초등·중등 현직 교원 (개인 또는 팀티칭)","prize_text":"한국교원대·청주교대 총장상 및 부문별 상금 (역대 대상 200만~300만 원 상당, 당해 예산별 변동)","prize_amount_krw":2000000,"prize_estimate":false,"has_award":true,"award_text":"한국교원대 총장상 등","tags":["육지거북","강아지","사회정서·인성"],"activity_tags":["육지거북","강아지","사회정서·인성","수업사례·교육연구"],"fit_score":92,"strategy_tip":"일회성 공개수업이 아닌 지속적인 수업 개선 이야기·동영상·성찰을 평가. 오레오(육지거북) 교실 사육·관찰·당번제·초상화·출입증으로 이어지는 한 학기 파충류 교감수업의 시행착오와 학생 성장 서사를 그대로 담으세요.","source":"seed","live_sources":["한국교원대학교 교육연구원(ier.knue.ac.kr) · 언론 보도(제16·17회 확인)"]},{"id":"teacher-moe-ebs-korean-lesson-2026","title":"2026년 '올바른 국어 사용 교육' 수업 우수 사례 공모전","org":"교육부 · 한국교육방송공사(EBS)","category":"수업사례·교육연구","url":"https://www.togetherschool.go.kr","status":"next_year","start":"2026-09-21","urgency":"slate","expected_month":9,"last_period":"2026-09-21 ~ 2026-11-06 접수(함께학교 온라인 접수), 2026년 12월 중순 최종 발표","period_text":"2026-09-21 ~ 2026-11-06 접수(함께학교 온라인 접수), 2026년 12월 중순 최종 발표","verified":true,"target":"전국 초·중등 현직 교원","prize_text":"총상금 870만 원 (18명 내외, 개인별 약 30만~100만 원 선) + 교육부장관상·EBS 사장상","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성"],"activity_tags":["육지거북","강아지","사회정서·인성","수업사례·교육연구"],"fit_score":87,"strategy_tip":"반려동물·생명을 대하는 따뜻한 말(공감 언어·존중 화법)과 거북 관찰·안내문 쓰기 활동, 학생들의 언어습관 개선 사례를 엮으면 국어·인성 융합 수업으로 강점이 뚜렷합니다.","source":"함께학교 공식 플랫폼(togetherschool.go.kr) 공고·발표 확인"},{"id":"teacher-kedi-kkumieum-2026","title":"2026년 의무교육단계 학습지원 사업(꿈이음) 우수사례 공모전","org":"교육부 · 16개 시·도교육청 · 한국교육개발원(KEDI)","category":"수업사례·교육연구","url":"https://www.kedi.re.kr","status":"next_year","start":"2026-09-14","urgency":"slate","expected_month":9,"last_period":"2026-09-14 ~ 2026-10-05 접수, 2026년 11월 성과공유회 시상","period_text":"2026-09-14 ~ 2026-10-05 접수, 2026년 11월 성과공유회 시상","verified":true,"target":"꿈이음 학습지원 사업 참여 기관 및 담당 교원·담당자","prize_text":"기관 부문 최우수(교육부장관상) 100만 원, 담당자 부문 최우수(교육부장관상) 80만 원, 우수 50만 원, 장려 20만~30만 원(KEDI 원장상)","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성","연구·지원사업"],"activity_tags":["강아지","육지거북","사회정서·인성","마음건강"],"fit_score":84,"strategy_tip":"정서·적응 어려움으로 학교 이탈 위기에 놓인 학습지원 대상 학생을 대상으로 한 PET 교감·동물돌봄 회복 프로그램 운영 사례가 있을 경우 적합한 KEDI 주관 공모전입니다.","source":"한국교육개발원(kedi.re.kr) · 꿈이음 누리집(educerti.or.kr) 확인"},{"id":"awg-05","title":"제3회 이달의 멸종위기 야생생물 세밀화 공모전","org":"기후에너지환경부 / 국립생태원(NIE)","category":"동물복지 특화","url":"https://nie.gcontest.co.kr","status":"next_year","start":"2026-09-07","deadline":"2026-10-12","urgency":"slate","expected_month":9,"last_period":"2026-09-07 ~ 2026-10-12 (매년 8~10월 정례 개최)","period_text":"2026-09-07 ~ 2026-10-12 (매년 8~10월 정례 개최)","verified":true,"target":"전 국민 누구나 (일반부·학생부 등 상세 부문 차년도 요강 확인)","prize_text":"총상금 1,500만 원 (대상 300만 원·기후에너지환경부 장관상, 최우수 150만 원×2, 우수 100만 원×3, 장려 50만 원×6, 입선 25만 원×12)","prize_amount_krw":15000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","사회정서·인성","생태전환"],"activity_tags":["육지거북","생명존중","동물복지 특화","디지털일러스트","장관상","멸종위기종","생물다양성","세밀화","자연관찰"],"fit_score":80,"strategy_tip":"학술 묘사 원화뿐 아니라 디지털 일러스트 부문이 있어 미술·에듀테크 역량을 가진 교사 팀원이 도전하기 좋습니다. 지정 야생생물 목록 중 파충류·양서류가 포함될 때 '오레오' 관찰·생태교육 경험을 묘사 정교함으로 연결해 보세요.","source":"국립생태원 / 기후에너지환경부 / 올콘","live_sources":["국립생태원 (nie.re.kr)"]},{"id":"awg-13","title":"2026 춘천 반려동물 AI 숏폼 공모전","org":"춘천시 (춘천 반려동물 페스티벌)","category":"동물복지 특화","url":"https://cccaf.co.kr","status":"next_year","start":"2026-09-01","deadline":"2026-09-13","urgency":"slate","expected_month":9,"last_period":"2026-09-01 ~ 2026-09-13 (매년 9월 페스티벌 연계 정례 개최)","period_text":"2026-09-01 ~ 2026-09-13 (매년 9월 페스티벌 연계 정례 개최)","verified":true,"target":"대한민국 국민 누구나 (개인 또는 팀, 최대 1편)","prize_text":"총상금 320만 원 (대상 100만 원, 최우수 50만 원×2, 우수 30만 원×2, 국민공감상 20만 원, 입선 10만 원×4)","prize_amount_krw":3200000,"prize_estimate":false,"has_award":true,"tags":["강아지","동물복지 특화","사회정서·인성"],"activity_tags":["강아지","동물복지 특화","AI숏폼","펫티켓","유기동물"],"fit_score":72,"strategy_tip":"생성형 AI 활용이 공식 요건이므로 제작 부담이 적고 교사 팀 단위 참여에 유리합니다. '보리' PET 교육에서 다룬 올바른 펫티켓·유기동물 입양 장려 메시지를 1분 안팎 스토리텔링 세로형 AI 숏폼으로 제작해 보세요.","source":"춘천 반려동물 페스티벌 / 위비티 / 콘테스트코리아"},{"id":"teacher-of-the-year-25","title":"제25회 올해의 스승상","org":"교육부 · 조선일보사 · 방일영문화재단","category":"수업사례·교육연구","url":"https://www.chosun.com","status":"next_year","start":"2026-10-14","urgency":"slate","expected_month":9,"last_period":"제25회 기준 기관(학교장) 추천 ~2026-10-14, 국민 추천 ~2026-10-26 마감 (매년 9~10월 접수, 12월 시상)","period_text":"제25회 기준 기관(학교장) 추천 ~2026-10-14, 국민 추천 ~2026-10-26 마감 (매년 9~10월 접수, 12월 시상)","verified":true,"target":"실 교육경력 5년 이상 유·초·중·고·특수학교 현직 교사 (학교장 또는 동료·학부모 등 10인 이상 국민 추천)","prize_text":"교육부장관 표창, 상패 및 상금 2,000만 원","prize_amount_krw":20000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성"],"activity_tags":["강아지","육지거북","사회정서·인성","교사상"],"fit_score":72,"strategy_tip":"대한민국 스승상(10년)보다 경력 기준이 낮아(5년 이상) 접근성이 높음. 교실 속 동물교감 인성교육, 위기·정서지원 학생의 긍정적 변화 스토리, 지역(반려마루 등) 연계 교육 실적을 엮어 2027년 9~10월 국민추천으로 지원하세요.","source":"조선일보사 공식 공고 · 올콘(제24~25회 확인)"},{"id":"seed-keep-bestcase","title":"기후·환경교육 우수사례 공모","org":"국가환경교육센터(KEEP)","category":"생태전환","url":"https://www.keep.go.kr/front/bbs/1/main.html","status":"next_year","urgency":"slate","expected_month":9,"last_period":"2026년 하반기 (예년 주기 추정)","period_text":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"교원·환경교육 종사자","prize_text":"기관장상 · 시상금 (공고문 확인)","prize_amount_krw":500000,"prize_estimate":true,"has_award":true,"award_text":"기관장상","tags":["육지거북","생태전환"],"fit_score":70,"strategy_tip":"파충류 서식 환경·기후 변화와 동물의 삶을 연결한 생태전환 수업으로 출품하세요.","source":"seed"},{"id":"cp-lg-smile-moment-2026","title":"LG 대국민 미소 사진 공모전 - 스마일 모먼트","org":"LG","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=111311","status":"next_year","start":"2026-09-23","urgency":"slate","expected_month":9,"last_period":"2026-09-23 ~ 2026-10-18 (매년 가을 접수 예상)","period_text":"2026-09-23 ~ 2026-10-18 (매년 가을 접수 예상)","verified":true,"target":"대한민국 거주 내·외국인 누구나","prize_text":"총 50개 작품 시상 (1등 100만~150만 원 상당 혜택)","prize_amount_krw":1500000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화"],"activity_tags":["강아지","육지거북","반려동물","사진·사연","대기업공모"],"fit_score":59,"strategy_tip":"주제 예시에 '가족이나 친구 또는 반려동물과 함께한 추억'이 직접 포함되며 사진과 짧은 사연을 함께 제출합니다. 강아지 '보리' 또는 육지거북 '오레오'를 보며 아이들과 환하게 웃는 순간을 촬영해 따뜻한 교실 사연과 엮으면 경쟁력이 높습니다.","source":"위비티(wevity.com) · 콘테스트코리아"},{"id":"awg-15","title":"2025 강남구 반려동물 사진 및 수기 공모전","org":"서울특별시 강남구","category":"동물복지 특화","url":"https://www.gangnam.go.kr","status":"next_year","start":"2025-09-24","deadline":"2025-10-21","urgency":"slate","expected_month":9,"last_period":"2025-09-24 ~ 2025-10-21 (매년 하반기 8~10월 개최 경향, 차기 공고 확인 필요)","period_text":"2025-09-24 ~ 2025-10-21 (매년 하반기 8~10월 개최 경향, 차기 공고 확인 필요)","verified":true,"target":"반려동물을 사랑하는 누구나 (주소지 무관, 단 반려견의 경우 동물등록 필수)","prize_text":"총상금 170만 원 (최우수 50만 원, 우수 30만 원×2, 장려 20만 원×3)","prize_amount_krw":1700000,"prize_estimate":false,"has_award":true,"tags":["강아지","동물복지 특화"],"activity_tags":["강아지","동물복지 특화","사진·수기","공존","전국참가"],"fit_score":20,"strategy_tip":"자치구 주최임에도 거주지 제한 없이 전국 누구나 응모 가능합니다. 사진 1장과 700자 이상 수기 세트 제출 방식이라 준비 부담이 매우 낮으며, 동물등록된 강아지 '보리'와 학생·보호자 간 공존 에피소드로 간편하게 출전하기 좋습니다.","source":"강남구청 / 위비티 / 콘테스트코리아"},{"id":"awg-17","title":"2026 제8회 대한민국 동물복지대상","org":"국회의원연구단체 동물복지국회포럼 (동물자유연대·카라 후원)","category":"동물복지 특화","url":"https://blog.naver.com/animalwelfare20","status":"next_year","start":"2026-10-01","deadline":"2026-11-08","urgency":"slate","expected_month":10,"last_period":"2026-10-01 ~ 2026-11-08 (시상식 2026-12-09, 매년 10~11월 정례)","period_text":"2026-10-01 ~ 2026-11-08 (시상식 2026-12-09, 매년 10~11월 정례)","verified":true,"target":"동물복지·생명존중 교육·실천에 공헌한 개인·단체·기업·지자체 (교사·연구회 응모 가능)","prize_text":"현금 상금 없음 (대상 1점 국회의장상, 우수상 11점 내외 행안부·농식품부·기후에너지환경부·해수부 장관상 포상)","prize_amount_krw":0,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화","사회정서·인성","생태전환","연구·지원사업"],"activity_tags":["강아지","육지거북","동물복지 특화","생명존중","국회의장상·장관상","교사·연구회"],"fit_score":100,"strategy_tip":"현금 상금은 없으나 교육 부문 포함 국내 최고 권위 동물복지 포상입니다. '멍스쿨'의 2024~2026년 다년도 교육 활동(보리 PET 교육 + 오레오 교실 돌봄 + 학생·학부모 공감 확산) 실적을 묶어 연구회 명의로 장관상·국회의장상을 목표로 도전하세요.","source":"동물복지국회포럼 / 동물자유연대 / 유네스코한국위원회"},{"id":"cp-neulpureum-env-32","title":"제32회 늘푸름환경대상","org":"매일신문 · 화성장학문화재단","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=111446","status":"next_year","start":"2026-10-01","urgency":"slate","expected_month":10,"last_period":"2026-10-01 ~ 2026-11-06 (매년 하반기 10~11월 접수 예상)","period_text":"2026-10-01 ~ 2026-11-06 (매년 하반기 10~11월 접수 예상)","verified":true,"target":"개인 또는 단체 (공공·민간 기업 포함, 제한없음)","prize_text":"총상금 1,000만 원 (대상 500만 원, 최우수상 300만 원, 우수상 200만 원)","prize_amount_krw":10000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","동물복지 특화","사회정서·인성","생태전환","지역학습·공유학교","연구·지원사업"],"activity_tags":["생태전환","환경교육","교사연구회","육지거북","생명존중"],"fit_score":100,"strategy_tip":"선정 부문 중 '03. 청정 환경과 생태의 보전·복원 활동'과 '04. 환경교육·환경운동의 생활화 및 저변 확대'가 연구회 활동과 부합합니다. 연간 육지거북 '오레오' 생태관찰 및 탄소중립·생명존중 교육 누적 실적을 묶어 단체·개인 공적서로 제출하세요.","source":"위비티(wevity.com) · 매일신문"},{"id":"teacher-moe-question-lesson-2026","title":"2026년 제2차 질문 중심 수업 우수사례 공모전","org":"교육부 · 이화여자대학교 산학협력단(「질문하는 학교」 선도학교 연구·지원센터)","category":"수업사례·교육연구","url":"https://www.togetherschool.go.kr","status":"next_year","start":"2026-10-12","urgency":"slate","expected_month":10,"last_period":"2026-10-12 ~ 2026-10-23 접수, 2026-11-30 결과 발표 (함께학교 온라인 접수)","period_text":"2026-10-12 ~ 2026-10-23 접수, 2026-11-30 결과 발표 (함께학교 온라인 접수)","verified":true,"target":"전국 초·중·고·특수학교 소속 현직 교사 1인 (공동 출품 불가)","prize_text":"대상(1명) 200만 원, 최우수상(2명) 각 150만 원, 우수상(2명) 각 100만 원, 장려상(4명) 각 50만 원 + 전원 교육부장관상 (총상금 900만 원)","prize_amount_krw":2000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성","연구·지원사업"],"activity_tags":["육지거북","강아지","사회정서·인성","수업사례·교육연구"],"fit_score":99,"strategy_tip":"장관상+상금 200만 원으로 가성비가 매우 뛰어난 단기 우수사례 공모. “오레오는 왜 어두운 곳에 숨을까?”, “강아지 보리와 안전하게 인사하려면?”처럼 학생이 스스로 질문·탐구·토론한 장면과 수업 기록을 정리해 출품하세요.","source":"함께학교 공식 플랫폼(togetherschool.go.kr) · 위비티·한국교육신문 확인"},{"id":"seed-goe-sel","title":"사회정서교육(마음건강) 우수사례 공모","org":"경기도교육청","category":"사회정서·인성","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","start":"2026-10-26","urgency":"slate","expected_month":10,"last_period":"2026-10-26 ~ 2026-11-04 접수(학교장 결재 공문 제출), 2026년 11월 발표","period_text":"2026-10-26 ~ 2026-11-04 접수(학교장 결재 공문 제출), 2026년 11월 발표","verified":true,"target":"전국 초·중·고·특수학교 소속 교원 및 교육전문직 (개인 또는 단체 부문)","prize_text":"개인·단체 각 부문 대상(1) 100만 원, 최우수상(1) 60만 원, 우수상(3) 각 30만 원 + 전원 교육부장관 표창 (총상금 500만 원)","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"award_text":"경기도교육감 표창","tags":["육지거북","강아지","사회정서·인성","지역학습·공유학교"],"activity_tags":["사회정서·인성","육지거북","강아지","마음건강"],"fit_score":91,"strategy_tip":"멍스쿨의 핵심 정체성과 가장 직결되는 교육부 대표 공모전! ‘자기인식·자기관리·소통·협력·마음돌봄’ K-SEL 영역에 오레오 돌봄 당번·보리 심장소리 듣기 교감수업의 사전·사후 정서 설문 및 관찰 데이터를 매핑해 개인·단체 모두 공략하세요.","source":"seed","live_sources":["교육부 공식 홈페이지(moe.go.kr) · 조선일보·한국교육신문 확인"]},{"id":"goe-digital-competency-100-2026","title":"2026 디지털 역량교육 100선 공모전 (자료 개발 수당)","org":"경기도교육청","category":"정책·지원사업","url":"https://www.goe.go.kr","status":"next_year","start":"2026-10-02","deadline":"2026-10-27","urgency":"slate","expected_month":10,"last_period":"2026-10-02 ~ 2026-10-27 (초등 50편·중등 50편 선정, 2027년 1월 사례집 보급)","period_text":"2026-10-02 ~ 2026-10-27 (초등 50편·중등 50편 선정, 2027년 1월 사례집 보급)","verified":true,"target":"경기도 내 초·중·고등학교 교원","prize_text":"자료 개발 수당 지급 (세부 단가는 내부 공문 기준), 성과 공유 컨퍼런스 발표 기회 및 전자책·인쇄본 사례집 도내 보급","prize_amount_krw":0,"prize_estimate":false,"has_award":false,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","강아지","연구·지원사업"],"fit_score":82,"strategy_tip":"AI·디지털 도구로 육지거북 '오레오' 관찰일지·반려견 돌봄 가이드·생명존중 디지털 콘텐츠를 학생과 함께 제작한 수업사례를 출품하면 '디지털 정보 활용과 생성·디지털 가치 창출' 영역에 정확히 부합함. 100편 선정으로 입상 문턱이 비교적 합리적.","source":"경기도교육청 보도자료(동방일보·교육언론 등 2026년 10~11월 보도 교차 확인)"},{"id":"goehs-student-film-fest-2026","title":"제1회 화성오산 학생영화제 「폰오프 라스온 & GREEN ON!」","org":"경기도화성오산교육지원청","category":"정책·지원사업","url":"https://goehs.kr/goehs/na/ntt/selectNttInfo.do?mi=17847&nttSn=1314143&bbsId=9827","status":"next_year","start":"2026-10-02","deadline":"2026-10-20","urgency":"slate","expected_month":10,"last_period":"2026-10-02 공고 ~ 2026-10-20 신청 (상영회·시상식 연계)","period_text":"2026-10-02 공고 ~ 2026-10-20 신청 (상영회·시상식 연계)","verified":true,"target":"화성·오산 관내 초4~6, 중1~3, 고1 학생 팀 (3~10인, 교내 담당 교사 통해 신청)","prize_text":"화성오산교육지원청 교육장상(최우수상 등) 및 3단계 완주 교육장 인증서, 대형 스크린 상영 기회","prize_amount_krw":0,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","지역학습·공유학교","연구·지원사업"],"activity_tags":["육지거북","강아지","지역학습·공유학교"],"fit_score":82,"strategy_tip":"한울초 소속 지역 교육지원청이 2026년 전국 최초로 신설한 환경·예술 융합 영화제. 현금 상금은 없으나 [유형2] Green ON!(탄소중립·생태 가치) 부문에 학생 동아리가 '오레오·보리와 함께하는 생명존중·자원순환 학교' 단편영화로 출전하면 교육장상 수상 및 연구회 대외 실적 확보에 유리함.","source":"화성오산교육지원청 공식 보도자료(nttSn=1314143, 2026-10-02)"},{"id":"seed-goe-eco","title":"생태전환교육 우수사례 공모","org":"경기도교육청","category":"생태전환","url":"https://www.goe.go.kr/goe/index.do","status":"next_year","urgency":"slate","expected_month":10,"last_period":"2026년 하반기 (예년 주기 추정)","period_text":"2026년 하반기 (예년 주기 추정)","verified":false,"target":"경기도 교원·학교","prize_text":"교육감 표창 (공고문 확인)","prize_amount_krw":0,"has_award":true,"award_text":"경기도교육감 표창","tags":["생태전환","지역학습·공유학교"],"fit_score":76,"strategy_tip":"반려마루 화성 탐방·유기동물 보호 활동을 ‘생명 공존’ 생태전환 사례로 정리하세요.","source":"seed","prize_estimate":false},{"id":"eco_nnibr_teaching_aid","title":"제3회 생물 체험 교구 개발 공모전","org":"국립낙동강생물자원관","category":"생태·환경교육","url":"https://www.nnibr-contest.kr","status":"next_year","start":"2026-10-14","urgency":"slate","expected_month":10,"last_period":"2026.10.14.(수) ~ 2026.11.09.(월) 17:00 (시상식 2026.12.15.)","period_text":"2026.10.14.(수) ~ 2026.11.09.(월) 17:00 (시상식 2026.12.15.)","verified":true,"target":"생물다양성·환경교육에 관심 있는 일반인·교사 등 (보드게임·카드게임·만들기 키트 등 체험형 교구)","prize_text":"총상금 1,000만 원 / 대상(1점) 기후에너지환경부 장관상 및 500만 원, 최우수상(1점) 300만 원, 우수상(2점) 각 100만 원 + 실제 교구 제작 활용","prize_amount_krw":5000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["생물다양성","교구개발","육지거북","생태전환","초등수업","장관상"],"fit_score":54,"strategy_tip":"멍스쿨이 교실에서 활용 중인 육지거북 '오레오' 생태 조건 맞추기·멸종위기 서식지 보전·담수생물 공존 주제를 초등용 보드게임/카드게임 실물 교구로 재설계하면 가장 적중률이 높은 대회입니다.","source":"국립낙동강생물자원관 (nnibr-contest.kr)"},{"id":"eco_fowi_ip_idea","title":"2026년 한국산림복지진흥원 지식재산 아이디어 경진대회","org":"한국산림복지진흥원","category":"생태·환경교육","url":"https://www.fowi.or.kr/user/bbs/bbsView.do?bbsManageId=12&bbsId=9254","status":"next_year","start":"2026-10-14","urgency":"slate","expected_month":10,"last_period":"2026.10.14.(수) ~ 2026.10.31.(토) 24:00","period_text":"2026.10.14.(수) ~ 2026.10.31.(토) 24:00","verified":true,"target":"산림복지 분야에 관심 있는 국민 누구나","prize_text":"총상금 500만 원 (10팀) / 최우수(1팀) 100만 원, 우수(2팀) 각 60만 원, 장려(7팀) 각 40만 원 + 사업화 컨설팅","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"tags":["생태전환"],"activity_tags":["숲교육","교구개발","생태전환","초등수업","보드게임"],"fit_score":40,"strategy_tip":"대상 지식재산에 '보드게임 숲 체험 학습용 교구', '산림교육 게임용 카드' 등 교실 친화형 교구가 다수 포함됩니다. 동물교감 스토리와 생명 다양성 미션을 결합한 초등 수업 확장안으로 제안하기 좋습니다.","source":"한국산림복지진흥원 (fowi.or.kr)"},{"id":"cp-nibp-esg-2026","title":"국가생명윤리정책원 2026년 ESG 대국민 아이디어 공모전","org":"국가생명윤리정책원","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=111905","status":"next_year","start":"2026-10-26","urgency":"slate","expected_month":10,"last_period":"2026-10-26 ~ 2026-11-13 (매년 10~11월 접수 예상)","period_text":"2026-10-26 ~ 2026-11-13 (매년 10~11월 접수 예상)","verified":true,"target":"대한민국 국민 누구나 (개인 또는 최대 3인 팀)","prize_text":"총상금 115만 원 온누리상품권 (최우수 50만 원, 우수 30만 원, 장려 10만 원, 참가상 5만 원×5)","prize_amount_krw":1150000,"prize_estimate":false,"has_award":true,"tags":["생태전환"],"activity_tags":["생명윤리","정책제안","ESG·환경","사회공헌","아이디어"],"fit_score":28,"strategy_tip":"E(친환경·탄소중립·생명윤리)와 S(사회공헌·취약계층 기회 보장) 트랙을 공략해, '초등·지역사회 연계 생명윤리·동물교감 교육 확산 사회공헌 모델'을 정책 아이디어 제안서로 작성해 제출할 수 있습니다.","source":"위비티(wevity.com) · 콘테스트코리아 · 국가생명윤리정책원"},{"id":"cp-junam-eco-photo-2026","title":"2026년 주남저수지 환경사진 공모전 (격년제)","org":"창원특례시 (푸른도시사업소 주남저수지과)","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=111622","status":"next_year","start":"2026-10-26","urgency":"slate","expected_month":10,"last_period":"2026-10-26 ~ 2026-11-25 (격년제·짝수년 개최, 차기 2028년 10월 예상)","period_text":"2026-10-26 ~ 2026-11-25 (격년제·짝수년 개최, 차기 2028년 10월 예상)","verified":true,"target":"제한없음 (개인 자격 응모)","prize_text":"총상금 500만 원 (금상 100만 원, 은상 50만 원×2, 동상 30만 원×3, 입선 10만 원×21)","prize_amount_krw":5000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["생태사진","자연관찰","야생생물","격년제"],"fit_score":27,"strategy_tip":"짝수년 격년제(차기 2028년 예정)이므로 장기 아카이브용으로 보관합니다. 주남저수지 배경의 생물·생태 사진 27점을 시상해 진입 장벽이 낮은 편입니다.","source":"위비티(wevity.com) · 창원특례시"},{"id":"cp-handong-ocean-2026","title":"2026 해양생태 변화대응 사진·영상 공모전","org":"한동대학교 · (사)경북시민재단 (후원: 행정안전부 · 경상북도)","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=111543","status":"next_year","start":"2026-10-01","urgency":"slate","expected_month":10,"last_period":"2026-10-01 ~ 2026-10-24 (매년 10월 접수 예상)","period_text":"2026-10-01 ~ 2026-10-24 (매년 10월 접수 예상)","verified":true,"target":"대학생 및 일반 시민 (개인 또는 최대 4인 팀)","prize_text":"총상금 250만 원 (대상 50만 원, 최우수 30만 원×2, 우수 20만 원×3, 장려 5만 원×10, 특별상 30만 원)","prize_amount_krw":2500000,"prize_estimate":false,"has_award":true,"tags":["생태전환"],"activity_tags":["생태전환","사진·숏폼","환경교육","AI활용가능"],"fit_score":1,"strategy_tip":"생성형 AI 활용 작품도 프롬프트·제작과정 제출 시 출품이 허용됩니다. '바다를 지키는 행동' 부문에 교실 생태교육에서 실천한 일회용품 줄이기·다회용기 사용 캠페인과 바다거북·육지거북 서식지 보존 메시지를 결합해 120초 이내 숏폼으로 응모하기 좋습니다.","source":"위비티(wevity.com) · 콘테스트코리아 · 올콘"},{"id":"cp-unicef-sel-2027","title":"유니세프 한국위원회 2027 사회정서학습 수업사례 공모전","org":"유니세프 한국위원회","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=111402","status":"next_year","start":"2026-11-02","urgency":"slate","expected_month":11,"last_period":"2026-11-02 ~ 2026-11-30 (매년 11월 차년도 공모 예상)","period_text":"2026-11-02 ~ 2026-11-30 (매년 11월 차년도 공모 예상)","verified":true,"target":"전국 유치원·어린이집·초·중·고·특수학교 교사 및 사설·상담기관 종사자","prize_text":"총 800만 원+ 상당 시상품 (대상 1팀 200만 원, 최우수 3팀 각 100만 원, 우수 6팀 각 50만 원, 특별상 3팀 별도)","prize_amount_krw":8000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","사회정서·인성"],"activity_tags":["강아지","육지거북","사회정서·인성","교사 부문","수업사례"],"fit_score":87,"strategy_tip":"아날로그 교육 부문(유아·초등부)이 교사-학생 상호작용과 정서적 유대 강조 사례를 뽑으므로 강아지 '보리' 교감 활동·육지거북 '오레오' 돌봄 일기를 통한 공감·자기조절(SEL) 수업으로 완벽히 매칭됩니다. 2027년 11월 접수 전 한 해 동안 수업 증빙 자료를 모아두세요.","source":"위비티(wevity.com) · 링커리어 · 유니세프 한국위원회"},{"id":"eco_fowi_citizen_proposal","title":"2026년 산림복지 국민제안 공모전","org":"한국산림복지진흥원","category":"생태·환경교육","url":"https://www.fowi.or.kr","status":"next_year","start":"2026-11-13","urgency":"slate","expected_month":11,"last_period":"2026.11.13.(금) ~ 2026.11.30.(월)","period_text":"2026.11.13.(금) ~ 2026.11.30.(월)","verified":true,"target":"국민 누구나 (일상 속 맞춤형 산림복지서비스·융복합 아이디어)","prize_text":"총상금 300만 원 (10점, 온라인 온누리상품권) / 대상(1점) 70만 원, 최우수상(2점) 각 50만 원, 우수상(3점) 각 30만 원, 장려상(4점) 각 10만 원","prize_amount_krw":700000,"prize_estimate":false,"has_award":true,"tags":["강아지","동물복지 특화","사회정서·인성","생태전환"],"activity_tags":["숲교육","동물교감","강아지교감","생태전환","치유교육"],"fit_score":80,"strategy_tip":"강아지 교감 활동과 숲 치유·생태교육을 접목한 '반려동물·아동 정서회복 융복합 산림복지 프로그램' 아이디어로 제출하면 차별화된 융복합 제안으로 높은 점수를 기대할 수 있습니다.","source":"한국산림복지진흥원 (fowi.or.kr)"},{"id":"awg-14","title":"CREPET AWARDS 2026 반려용품 디자인 공모전","org":"주식회사 에이아이아트 / 미술당","category":"동물복지 특화","url":"https://www.aiarts.kr/en/","status":"next_year","start":"2026-11-01","deadline":"2026-12-10","urgency":"slate","expected_month":11,"last_period":"2026-11-01 ~ 2026-12-10 (2026-12-20 결과발표, 연말 정례 기대)","period_text":"2026-11-01 ~ 2026-12-10 (2026-12-20 결과발표, 연말 정례 기대)","verified":true,"target":"반려동물과 디자인에 관심 있는 누구나 (개인 또는 2인 팀, 전공 제한 없음, AI 활용 가능)","prize_text":"총상금 210만 원 (대상 100만 원, 최우수 50만 원, 우수 30만 원×2 / 상품화 검토·멘토링·디자인권 상담 특전)","prize_amount_krw":2100000,"prize_estimate":false,"has_award":true,"tags":["육지거북","강아지","동물복지 특화"],"activity_tags":["강아지","육지거북","동물복지 특화","AI디자인","아이디어"],"fit_score":74,"strategy_tip":"2026년 12월 10일 방금 마감된 연말 공모전으로 내년 11월 재공고 대비가 가능합니다. 생성형 AI 활용이 허용되므로 교실 내 소형 동물(육지거북) 안전 사육 보조용품이나 어린이용 펫티켓 교구·안전 산책용품 컨셉으로 출품할 수 있습니다.","source":"에이아이아트 / 위비티 / 씽크콘테스트"},{"id":"teacher-keris-ai-digital-2026","title":"2026년 AI·디지털 활용 연구·선도학교 우수사례 공모전","org":"교육부 · 16개 시·도교육청 · 한국교육학술정보원(KERIS)","category":"수업사례·교육연구","url":"https://www.keris.or.kr","status":"next_year","start":"2026-11-04","urgency":"slate","expected_month":11,"last_period":"2026-11-04 ~ 2026-11-27 접수, 2026년 12월 말 발표, 2027-01-28 시상 예정","period_text":"2026-11-04 ~ 2026-11-27 접수, 2026년 12월 말 발표, 2027-01-28 시상 예정","verified":true,"target":"AI·디지털 활용 연구·선도학교 소속 교원 (개인 1·2 및 단체 부문)","prize_text":"대상(3점, 교육부장관상) 각 100만 원, 최우수(6점) 각 50만 원, 우수(6점) 각 30만 원, 장려(12점) 각 20만 원(KERIS 원장상) (총상금 1,020만 원)","prize_amount_krw":1000000,"prize_estimate":false,"has_award":true,"tags":["육지거북"],"activity_tags":["육지거북","수업사례·교육연구","에듀테크"],"fit_score":61,"strategy_tip":"소속 학교가 연구·선도학교로 지정되어 있다면 도전 가능. 오레오 사육환경 센서 데이터 분석·AI 관찰일지 피드백·디지털 동물보호 캠페인 제작 등 생명존중×에듀테크 융합 사례로 제출하세요.","source":"한국교육학술정보원(keris.or.kr) 공식 공고 확인"},{"id":"cp-dicasi-animal-1","title":"제1회 동물사랑 디카시 공모전","org":"한국디카시인협회 서울북부지회","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112148","status":"next_year","start":"2026-11-01","urgency":"slate","expected_month":11,"last_period":"2026-11-01 ~ 2026-11-30 (연례 개최 시 11월 접수 예상)","period_text":"2026-11-01 ~ 2026-11-30 (연례 개최 시 11월 접수 예상)","verified":true,"target":"누구나 참여 가능 (재외동포·외국인 포함, 1인 2편)","prize_text":"총상금 300만 원 (대상 100만 원, 최우수 50만 원, 우수 30만 원, 장려 20만 원, 가작 10만 원×10)","prize_amount_krw":3000000,"prize_estimate":false,"has_award":true,"tags":["강아지","동물복지 특화","사회정서·인성"],"activity_tags":["강아지","동물사랑","디카시·사진시","생명존중"],"fit_score":32,"strategy_tip":"주제가 '동물사랑(포유류에 한함)'으로 제한되어 육지거북 대신 강아지 '보리' 사진과 짧은 시(디카시) 2편으로 응모해야 합니다. 교실·일상 속 보리와의 따뜻한 교감 장면을 5행 이내 압축 시로 다듬어 2027년 차기 공고를 노리세요.","source":"위비티(wevity.com) · 콘테스트코리아"},{"id":"cp-hwapo-biodiv-2026","title":"효성그룹과 함께 기록하는 화포천습지 생물다양성 사진 공모전","org":"김해시 · (사)김해화포천생태관광협회 (후원: 효성그룹)","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112086","status":"next_year","start":"2026-11-05","urgency":"slate","expected_month":11,"last_period":"2026-11-05 ~ 2026-12-04 (매년 11월 접수 예상)","period_text":"2026-11-05 ~ 2026-12-04 (매년 11월 접수 예상)","verified":true,"target":"전 국민 누구나 (개인 참가, 1인 1작품)","prize_text":"총상금 600만 원 (최우수 100만 원, 우수 70만 원×2, 장려 40만 원×3, 입선 15만 원×16 / 김해시장상)","prize_amount_krw":6000000,"prize_estimate":false,"has_award":true,"tags":["육지거북","생태전환"],"activity_tags":["생물다양성","생태사진","자연관찰","야생생물"],"fit_score":27,"strategy_tip":"습지·야생생물·철새 생태 사진으로 총 22명에게 상금을 지급해 입상 확률이 높습니다(입선도 15만 원). 육지거북 '오레오' 관찰로 길러진 파충류·습지 생물 생태 촬영 역량을 활용해 가을철 현장 출사 작품으로 응모하세요.","source":"위비티(wevity.com) · 콘테스트코리아 · 김해시"},{"id":"awg-11","title":"2025 울산 반려동물 동반여행 아이디어 공모전","org":"울산문화관광재단","category":"동물복지 특화","url":"https://uctf.or.kr","status":"next_year","start":"2025-11-03","deadline":"2025-11-23","urgency":"slate","expected_month":11,"last_period":"2025-11-03 ~ 2025-11-23 (하반기 11월 기준, 차기 회차 공고 확인 필요)","period_text":"2025-11-03 ~ 2025-11-23 (하반기 11월 기준, 차기 회차 공고 확인 필요)","verified":true,"target":"반려동물 및 관광에 관심 있는 대한민국 국민 누구나 (전국 개인)","prize_text":"총상금 650만 원 (대상 200만 원, 최우수 100만 원, 우수 50만 원×3, 장려 20만 원×10)","prize_amount_krw":6500000,"prize_estimate":false,"has_award":true,"tags":["강아지","동물복지 특화"],"activity_tags":["강아지","동물복지 특화","아이디어","반려동물문화"],"fit_score":20,"strategy_tip":"전국 누구나 참가 가능하고 수상 인원이 15명으로 비교적 넉넉합니다. 초등교사의 교육적 시각을 녹인 '가족·어린이 동반 펫티켓 체험 여행 코스' 및 반려견 교육 미션 워크북 아이디어로 제안하면 차별화됩니다.","source":"울산문화관광재단 / 위비티 / 한국경제"},{"id":"cp-taean-pet-trip-2026","title":"태안 반려동물 동반 여행 사진 공모전","org":"태안군청","category":"일반·콘텐츠 공모","url":"https://www.wevity.com/?c=find&s=1&gbn=view&ix=112123","status":"next_year","start":"2026-11-01","urgency":"slate","expected_month":11,"last_period":"2026-11-01 ~ 2026-11-30 (매년 11월 접수 예상)","period_text":"2026-11-01 ~ 2026-11-30 (매년 11월 접수 예상)","verified":true,"target":"전국 모든 반려인 (1인 3점 이내, 펫티켓 준수 필수)","prize_text":"총상금 260만 원 (대상 50만 원, 최우수 30만 원×2, 우수 20만 원×5, 장려 10만 원×5 + 참가상 굿즈)","prize_amount_krw":2600000,"prize_estimate":false,"has_award":true,"tags":["강아지","동물복지 특화"],"activity_tags":["강아지","반려동물","사진","펫티켓","여행"],"fit_score":20,"strategy_tip":"전국 반려인 누구나 참여 가능하며 총 18명 본상 시상으로 당첨 확률이 높습니다. 강아지 '보리'와 태안의 반려동물 동반 가능 해변·놀이터에서 목줄 착용 등 펫티켓을 지키는 행복한 순간을 촬영해 출품하세요.","source":"위비티(wevity.com) · 콘테스트코리아 · 태안군청"}]}</script>
 <script>
 (function(){
 "use strict";
@@ -227,8 +809,17 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 function loadStore(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");return {fav:s.fav||{},notes:s.notes||{}}}catch(e){return {fav:{},notes:{}}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function safeUrl(u){return /^https:\/\//.test(u||"")?u:"#"}
-function won(n){if(!n)return "";if(n>=100000000)return (n/100000000).toFixed(n%100000000?1:0)+"억원";if(n>=10000)return Math.round(n/10000).toLocaleString("ko-KR")+"만원";return n.toLocaleString("ko-KR")+"원"}
+function safeUrl(u){return /^https?:\/\//.test(u||"")?u:"#"}
+function won(n){
+  if(!n)return "";
+  if(n>=100000000){
+    var eok=Math.floor(n/100000000);
+    var rem=Math.round((n%100000000)/10000);
+    return rem?eok+"억 "+rem.toLocaleString("ko-KR")+"만원":eok+"억원";
+  }
+  if(n>=10000)return Math.round(n/10000).toLocaleString("ko-KR")+"만원";
+  return n.toLocaleString("ko-KR")+"원";
+}
 
 /* theme */
 var root=document.documentElement;
@@ -238,13 +829,55 @@ applyTheme(savedTheme||(window.matchMedia&&matchMedia("(prefers-color-scheme: da
 $("#theme").addEventListener("click",function(){var t=root.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(t);try{localStorage.setItem(KEY+":theme",t)}catch(e){}});
 
 /* controls */
-$$(".pill button").forEach(function(b){b.addEventListener("click",function(){st.view=b.dataset.view;$$(".pill button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
+$$(".seg button").forEach(function(b){b.addEventListener("click",function(){st.view=b.dataset.view;$$(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
 $$("[data-status]").forEach(function(b){b.addEventListener("click",function(){st.status=b.dataset.status;$$("[data-status]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
-$("#sort").addEventListener("change",function(e){st.sort=e.target.value;render()});
+$("#sort").addEventListener("change",function(e){st.sort=e.target.value;syncOrbitStates();render()});
 $("#q").addEventListener("input",function(e){st.q=e.target.value.trim().toLowerCase();render()});
 $("#exp").addEventListener("click",exportBackup);
 $("#impbtn").addEventListener("click",function(){$("#imp").click()});
 $("#imp").addEventListener("change",importBackup);
+$("#reset").addEventListener("click",function(){
+  st.status="all";st.tags=[];st.sort="deadline";st.q="";
+  $("#sort").value="deadline";$("#q").value="";
+  $$("[data-status]").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.status==="all"))});
+  buildTags();syncOrbitStates();render();
+});
+
+/* radar orbit quick filters */
+$$(".orbit-node").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    if(btn.dataset.quickTag){
+      var t=btn.dataset.quickTag;
+      var k=st.tags.indexOf(t);
+      if(k>=0)st.tags.splice(k,1);else st.tags=[t];
+      buildTags();syncOrbitStates();render();
+    }else if(btn.dataset.quickSort){
+      st.sort=st.sort===btn.dataset.quickSort?"deadline":btn.dataset.quickSort;
+      $("#sort").value=st.sort;
+      syncOrbitStates();render();
+    }
+  });
+});
+function syncOrbitStates(){
+  $$(".orbit-node").forEach(function(btn){
+    var active=false;
+    if(btn.dataset.quickTag)active=st.tags.indexOf(btn.dataset.quickTag)>=0;
+    else if(btn.dataset.quickSort)active=st.sort===btn.dataset.quickSort;
+    btn.setAttribute("data-active",String(active));
+  });
+}
+
+function updateStatusCounts(){
+  var all=DATA.items.length;
+  var open=DATA.items.filter(function(i){return i.status==="active"||i.status==="upcoming"}).length;
+  var next=DATA.items.filter(function(i){return i.status==="next_year"}).length;
+  var fav=DATA.items.filter(function(i){return !!store.fav[i.id]}).length;
+  var map={all:["전체",all],open:["접수중·예정",open],next_year:["2027 내년 대비",next],fav:["★ 찜한 공고",fav]};
+  $$("[data-status]").forEach(function(b){
+    var pair=map[b.dataset.status];
+    if(pair)b.innerHTML=esc(pair[0])+'<span class="n">'+pair[1]+"</span>";
+  });
+}
 
 function buildTags(){
   var row=$("#tagrow");$$(".chip.tag",row).forEach(function(c){c.remove()});
@@ -252,7 +885,7 @@ function buildTags(){
     var n=DATA.items.filter(function(i){return (i.tags||[]).indexOf(t)>=0}).length;
     var b=document.createElement("button");b.type="button";b.className="chip tag";b.setAttribute("aria-pressed",String(st.tags.indexOf(t)>=0));
     b.innerHTML=esc(t)+'<span class="n">'+n+"</span>";
-    b.addEventListener("click",function(){var k=st.tags.indexOf(t);if(k>=0)st.tags.splice(k,1);else st.tags.push(t);b.setAttribute("aria-pressed",String(k<0));render()});
+    b.addEventListener("click",function(){var k=st.tags.indexOf(t);if(k>=0)st.tags.splice(k,1);else st.tags.push(t);b.setAttribute("aria-pressed",String(k<0));syncOrbitStates();render()});
     row.appendChild(b);
   });
 }
@@ -263,7 +896,10 @@ function filtered(){
     if(st.status==="next_year"&&i.status!=="next_year")return false;
     if(st.status==="fav"&&!store.fav[i.id])return false;
     if(st.tags.length&&!st.tags.every(function(t){return (i.tags||[]).indexOf(t)>=0}))return false;
-    if(st.q){var hay=[i.title,i.org,i.strategy_tip,i.prize_text,i.target,(i.tags||[]).join(" ")].join(" ").toLowerCase();if(hay.indexOf(st.q)<0)return false}
+    if(st.q){
+      var hay=[i.title,i.org,i.category,i.strategy_tip,i.prize_text,i.target,i.period_text,i.last_period,(i.tags||[]).join(" "),(i.activity_tags||[]).join(" ")].join(" ").toLowerCase();
+      if(hay.indexOf(st.q)<0)return false;
+    }
     return true;
   });
   var so={active:0,upcoming:1,next_year:2};
@@ -276,64 +912,97 @@ function filtered(){
 }
 
 function dateBlock(i){
-  if(i.status==="next_year"){var m=i.expected_month;return '<div class="date" aria-label="2027년 '+(m||"")+'월 예상"><span class="m">2027</span><span class="d">'+(m?m+"월":"-")+'</span><span class="dd">예상</span></div>'}
+  if(i.status==="next_year"){
+    var m=i.expected_month;
+    return '<div class="date" aria-label="2027년 '+(m||"")+'월 예상"><span class="m">2027</span><span class="d">'+(m?m+"월":"-")+'</span><span class="dd">예상</span></div>';
+  }
   var d=i.deadline?new Date(i.deadline+"T00:00:00"):null;
-  if(!d)return '<div class="date"><span class="m">접수중</span><span class="d">·</span><span class="dd">원문 확인</span></div>';
+  if(!d){
+    if(i.status==="upcoming"){
+      var um=i.expected_month;
+      return '<div class="date" aria-label="접수예정 '+(um?um+"월":"곧")+'"><span class="m">예정</span><span class="d">'+(um?um+"월":"곧")+'</span><span class="dd">공고 대기</span></div>';
+    }
+    return '<div class="date" aria-label="상시 접수중"><span class="m">접수중</span><span class="d">상시</span><span class="dd">원문 확인</span></div>';
+  }
   var label=i.dday===0?"D-DAY":(i.status==="upcoming"?"예정 D-"+i.dday:"D-"+i.dday);
   return '<div class="date" aria-label="마감 '+(d.getMonth()+1)+'월 '+d.getDate()+'일, '+label+'"><span class="m">'+(d.getMonth()+1)+'월</span><span class="d">'+d.getDate()+'</span><span class="dd">'+label+"</span></div>";
 }
-function prizeLine(i){
+
+function prizeBlock(i){
   var parts=[];
-  if(i.prize_amount_krw)parts.push('<span>상금·지원금 <span class="amt">'+(i.prize_estimate?"약 ":"")+won(i.prize_amount_krw)+"</span>"+(i.prize_estimate?' <span class="est">(추정)</span>':"")+"</span>");
-  else if(i.prize_text)parts.push("<span>"+esc(i.prize_text)+"</span>");
-  if(i.has_award)parts.push('<span class="aw">표창 · '+esc(i.award_text||"상장 수여")+"</span>");
-  if(!parts.length)parts.push("<span>상금·표창 정보는 원문 공고에서 확인</span>");
-  return parts.join("");
+  if(i.prize_amount_krw){
+    parts.push('<span class="amt">'+(i.prize_estimate?"약 ":"")+won(i.prize_amount_krw)+"</span>"+(i.prize_estimate?'<span class="est">(추정)</span>':""));
+  }else if(i.prize_text){
+    parts.push("<span>"+esc(i.prize_text)+"</span>");
+  }else{
+    parts.push("<span>상금·지원 내용 원문 확인</span>");
+  }
+  if(i.has_award)parts.push('<span class="aw">'+esc(i.award_text||"표창·상장")+"</span>");
+  var detail=(i.prize_amount_krw&&i.prize_text)?'<p class="prize-sub">'+esc(i.prize_text)+"</p>":"";
+  return '<div class="prize">'+parts.join("")+"</div>"+detail;
 }
+
 function progress(id){var n=store.notes[id];if(!n)return "";var c=(n.checks||[]).filter(Boolean).length;return c?'<span class="prog">'+c+"/"+CHECKS.length+"</span>":(n.memo?'<span class="prog">메모</span>':"")}
 var STATUS_LABEL={active:"접수중",upcoming:"접수예정",next_year:"2027 대비"};
 
 function card(i){
   var fav=!!store.fav[i.id];
-  var sched=i.last_period?((i.status==="next_year"?"2026 일정: ":"일정: ")+esc(i.last_period)+(i.verified===false&&i.last_period.indexOf("추정")<0?" · 예년 기준 추정":"")):"";
-  return '<article class="card u-'+esc(i.urgency)+'" data-id="'+esc(i.id)+'"><div class="cin">'+
+  var period=i.period_text||i.last_period||"";
+  var sched=period?((i.status==="next_year"?"예년 일정 · ":"일정 · ")+esc(period)+(i.verified===false&&period.indexOf("추정")<0?" (추정)":"")):"";
+  return '<article class="card u-'+esc(i.urgency)+'" data-id="'+esc(i.id)+'">'+
     '<div class="chead">'+dateBlock(i)+'<div class="ht"><p class="org">'+esc(i.org)+'</p><h3 class="ttl">'+esc(i.title)+'</h3></div>'+
     '<button class="star" type="button" data-fav="'+esc(i.id)+'" aria-pressed="'+fav+'" aria-label="찜하기"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>'+
-    '<div class="well"><div class="prize">'+prizeLine(i)+'</div><p class="tip"><b>멍스쿨 포인트</b>'+esc(i.strategy_tip)+"</p></div>"+
+    '<div class="float-box">'+prizeBlock(i)+'<p class="tip"><b>멍스쿨 포인트</b>'+esc(i.strategy_tip)+"</p></div>"+
     (sched?'<p class="meta">'+sched+"</p>":"")+
-    '<div class="chips"><span class="stat">'+STATUS_LABEL[i.status]+'</span><span class="fit">적합도 '+i.fit_score+"</span>"+(i.tags||[]).map(function(t){return '<span class="tchip">'+esc(t)+"</span>"}).join("")+"</div>"+
+    '<div class="chips"><span class="stat">'+STATUS_LABEL[i.status]+'</span><span class="fit">적합도 '+i.fit_score+"</span>"+(i.tags||[]).slice(0,4).map(function(t){return '<span class="tchip">'+esc(t)+"</span>"}).join("")+"</div>"+
     '<div class="acts"><a class="btn pri" href="'+esc(safeUrl(i.url))+'" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><button class="btn" type="button" data-open="'+esc(i.id)+'">메모·체크리스트 '+progress(i.id)+"</button></div>"+
-    "</div></article>";
+    "</article>";
 }
 
 function renderCards(items){
   if(!items.length)return '<div class="grid"><div class="empty">조건에 맞는 공고가 없어요. 필터를 바꿔 보세요.</div></div>';
   return '<div class="grid">'+items.map(card).join("")+"</div>";
 }
-function tlBtn(i){return '<button type="button" class="tlitem" data-open="'+esc(i.id)+'"><span class="dot '+esc(i.urgency)+'"></span><span>'+esc(i.title)+(store.fav[i.id]?' <span class="s">★</span>':"")+"</span></button>"}
+
+function tlBtn(i){
+  var p=i.prize_amount_krw?'<span class="tl-prize">'+won(i.prize_amount_krw)+"</span>":"";
+  return '<button type="button" class="tlitem" data-open="'+esc(i.id)+'"><span class="dot '+esc(i.urgency)+'"></span><span class="tl-txt">'+esc(i.title)+(store.fav[i.id]?' <span class="s">★</span>':"")+"</span>"+p+"</button>";
+}
+
 function renderTimeline(items){
-  var now=items.filter(function(i){return i.status!=="next_year"&&(!i.deadline||i.deadline<"2027-01-01")});
+  var now=items.filter(function(i){
+    if(i.status==="active"&&(!i.deadline||i.deadline<"2027-01-01"))return true;
+    if(i.status==="upcoming"&&!i.deadline&&i.expected_month===12)return true;
+    return false;
+  });
   var months=[];for(var m=1;m<=12;m++)months.push([]);
   items.forEach(function(i){
     if(now.indexOf(i)>=0)return;
-    var mm=i.status==="next_year"?i.expected_month:(i.deadline?+i.deadline.slice(5,7):i.expected_month);
+    var mm=i.status==="next_year"?i.expected_month:(i.deadline&&i.deadline>="2027-01-01"?+i.deadline.slice(5,7):i.expected_month);
     if(mm>=1&&mm<=12)months[mm-1].push(i);
   });
   var h="";
-  if(now.length)h+='<div class="now"><h2>지금 접수중 (2026.12)</h2>'+now.map(tlBtn).join("")+"</div>";
-  h+='<div class="tl">'+months.map(function(list,k){return '<section class="month'+(list.length?"":" zero")+'"><div class="mi"><header><h2>'+(k+1)+'월</h2><span class="cnt">'+(list.length?list.length+"건":"없음")+"</span></header>"+list.map(tlBtn).join("")+"</div></section>"}).join("")+"</div>";
+  if(now.length){
+    h+='<section class="now"><div class="now-head"><h2>지금 접수중 · 상시 · 12월 예정</h2><span class="cnt" style="font-size:11.5px;color:var(--mute);font-weight:700">'+now.length+'건</span></div><div class="now-list">'+now.map(tlBtn).join("")+"</div></section>";
+  }
+  h+='<div class="tl">'+months.map(function(list,k){
+    return '<section class="month'+(list.length?"":" zero")+'"><header><h2>'+(k+1)+'월</h2><span class="cnt">'+(list.length?list.length+"건":"없음")+'</span></header><div class="tl-stack">'+list.map(tlBtn).join("")+"</div></section>";
+  }).join("")+"</div>";
   return h;
 }
 
 function render(){
+  updateStatusCounts();
   var items=filtered();
-  $("#count").textContent=items.length+"건 표시 · "+(st.view==="cards"?"카드 보기":"2027 연간 타임라인 (예상 공고 월 기준)");
+  var hasFilter=st.status!=="all"||st.tags.length>0||!!st.q||st.sort!=="deadline";
+  $("#reset").hidden=!hasFilter;
+  $("#count").innerHTML="<b>"+items.length+"건</b> 표시 · "+(st.view==="cards"?"카드 보기":"2027 연간 타임라인 (예상 공고 월 기준)");
   $("#view").innerHTML=st.view==="cards"?renderCards(items):renderTimeline(items);
 }
 
 document.addEventListener("click",function(e){
   var f=e.target.closest("[data-fav]");
-  if(f){var id=f.dataset.fav;if(store.fav[id])delete store.fav[id];else store.fav[id]=1;save();f.setAttribute("aria-pressed",String(!!store.fav[id]));if(st.status==="fav")render();return}
+  if(f){var id=f.dataset.fav;if(store.fav[id])delete store.fav[id];else store.fav[id]=1;save();f.setAttribute("aria-pressed",String(!!store.fav[id]));updateStatusCounts();if(st.status==="fav")render();return}
   var o=e.target.closest("[data-open]");
   if(o){openDialog(o.dataset.open)}
 });
@@ -342,13 +1011,18 @@ var dlg=$("#dlg");
 function openDialog(id){
   var i=DATA.items.filter(function(x){return x.id===id})[0];if(!i)return;
   var n=store.notes[id]||{memo:"",checks:[]};
-  $("#dlgBody").innerHTML='<p class="org" style="margin:0">'+esc(i.org)+'</p><h2 id="dlgTitle">'+esc(i.title)+"</h2>"+
-    "<dl><dt>상태</dt><dd>"+STATUS_LABEL[i.status]+(i.dday!=null?" · D-"+i.dday:"")+(i.status==="next_year"&&i.expected_month?" · 2027년 "+i.expected_month+"월 예상":"")+"</dd>"+
-    (i.last_period?"<dt>지난 일정</dt><dd>"+esc(i.last_period)+(i.verified===false?" (예년 기준 추정)":"")+"</dd>":"")+
-    (i.target?"<dt>대상</dt><dd>"+esc(i.target)+"</dd>":"")+
-    '<dt>상금·표창</dt><dd>'+prizeLine(i).replace(/<[^>]+>/g," ").replace(/\s+/g," ")+"</dd>"+
-    "<dt>활용 포인트</dt><dd>"+esc(i.strategy_tip)+"</dd>"+
-    '<dt>원문</dt><dd><a href="'+esc(safeUrl(i.url))+'" target="_blank" rel="noopener noreferrer">'+esc(i.url)+"</a></dd></dl>"+
+  var period=i.period_text||i.last_period||"";
+  $("#dlgBody").innerHTML=
+    '<div class="dlg-card">'+
+      '<p class="org" style="margin:0">'+esc(i.org)+(i.category?" · "+esc(i.category):"")+'</p>'+
+      '<h2 id="dlgTitle">'+esc(i.title)+"</h2>"+
+      "<dl><dt>상태</dt><dd>"+STATUS_LABEL[i.status]+(i.dday!=null?" · D-"+i.dday:"")+(i.status==="next_year"&&i.expected_month?" · 2027년 "+i.expected_month+"월 예상":"")+"</dd>"+
+      (period?"<dt>일정</dt><dd>"+esc(period)+(i.verified===false&&period.indexOf("추정")<0?" (예년 기준 추정)":"")+"</dd>":"")+
+      (i.target?"<dt>대상</dt><dd>"+esc(i.target)+"</dd>":"")+
+      '<dt>상금·표창</dt><dd>'+(i.prize_amount_krw?"<b>"+(i.prize_estimate?"약 ":"")+won(i.prize_amount_krw)+"</b> ":"")+esc(i.prize_text||"")+(i.has_award?" · "+esc(i.award_text||"표창/상장 수여"):"")+"</dd>"+
+      "<dt>활용 포인트</dt><dd>"+esc(i.strategy_tip)+"</dd>"+
+      '<dt>원문</dt><dd><a href="'+esc(safeUrl(i.url))+'" target="_blank" rel="noopener noreferrer">'+esc(i.url)+"</a></dd></dl>"+
+    "</div>"+
     '<div class="checks" role="group" aria-label="준비 체크리스트">'+CHECKS.map(function(c,k){return '<label><input type="checkbox" data-ck="'+k+'"'+(n.checks&&n.checks[k]?" checked":"")+"> "+esc(c)+"</label>"}).join("")+"</div>"+
     '<label><span class="sr">준비 메모</span><textarea id="memo" placeholder="준비 메모 (예: 오레오 관찰일지 3월분 스캔, 공동 제출자 확인)">'+esc(n.memo||"")+"</textarea></label>"+
     '<div class="drow"><span class="saved" id="saved"></span><button class="btn" type="button" id="dlgFav" style="flex:none;padding:0 14px">'+(store.fav[id]?"★ 찜 해제":"☆ 찜하기")+'</button><button class="btn pri" type="button" id="dlgClose" style="flex:none;padding:0 18px">닫기</button></div>';
@@ -379,9 +1053,9 @@ function applyData(d){
   $("#stamp").textContent=isNaN(g)?d.generated_at:g.toLocaleString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
   var ss=d.source_stats||{};
   $("#src").innerHTML=Object.keys(ss).map(function(k){var s=ss[k];return "<span>"+esc(s.name)+" · "+(s.ok?s.count+"건":"수집 실패")+"</span>"}).join("");
-  buildTags();render();
+  buildTags();syncOrbitStates();render();
 }
-if(location.hash==="#timeline"){st.view="timeline";$$(".pill button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.view==="timeline"))})}
+if(location.hash==="#timeline"){st.view="timeline";$$(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.view==="timeline"))})}
 applyData(DATA);
 if(location.protocol!=="file:"&&window.fetch){
   fetch("./data.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items&&d.generated_at!==DATA.generated_at)applyData(d)}).catch(function(){});
