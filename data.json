@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-22T17:26:18+09:00",
+ "generated_at": "2026-12-24T19:00:10+09:00",
  "url": "https://gwajo-glitch.github.io/animal-contest-radar/",
  "title": "멍스쿨 공모전·연구사업 레이더",
  "summary": {
-  "total": 139,
-  "active": 12,
-  "upcoming": 15,
-  "next_year": 112
+  "total": 158,
+  "active": 18,
+  "upcoming": 16,
+  "next_year": 124
  },
  "source_stats": {
   "apms": {
@@ -19,31 +19,31 @@
    "name": "동물보호·복지 공모전 페이지",
    "ok": true,
    "count": 1,
-   "ms": 203
+   "ms": 233
   },
   "keep": {
    "name": "국가환경교육센터 KEEP 공지",
    "ok": true,
-   "count": 0,
-   "ms": 609
+   "count": 1,
+   "ms": 687
   },
   "wevity": {
    "name": "위비티 동물·교육 18개 검색어",
    "ok": true,
-   "count": 2,
-   "ms": 7187
+   "count": 3,
+   "ms": 49000
   },
   "contestkorea": {
    "name": "콘테스트코리아 동물·교육 17개 검색어",
    "ok": true,
    "count": 0,
-   "ms": 24828
+   "ms": 28078
   },
   "gise": {
    "name": "경기도교육청미래과학교육원 대회자료실(교원 대상)",
    "ok": true,
    "count": 0,
-   "ms": 219
+   "ms": 265
   },
   "seed": {
    "name": "연례 시드 DB(2026 마감 → 2027 대비)",
@@ -53,50 +53,10 @@
   "discoveries": {
    "name": "공모전 조사 자료",
    "ok": true,
-   "count": 134
+   "count": 155
   }
  },
  "items": [
-  {
-   "id": "cp-kkot-life-care-2026",
-   "title": "우리 삶 속의 생명과 돌봄 이야기 공모전",
-   "org": "가톨릭꽃동네대학교 (후원: 교육부 · 충청북도 · 충북지역대학혁신지원센터)",
-   "category": "일반·콘텐츠 공모",
-   "url": "http://www.kkot.ac.kr/base/board/read?boardManagementNo=1261&boardNo=26640&menuLevel=3&menuNo=60",
-   "status": "active",
-   "start": "2026-11-23",
-   "deadline": "2026-12-22",
-   "dday": 0,
-   "urgency": "red",
-   "expected_month": 12,
-   "last_period": "2026-11-23 ~ 2026-12-22 (현재 접수중, 결과발표 2026-12-29)",
-   "period_text": "2026-11-23 ~ 2026-12-22 (현재 접수중, 결과발표 2026-12-29)",
-   "verified": true,
-   "target": "대한민국 국민 누구나 (제한없음)",
-   "prize_text": "총 350만 원 상당 상품 (대상 1점 스마트워치, 우수상 5점 무선이어폰, 참가상 기프티콘)",
-   "prize_amount_krw": 3500000,
-   "prize_estimate": false,
-   "has_award": true,
-   "tags": [
-    "육지거북",
-    "강아지",
-    "동물복지 특화",
-    "사회정서·인성",
-    "지역학습·공유학교",
-    "연구·지원사업"
-   ],
-   "activity_tags": [
-    "육지거북",
-    "강아지",
-    "생명존중",
-    "돌봄",
-    "수필·영상·그림",
-    "현재접수중"
-   ],
-   "fit_score": 95,
-   "strategy_tip": "마감(12/22) D-2 초임박 공모전으로 형식·분량 제한 없이 만화·영상·수필·시·사진·그림 모두 가능합니다. 육지거북 '오레오'를 돌보며 배운 생명존중·자기돌봄 이야기나 강아지 '보리'와의 교감 에세이·짧은 숏폼으로 즉시 출품할 수 있습니다.",
-   "source": "콘테스트코리아 · 링커리어 · 가톨릭꽃동네대학교"
-  },
   {
    "id": "eco_kengo_2027_support",
    "title": "2027년도 민간환경단체 환경보전활동 지원사업 (커뮤니티 유형 포함)",
@@ -106,7 +66,7 @@
    "status": "active",
    "start": "2026-12-07",
    "deadline": "2026-12-24",
-   "dday": 2,
+   "dday": 0,
    "urgency": "red",
    "expected_month": 12,
    "last_period": "2026.12.07.(월) ~ 2026.12.24.(목) 18:00 (2027년도 사업 현재 접수중)",
@@ -137,6 +97,41 @@
    "source": "생태전환지원재단 (kengo.or.kr)"
   },
   {
+   "id": "ai-8b67941d9f",
+   "title": "Art of Conservation Bird Art Contest 2026-27 (세계 K-12 새 그림대회)",
+   "org": "Wildlife Forever",
+   "category": "야생동물 그림 공모전(국제)",
+   "url": "https://www.theartofconservation.org/bird-art-contest",
+   "status": "active",
+   "deadline": "2026-12-30",
+   "dday": 6,
+   "urgency": "red",
+   "expected_month": 12,
+   "last_period": "2026-12-30 마감 (11-30에서 연장)",
+   "period_text": "2026-12-30 마감 (11-30에서 연장)",
+   "verified": true,
+   "target": "전 세계 K-12 학생(5~18세), 초등 1~3학년·4~6학년 등 5개 학년부",
+   "prize_text": "",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "육지거북",
+    "동물복지 특화",
+    "생태전환"
+   ],
+   "activity_tags": [
+    "그림",
+    "야생동물",
+    "조류",
+    "생물다양성",
+    "온라인접수"
+   ],
+   "fit_score": 68,
+   "strategy_tip": "겨울방학 전후에 서식지 속 새 한 종을 조사해 그리는 수업 결과물을 온라인으로 바로 낼 수 있다(남은 기간이 짧다). 학생 정보가 해외 주최 측에 제출되므로 보호자 동의가 필요하다.",
+   "source": "주최 측 페이지 직접 확인, 2026-12-24"
+  },
+  {
    "id": "teacher-miraen-korean-2026",
    "title": "2026 초등 국어 교과서 단원 설계 콘테스트",
    "org": "㈜미래엔 (후원: 국정도서국어편찬위원회·한국초등국어교육연구소)",
@@ -145,8 +140,8 @@
    "status": "active",
    "start": "2026-09-01",
    "deadline": "2026-12-31",
-   "dday": 9,
-   "urgency": "orange",
+   "dday": 7,
+   "urgency": "red",
    "expected_month": 9,
    "last_period": "2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)",
    "period_text": "2026-09-01 ~ 2026-12-31 (결과발표 2027-02-05)",
@@ -182,8 +177,8 @@
    "status": "active",
    "start": "2026-09-03",
    "deadline": "2026-12-31",
-   "dday": 9,
-   "urgency": "orange",
+   "dday": 7,
+   "urgency": "red",
    "expected_month": 9,
    "last_period": "2026-09-03 ~ 2026-12-31 (사진 60건·영상 15건 선착순 마감 시까지 현재 접수중)",
    "period_text": "2026-09-03 ~ 2026-12-31 (사진 60건·영상 15건 선착순 마감 시까지 현재 접수중)",
@@ -221,8 +216,8 @@
    "status": "active",
    "start": "2026-12-01",
    "deadline": "2026-12-31",
-   "dday": 9,
-   "urgency": "orange",
+   "dday": 7,
+   "urgency": "red",
    "expected_month": 12,
    "verified": true,
    "target": "",
@@ -244,7 +239,7 @@
    "status": "active",
    "start": "2026-09-21",
    "deadline": "2027-01-08",
-   "dday": 17,
+   "dday": 15,
    "urgency": "amber",
    "expected_month": 1,
    "last_period": "2026.9.21 ~ 2027.1.8 (발표 1.29, 시상식 2.13)",
@@ -271,6 +266,103 @@
    "source": "희망도서관 접수 페이지(일정)와 콘테스트코리아 str_no=202609210001(주제·자격·상금), 2026-12-22 확인"
   },
   {
+   "id": "ai-f2606b93bf",
+   "title": "2027 International Kids' Owl Art Contest (국제 어린이 올빼미 그림대회)",
+   "org": "International Owl Center (International Festival of Owls)",
+   "category": "야생동물 그림 공모전(국제)",
+   "url": "https://www.festivalofowls.com/kids-art-contest.html",
+   "status": "active",
+   "start": "2026-08-15",
+   "deadline": "2027-01-15",
+   "dday": 22,
+   "urgency": "amber",
+   "expected_month": 8,
+   "last_period": "2026-08-15 ~ 2027-01-15 (도착 기준, 원화 우편)",
+   "period_text": "2026-08-15 ~ 2027-01-15 (도착 기준, 원화 우편)",
+   "verified": true,
+   "target": "모든 국가의 18세 이하, 학교 묶음 접수 가능(학교당 50점, 1인 1점)",
+   "prize_text": "연령부별 1~3위·장려 액자 상장, 참가 이메일 인증서",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "동물복지 특화"
+   ],
+   "activity_tags": [
+    "그림",
+    "야생동물",
+    "조류",
+    "학급참여",
+    "우편접수"
+   ],
+   "fit_score": 58,
+   "strategy_tip": "올빼미 생태 수업 뒤 학급 작품을 한 번에 묶어 보내되 국제우편이 3~4주 걸리므로 바로 발송해야 한다. 학생 정보가 해외 주최 측에 제출되므로 보호자 동의가 필요하다.",
+   "source": "주최 측 페이지 직접 확인, 2026-12-24"
+  },
+  {
+   "id": "ai-afad1464fd",
+   "title": "사랑의열매 배분사업 아이디어 공모전",
+   "org": "사회복지공동모금회(사랑의열매)",
+   "category": "재단 아이디어 공모",
+   "url": "https://www.chest-contest.co.kr/info.asp",
+   "status": "active",
+   "start": "2026-11-16",
+   "deadline": "2027-01-15",
+   "dday": 22,
+   "urgency": "amber",
+   "expected_month": 11,
+   "last_period": "2026-11-16 ~ 2027-01-15, 결과발표 2027년 3월 중",
+   "period_text": "2026-11-16 ~ 2027-01-15, 결과발표 2027년 3월 중",
+   "verified": true,
+   "target": "사회문제 해결에 관심 있는 국민 누구나 (개인, 5인 이내 팀, 기관)",
+   "prize_text": "대상 1건 200만원(보건복지부 장관상), 최우수 2건 각 100만원, 우수 4건 각 50만원",
+   "prize_amount_krw": 2000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "동물복지 특화",
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "아이디어 제안",
+    "동물교감",
+    "사회정서"
+   ],
+   "fit_score": 58,
+   "strategy_tip": "연구회 팀(5인 이내)이 동물교감 기반 아동 정서지원 배분사업 아이디어로 제안해 볼 수 있습니다.",
+   "source": "chest-contest.co.kr/info.asp 직접 확인 2026-12-24"
+  },
+  {
+   "id": "ai-db1ae4f299",
+   "title": "제15회 전국어린이독후감쓰기 대회",
+   "org": "숲속동화문학회",
+   "category": "독서·글쓰기 공모",
+   "url": "https://cafe.daum.net/chorokiya/eB5/510",
+   "status": "active",
+   "start": "2026-12-10",
+   "deadline": "2027-01-20",
+   "dday": 27,
+   "urgency": "amber",
+   "expected_month": 12,
+   "last_period": "2026.12.10(목) ~ 2027.1.20(수) 16시, 발표 2027.2.4",
+   "period_text": "2026.12.10(목) ~ 2027.1.20(수) 16시, 발표 2027.2.4",
+   "verified": true,
+   "target": "전국 초등학생 (저학년·고학년)",
+   "prize_text": "대상 1명 상장+5만원, 최우수 각 4만원, 우수 각 3만원, 가작 각 2만원, 장려 각 1만원, 입상 상장",
+   "prize_amount_krw": 50000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [],
+   "activity_tags": [
+    "독서",
+    "글쓰기",
+    "초등"
+   ],
+   "fit_score": 20,
+   "strategy_tip": "추천도서 25권 중 동물·생명 이야기를 골라 방학 독서활동이나 학급 온작품읽기와 묶어 응모할 수 있다.",
+   "source": "주최 카페 공고와 첨부 포스터 직접 확인 (2026-12-24)"
+  },
+  {
    "id": "s1222-sieff-24",
    "title": "제24회 서울국제환경영화제 출품 공모",
    "org": "환경재단 (서울국제환경영화제)",
@@ -279,7 +371,7 @@
    "status": "active",
    "start": "2026-11-02",
    "deadline": "2027-02-01",
-   "dday": 41,
+   "dday": 39,
    "urgency": "cool",
    "expected_month": 2,
    "last_period": "~2027.2.1(월) 마감, 영화제 2027.6.3~6.30",
@@ -312,7 +404,7 @@
    "status": "active",
    "start": "2026-11-18",
    "deadline": "2027-02-07",
-   "dday": 47,
+   "dday": 45,
    "urgency": "cool",
    "expected_month": 2,
    "last_period": "2026-11-18 ~ 2027-02-07 23:59 GMT (한국시간 2월 8일 08:59)",
@@ -338,6 +430,74 @@
    "source": "signup.ifaw.org 대회 페이지, ifaw.org 개막 보도자료 (2026-12-22 확인)"
   },
   {
+   "id": "ai-8c2db0fccd",
+   "title": "Global Canvas 2027: Ecosystem Engineers (국제 어린이 야생동물 미술대회)",
+   "org": "David Shepherd Wildlife Foundation",
+   "category": "야생동물 미술대회(국제)",
+   "url": "https://davidshepherd.org/wildlife-art/competitions/global-canvas/",
+   "status": "active",
+   "start": "2026-10-06",
+   "deadline": "2027-02-16",
+   "dday": 54,
+   "urgency": "cool",
+   "expected_month": 10,
+   "last_period": "2026-10-06 ~ 2027-02-16 23:59 (영국 시간)",
+   "period_text": "2026-10-06 ~ 2027-02-16 23:59 (영국 시간)",
+   "verified": true,
+   "target": "4~16세 개인 또는 2인 이상 모둠 (4~7, 8~11, 12~16세 부)",
+   "prize_text": "부문별 1~3위 미술용품 상품권·우승 증서",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "동물복지 특화"
+   ],
+   "activity_tags": [
+    "그림",
+    "조형",
+    "재활용",
+    "모둠참여",
+    "야생동물",
+    "온라인접수"
+   ],
+   "fit_score": 46,
+   "strategy_tip": "서식지를 만드는 동물(생태계 공학자)을 주제로 재활용 재료 모둠 작품 수업을 하고 사진으로 출품한다. 학생 정보가 해외 주최 측에 제출되므로 보호자 동의가 필요하다.",
+   "source": "주최 측 대회 페이지·약관 직접 확인, 2026-12-24"
+  },
+  {
+   "id": "ai-acc17ceeda",
+   "title": "Art of Conservation Fish Art Contest 2027 (세계 K-12 물고기 그림대회)",
+   "org": "Wildlife Forever",
+   "category": "수생생물 그림 공모전(국제)",
+   "url": "https://www.theartofconservation.org/fish-art-contest",
+   "status": "active",
+   "deadline": "2027-02-28",
+   "dday": 66,
+   "urgency": "cool",
+   "expected_month": 2,
+   "last_period": "2027-02-28 마감",
+   "period_text": "2027-02-28 마감",
+   "verified": true,
+   "target": "전 세계 K-12 학생(5~18세), 5개 학년부",
+   "prize_text": "",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "육지거북",
+    "생태전환"
+   ],
+   "activity_tags": [
+    "그림",
+    "수생생물",
+    "생물다양성",
+    "온라인접수"
+   ],
+   "fit_score": 42,
+   "strategy_tip": "교실 수조·하천 생태 수업과 묶어 자연 서식지 속 물고기 그리기 결과물을 낸다. 학생 정보가 해외 주최 측에 제출되므로 보호자 동의가 필요하다.",
+   "source": "주최 측 페이지 직접 확인, 2026-12-24"
+  },
+  {
    "id": "cp-sangha-photo-8",
    "title": "제8회 상하사진전 (인물·동물·풍경)",
    "org": "상하농원(유) (후원: 매일유업)",
@@ -346,7 +506,7 @@
    "status": "active",
    "start": "2026-12-01",
    "deadline": "2027-03-31",
-   "dday": 99,
+   "dday": 97,
    "urgency": "cool",
    "expected_month": 12,
    "last_period": "2026-12-01 ~ 2027-03-31 (현재 접수중, 2027년 4월 시상)",
@@ -379,7 +539,7 @@
    "url": "https://childrens-drawing.com/en/application.html",
    "status": "active",
    "deadline": "2027-05-31",
-   "dday": 160,
+   "dday": 158,
    "urgency": "cool",
    "expected_month": 5,
    "last_period": "~ 2027-05-31 도착분까지 (해외 응모, 일본으로 우편 발송)",
@@ -402,6 +562,38 @@
    "fit_score": 50,
    "strategy_tip": "1학기 생태 수업에서 '지구의 보물'로 교실 육지거북과 서식지를 그려 학급 작품을 한 번에 국제우편으로 보낼 수 있습니다.",
    "source": "childrens-drawing.com 영문 응모 페이지, koubo.jp/contest/390457 (2026-12-22 확인)"
+  },
+  {
+   "id": "ai-ee18680ff5",
+   "title": "SAVE THE FROGS! Art Contest (개구리·양서류 보전 미술대회)",
+   "org": "SAVE THE FROGS! (미국 비영리)",
+   "category": "국제 그림대회 (상시)",
+   "url": "https://savethefrogs.com/art",
+   "status": "active",
+   "deadline": "2027-11-01",
+   "dday": 312,
+   "urgency": "cool",
+   "expected_month": 11,
+   "last_period": "상시 접수, 매년 11월 1일(미 태평양시간)까지분을 그해 심사",
+   "period_text": "상시 접수, 매년 11월 1일(미 태평양시간)까지분을 그해 심사",
+   "verified": true,
+   "target": "전 연령·전 국가, 학교 참여 권장, 1인 최대 3점",
+   "prize_text": "대상 100달러와 회원권, 2·3위 회원권",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "육지거북"
+   ],
+   "activity_tags": [
+    "그림",
+    "양서류",
+    "상시",
+    "온라인접수"
+   ],
+   "fit_score": 46,
+   "strategy_tip": "봄 올챙이·양서류 관찰 수업 결과물을 아무 때나 낼 수 있는 상시 창구로 쓰면 됩니다. 학생 정보가 해외 주최 측에 제출되므로 보호자 동의가 필요하다.",
+   "source": "savethefrogs.com/art, contests.savethefrogs.com/art 직접 확인 2026-12-24"
   },
   {
    "id": "goe-epolicymarket-ongoing",
@@ -482,7 +674,7 @@
    "status": "upcoming",
    "start": "2027-01-04",
    "deadline": "2027-02-26",
-   "dday": 66,
+   "dday": 64,
    "urgency": "cool",
    "expected_month": 1,
    "last_period": "2027-01-04 ~ 2027-02-26 (공고문 기준. 같은 누리집 안내 페이지에는 2026-12-16 시작으로 표기)",
@@ -518,7 +710,7 @@
    "status": "upcoming",
    "start": "2027-03-02",
    "deadline": "2027-03-31",
-   "dday": 99,
+   "dday": 97,
    "urgency": "cool",
    "expected_month": 3,
    "last_period": "2027-03-02 09:00 ~ 2027-03-31 17:00 (접수예정)",
@@ -679,6 +871,37 @@
    "fit_score": 100,
    "strategy_tip": "한울초 동물교감교육연구회('멍스쿨')가 가장 직접적으로 수령 가능한 정례 연구비 지원사업. '생태전환교육·인성·생명존중·공유학교 연계' 정책 키워드로 도 단위 신규 또는 정책실행연구회 트랙을 노리면 약 300만 원 규모 운영비와 경기교육연구 페스타 부스 발표 기회를 동시에 확보할 수 있음. (2026년 말 조례 개정으로 학교 간·지역 거점형 연구 지원 확대)",
    "source": "경기교육모아(more.goe.go.kr) 및 경기도의회 교원 연구활동 지원 조례 자료"
+  },
+  {
+   "id": "ai-a86e1302b9",
+   "title": "Sketch for Survival Junior 2027 (멸종위기종 스케치 대회)",
+   "org": "Explorers Against Extinction (영국)",
+   "category": "국제 어린이 그림대회",
+   "url": "https://explorersagainstextinction.co.uk/initiatives/sketch-for-survival/",
+   "status": "upcoming",
+   "start": "2027-01-01",
+   "urgency": "cool",
+   "expected_month": 1,
+   "last_period": "2027-01-01 주니어 접수 시작 (마감일 미공지)",
+   "period_text": "2027-01-01 주니어 접수 시작 (마감일 미공지)",
+   "verified": true,
+   "target": "16세 이하 (7세 이하 / 8-11 / 12-16), 국가 제한 없음, 학교 단체 접수 가능",
+   "prize_text": "연령별 올해의 작가상, 학교상(국제 부문 포함), 우수작 전시·경매 (2026 기준)",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "육지거북"
+   ],
+   "activity_tags": [
+    "그림",
+    "멸종위기종",
+    "IUCN",
+    "학교단체"
+   ],
+   "fit_score": 46,
+   "strategy_tip": "IUCN 적색목록의 거북류를 조사하고 스케치하는 수업으로 연결해 학교 단체 접수를 해보세요. 학생 정보가 해외 주최 측에 제출되므로 보호자 동의가 필요하다.",
+   "source": "Sketch for Survival 총괄 페이지와 Junior 페이지(2026 규정) 직접 확인 2026-12-24"
   },
   {
    "id": "goe-teacher-research-local-2026",
@@ -1642,6 +1865,38 @@
    "source": "화성인터넷신문(hsinews) 2026-09-30 기사 직접 열람(2026-12-22)"
   },
   {
+   "id": "ai-697337b419",
+   "title": "제7회 푸른코끼리 학교폭력·사이버폭력예방 포스터·웹툰·에세이 공모전 · 지난 회차",
+   "org": "푸른나무재단 푸른코끼리 (삼성·교육부 등 참여 사업)",
+   "category": "인성·예방교육 공모",
+   "url": "https://www.bepuco.or.kr/application/contestDetail.do",
+   "status": "next_year",
+   "deadline": "2026-03-31",
+   "urgency": "slate",
+   "expected_month": 3,
+   "last_period": "~2026-03-31 (2026년 회차, 마감)",
+   "period_text": "~2026-03-31 (2026년 회차, 마감)",
+   "verified": true,
+   "target": "청소년(2002~2019년생) 및 교사 등 성인",
+   "prize_text": "총 38점 표창, 총액 1,000만원 상당 부상, 수상자 전원 갤럭시 워치",
+   "prize_amount_krw": 10000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "인성",
+    "사회정서",
+    "포스터",
+    "웹툰",
+    "에세이"
+   ],
+   "fit_score": 44,
+   "strategy_tip": "존중·공감 수업의 학생 결과물(포스터·에세이)을 학급 단위로 출품해 볼 수 있습니다.",
+   "source": "bepuco.or.kr/application/contestDetail.do 직접 확인 2026-12-24"
+  },
+  {
    "id": "s1222-wooseok-teacher-3",
    "title": "제3회 우석교사상 (교사모임 부문 포함) · 지난 회차",
    "org": "미래엔",
@@ -1912,6 +2167,37 @@
    "strategy_tip": "생물다양성·서식지 관점에서 거북 생태와 동물복지를 엮은 프로그램으로 구성하면 환경교육 지정 요건과 맞아요.",
    "source": "seed",
    "prize_estimate": false
+  },
+  {
+   "id": "ai-a4bbbd84a4",
+   "title": "에너지 소양 교육 교사연구회 모집 · 지난 회차",
+   "org": "한국에너지정보문화재단",
+   "category": "교사 연구회 지원",
+   "url": "https://e-policy.or.kr/web/lay1/bbs/S1T16C17/A/1/view.do?article_seq=4638",
+   "status": "next_year",
+   "urgency": "slate",
+   "expected_month": 4,
+   "last_period": "2026년은 4월 공모로 20개 연구회 선정(접수 시작·마감일 미확인). 차기 일정 미발표 · 포털·기사로만 확인",
+   "period_text": "2026년은 4월 공모로 20개 연구회 선정(접수 시작·마감일 미확인). 차기 일정 미발표 · 포털·기사로만 확인",
+   "verified": false,
+   "target": "초·중등 현직 교원 5인 이상 교사연구회 (2025 공고 기준)",
+   "prize_text": "2025 공고 기준 연구회당 지원예산 300만원 (2026 금액 미확인). 2026 성과공유회에서 최우수 1팀·우수 4팀 시상",
+   "prize_amount_krw": 3000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "생태전환",
+    "연구·지원사업"
+   ],
+   "activity_tags": [
+    "교사연구회",
+    "에너지",
+    "기후변화",
+    "교육자료 개발"
+   ],
+   "fit_score": 67,
+   "strategy_tip": "동물·생태 수업에 기후변화와 서식지, 에너지 주제를 엮은 자료 개발 계획으로 연구회 지원비를 노릴 수 있다.",
+   "source": "재단 2025 모집공고, 파이낸셜뉴스 202612211508438653, 데일리안 1729744 (2026-12-24 확인)"
   },
   {
    "id": "s1222-gnpet-art-4",
@@ -2458,6 +2744,70 @@
    "source": "https://www.heraldk.com/article/2026032515592638919 (2026-12-22 확인)"
   },
   {
+   "id": "ai-4fee43aa88",
+   "title": "제14회 전국 초·중·고 학생 사랑의열매 나눔공모전 · 지난 회차",
+   "org": "사회복지공동모금회 · 교육부",
+   "category": "인성(나눔) 글·그림 공모",
+   "url": "https://www.all-con.co.kr/view/contest/537851",
+   "status": "next_year",
+   "start": "2026-05-26",
+   "deadline": "2026-08-18",
+   "urgency": "slate",
+   "expected_month": 5,
+   "last_period": "2026.5.26 ~ 8.18 (첫 보도는 8.3 마감) · 포털·기사로만 확인",
+   "period_text": "2026.5.26 ~ 8.18 (첫 보도는 8.3 마감) · 포털·기사로만 확인",
+   "verified": false,
+   "target": "전국 초·중·고 학생 및 동 연령대 아동·청소년, 지도교사 부문",
+   "prize_text": "교육부장관상·시도교육감상·모금회장상 등 (개인·단체·지도교사 부문), 교육부장관상 개인 4명 iPad",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "인성",
+    "나눔",
+    "글쓰기",
+    "그림",
+    "지도교사상"
+   ],
+   "fit_score": 44,
+   "strategy_tip": "유기동물 돕기 같은 학급 나눔 실천을 글·그림으로 남겨 두면 다음 회차에 단체·지도교사 부문까지 노릴 수 있다.",
+   "source": "올콘 공고(537851)와 더나은미래 기사(futurechosun.com/?p=149474) 확인 (2026-12-24)"
+  },
+  {
+   "id": "ai-cc9f7fb0b8",
+   "title": "제11회 현장중심 인성교육 우수사례 발표대회 · 지난 회차",
+   "org": "국제뇌교육종합대학원대학교 부설 인성교육연구원",
+   "category": "인성·사회정서 수업사례 연구대회",
+   "url": "https://www.mt.co.kr/industry/2026/04/21/2026042114174290119",
+   "status": "next_year",
+   "deadline": "2026-05-01",
+   "urgency": "slate",
+   "expected_month": 5,
+   "last_period": "신청·연구계획서 2026.5.1 18시까지, 최종 보고서 11.27까지 · 포털·기사로만 확인",
+   "period_text": "신청·연구계획서 2026.5.1 18시까지, 최종 보고서 11.27까지 · 포털·기사로만 확인",
+   "verified": false,
+   "target": "교원 및 교육전문가 (어린이집·유치원, 학급·동아리, 학교 부문)",
+   "prize_text": "총장상과 상금 (학교 최우수 70만원, 학급·동아리 최우수 50만원)",
+   "prize_amount_krw": 700000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "인성",
+    "사회정서",
+    "학급",
+    "연구대회"
+   ],
+   "fit_score": 44,
+   "strategy_tip": "1년 동안의 학급 동물교감 활동을 인성교육 사례로 쓸 수 있으며, 연초에 계획서를 먼저 내야 한다.",
+   "source": "머니투데이 2026-04-21 기사 확인 (2026-12-24)"
+  },
+  {
    "id": "goemec-video-contest-2026",
    "title": "경기교육가족 영상 공모전 (60초 숏폼, 상·하반기)",
    "org": "경기도교육청미디어교육센터",
@@ -2930,6 +3280,42 @@
    "fit_score": 13,
    "strategy_tip": "수업에서 버려지는 폐자원을 활용해 육지거북 은신처·관찰교구나 반려견 친환경 장난감을 제작하는 업사이클링 결과를 '에코디자인' 또는 '일러스트레이션' 부문으로 출품해보세요.",
    "source": "한국환경공단 (contest.keco.or.kr)"
+  },
+  {
+   "id": "ai-0a54d70bbe",
+   "title": "제10회 전국 청소년 환경사랑 그림 공모전 (환경실천협회·경남일보) · 지난 회차",
+   "org": "환경실천협회 · 경남일보 (후원: 경상남도·진주시 등)",
+   "category": "그림 공모전",
+   "url": "https://www.kukinews.com/article/view/kuk202605220017",
+   "status": "next_year",
+   "start": "2026-06-05",
+   "deadline": "2026-06-14",
+   "urgency": "slate",
+   "expected_month": 6,
+   "last_period": "2026-06-05 ~ 06-14 우편 접수 · 포털·기사로만 확인",
+   "period_text": "2026-06-05 ~ 06-14 우편 접수 · 포털·기사로만 확인",
+   "verified": false,
+   "target": "전국 유치부(6~7세)·초·중·고",
+   "prize_text": "총상금 10만원 (콘테스트코리아 표기)",
+   "prize_amount_krw": 100000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "생태전환"
+   ],
+   "activity_tags": [
+    "그림",
+    "환경",
+    "탄소중립",
+    "학생 참여",
+    "학생참여"
+   ],
+   "fit_score": 3,
+   "strategy_tip": "6월 환경의 날 수업에서 그린 8절 그림을 학급 단위로 모아 우편 접수하기 좋습니다.",
+   "source": "쿠키뉴스 2026-05-22 기사 2026-12-24 확인",
+   "live_sources": [
+    "콘테스트코리아 공고 직접 확인 2026-12-22"
+   ]
   },
   {
    "id": "teacher-moe-innovation-award-2026",
@@ -4054,7 +4440,7 @@
    "title": "사회정서교육(마음건강) 우수사례 공모",
    "org": "경기도교육청",
    "category": "사회정서·인성",
-   "url": "https://www.hangyo.com/news/article.html?no=109746",
+   "url": "https://gosiweek.com/article/1065604369312217",
    "status": "next_year",
    "start": "2026-10-26",
    "deadline": "2026-11-04",
@@ -4064,7 +4450,7 @@
    "period_text": "2026-10-26 ~ 2026-11-04 접수(학교장 결재 공문 제출), 2026년 11월 발표",
    "verified": true,
    "target": "전국 초·중·고·특수학교 소속 교원 및 교육전문직 (개인 또는 단체 부문)",
-   "prize_text": "개인·단체 각 부문 대상(1) 100만 원, 최우수상(1) 60만 원, 우수상(3) 각 30만 원 + 전원 교육부장관 표창 (총상금 500만 원)",
+   "prize_text": "부문별 대상 교육부장관 표창+100만원, 최우수 60만원, 우수 각 30만원",
    "prize_amount_krw": 1000000,
    "prize_estimate": false,
    "has_award": true,
@@ -4077,8 +4463,10 @@
     "지역학습·공유학교"
    ],
    "activity_tags": [
-    "사회정서교육",
+    "사회정서",
     "수업사례",
+    "교사",
+    "사회정서교육",
     "마음건강",
     "사회정서·인성",
     "육지거북",
@@ -4088,6 +4476,7 @@
    "strategy_tip": "멍스쿨의 핵심 정체성과 가장 직결되는 교육부 대표 공모전! ‘자기인식·자기관리·소통·협력·마음돌봄’ K-SEL 영역에 오레오 돌봄 당번·보리 심장소리 듣기 교감수업의 사전·사후 정서 설문 및 관찰 데이터를 매핑해 개인·단체 모두 공략하세요.",
    "source": "seed",
    "live_sources": [
+    "피앤피뉴스 2026-10-22 기사 확인 (2026-12-24)",
     "한국교육신문(2026-10-22), 메트로신문(2026-10-22) 2026-12-22 열람",
     "교육부 공식 홈페이지(moe.go.kr) · 조선일보·한국교육신문 확인"
    ]
@@ -4311,38 +4700,6 @@
    "fit_score": 28,
    "strategy_tip": "E(친환경·탄소중립·생명윤리)와 S(사회공헌·취약계층 기회 보장) 트랙을 공략해, '초등·지역사회 연계 생명윤리·동물교감 교육 확산 사회공헌 모델'을 정책 아이디어 제안서로 작성해 제출할 수 있습니다.",
    "source": "위비티(wevity.com) · 콘테스트코리아 · 국가생명윤리정책원"
-  },
-  {
-   "id": "s1222-epca-env-art-22",
-   "title": "제22회 전국청소년 환경사랑 그림공모전 · 지난 회차",
-   "org": "(사)환경운동실천협의회",
-   "category": "환경 미술대회",
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&str_no=202609230056",
-   "status": "next_year",
-   "start": "2026-10-01",
-   "deadline": "2026-10-26",
-   "urgency": "slate",
-   "expected_month": 10,
-   "last_period": "2026.10.1~10.26 (지난 회차) · 포털·기사로만 확인",
-   "period_text": "2026.10.1~10.26 (지난 회차) · 포털·기사로만 확인",
-   "verified": false,
-   "target": "유치부·초·중·고",
-   "prize_text": "총상금 10만원 (콘테스트코리아 표기)",
-   "prize_amount_krw": 100000,
-   "prize_estimate": false,
-   "has_award": true,
-   "tags": [
-    "생태전환"
-   ],
-   "activity_tags": [
-    "환경",
-    "탄소중립",
-    "그림",
-    "학생참여"
-   ],
-   "fit_score": 28,
-   "strategy_tip": "10월 환경 수업 결과물을 우편으로 묶어 내는 소규모 참여 기회로 씁니다.",
-   "source": "콘테스트코리아 공고 직접 확인 2026-12-22"
   },
   {
    "id": "cp-junam-eco-photo-2026",
@@ -4609,6 +4966,36 @@
    "source": "학교폭력예방교육지원센터 공지(접수기간 연장 안내) 2026-12-22 열람"
   },
   {
+   "id": "ai-2c9fed0007",
+   "title": "제10회 책갈피 독서편지 공모전 · 지난 회차",
+   "org": "교보교육재단",
+   "category": "인성 글쓰기 공모",
+   "url": "https://www.kbedu.or.kr/b/ins_bbs1/view/955/2//",
+   "status": "next_year",
+   "deadline": "2026-11-02",
+   "urgency": "slate",
+   "expected_month": 11,
+   "last_period": "2026년 11월 2일(월) 자정까지 (2026년 회차, 마감)",
+   "period_text": "2026년 11월 2일(월) 자정까지 (2026년 회차, 마감)",
+   "verified": true,
+   "target": "9~24세 누구나 (초등 3학년 무렵부터)",
+   "prize_text": "총 206명 2,100만원, 대상 교보문고상품권 100만원",
+   "prize_amount_krw": 1000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "인성",
+    "독서",
+    "편지쓰기"
+   ],
+   "fit_score": 32,
+   "strategy_tip": "추천 인성도서 중 생명·돌봄과 닿는 책을 골라 학급 독서편지 활동으로 연결할 수 있습니다.",
+   "source": "재단 공지와 공고 이미지(kbedu.or.kr/mail/2026/mail_260714.jpg) 직접 확인 2026-12-24"
+  },
+  {
    "id": "cp-dicasi-animal-1",
    "title": "제1회 동물사랑 디카시 공모전",
    "org": "한국디카시인협회 서울북부지회",
@@ -4738,6 +5125,229 @@
    "fit_score": 20,
    "strategy_tip": "전국 반려인 누구나 참여 가능하며 총 18명 본상 시상으로 당첨 확률이 높습니다. 강아지 '보리'와 태안의 반려동물 동반 가능 해변·놀이터에서 목줄 착용 등 펫티켓을 지키는 행복한 순간을 촬영해 출품하세요.",
    "source": "위비티(wevity.com) · 콘테스트코리아 · 태안군청"
+  },
+  {
+   "id": "cp-kkot-life-care-2026",
+   "title": "우리 삶 속의 생명과 돌봄 이야기 공모전",
+   "org": "가톨릭꽃동네대학교 (후원: 교육부 · 충청북도 · 충북지역대학혁신지원센터)",
+   "category": "일반·콘텐츠 공모",
+   "url": "http://www.kkot.ac.kr/base/board/read?boardManagementNo=1261&boardNo=26640&menuLevel=3&menuNo=60",
+   "status": "next_year",
+   "start": "2026-11-23",
+   "deadline": "2026-12-22",
+   "urgency": "slate",
+   "expected_month": 12,
+   "last_period": "2026-11-23 ~ 2026-12-22 (현재 접수중, 결과발표 2026-12-29)",
+   "period_text": "2026-11-23 ~ 2026-12-22 (현재 접수중, 결과발표 2026-12-29)",
+   "verified": true,
+   "target": "대한민국 국민 누구나 (제한없음)",
+   "prize_text": "총 350만 원 상당 상품 (대상 1점 스마트워치, 우수상 5점 무선이어폰, 참가상 기프티콘)",
+   "prize_amount_krw": 3500000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "육지거북",
+    "강아지",
+    "동물복지 특화",
+    "사회정서·인성",
+    "지역학습·공유학교",
+    "연구·지원사업"
+   ],
+   "activity_tags": [
+    "육지거북",
+    "강아지",
+    "생명존중",
+    "돌봄",
+    "수필·영상·그림",
+    "현재접수중"
+   ],
+   "fit_score": 95,
+   "strategy_tip": "마감(12/22) D-2 초임박 공모전으로 형식·분량 제한 없이 만화·영상·수필·시·사진·그림 모두 가능합니다. 육지거북 '오레오'를 돌보며 배운 생명존중·자기돌봄 이야기나 강아지 '보리'와의 교감 에세이·짧은 숏폼으로 즉시 출품할 수 있습니다.",
+   "source": "콘테스트코리아 · 링커리어 · 가톨릭꽃동네대학교"
+  },
+  {
+   "id": "ai-d9204b7364",
+   "title": "제10회 비바샘 창의융합·에듀테크 수업 자료 공모전 · 지난 회차",
+   "org": "비상교육 (비바샘)",
+   "category": "교과서 출판사 수업자료 공모",
+   "url": "https://www.etoday.co.kr/news/view/2562370",
+   "status": "next_year",
+   "start": "2025-12-08",
+   "deadline": "2026-01-19",
+   "urgency": "slate",
+   "expected_month": 12,
+   "last_period": "2025-12-08 ~ 2026-01-19 (검색 결과에 표시된 비바샘 이벤트 안내 기준) · 포털·기사로만 확인",
+   "period_text": "2025-12-08 ~ 2026-01-19 (검색 결과에 표시된 비바샘 이벤트 안내 기준) · 포털·기사로만 확인",
+   "verified": false,
+   "target": "초·중·고 교사 (개인·팀)",
+   "prize_text": "대상 1팀·최우수 6팀·우수 9팀·장려 15팀 (상금액 미확인)",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [],
+   "activity_tags": [
+    "수업자료",
+    "에듀테크",
+    "창의융합"
+   ],
+   "fit_score": 32,
+   "strategy_tip": "생명존중 융합수업 자료를 비바샘 서비스와 연결해 두고, 새 회차 공고가 올라오는지 비바샘 이벤트 게시판을 바로 확인한다.",
+   "source": "이투데이 2562370(2026-03-05) 직접 확인, 비바샘 이벤트 viewEvent610은 본문이 열리지 않음 (2026-12-24)"
+  },
+  {
+   "id": "ai-2f29e0681a",
+   "title": "화성특례시 반려동물 문화교실 초등학생 동물복지교육 (학교 신청) · 지난 회차",
+   "org": "화성특례시",
+   "category": "학교 지원 (동물복지교육)",
+   "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2324646",
+   "status": "next_year",
+   "urgency": "slate",
+   "last_period": "2025년 9~11월 문화교실 운영 (학교 신청 접수기간 확인 못 함) · 포털·기사로만 확인",
+   "period_text": "2025년 9~11월 문화교실 운영 (학교 신청 접수기간 확인 못 함) · 포털·기사로만 확인",
+   "verified": false,
+   "target": "화성 관내 초등학교",
+   "prize_text": "동물복지교육 지원",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": false,
+   "tags": [
+    "강아지",
+    "동물복지 특화",
+    "사회정서·인성",
+    "지역학습·공유학교",
+    "연구·지원사업"
+   ],
+   "activity_tags": [
+    "반려동물",
+    "동물복지",
+    "생명존중",
+    "학교신청",
+    "화성"
+   ],
+   "fit_score": 100,
+   "strategy_tip": "강아지 교감수업 학급과 묶어 학교 단위로 신청할 수 있는지 화성시 동물보호 부서에 일정 확인",
+   "source": "이뉴스투데이 2025-09-04 기사, 2026-12-24 확인"
+  },
+  {
+   "id": "ai-99b3913b86",
+   "title": "화성오산 2026 학교로 떠나는 반석산 에코스쿨 탐험대 · 지난 회차",
+   "org": "경기도화성오산교육지원청 (화성시환경재단 협력)",
+   "category": "학교 지원 (찾아가는 생태환경교육)",
+   "url": "https://www.vision21.kr/news/article.html?no=573692",
+   "status": "next_year",
+   "urgency": "slate",
+   "last_period": "2026년 4~11월 운영 (학급 신청 접수기간은 확인 못 함) · 포털·기사로만 확인",
+   "period_text": "2026년 4~11월 운영 (학급 신청 접수기간은 확인 못 함) · 포털·기사로만 확인",
+   "verified": false,
+   "target": "화성 관내 초등학교 1~3학년, 130학급 규모",
+   "prize_text": "전문 강사 학교 방문 수업 지원",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": false,
+   "tags": [
+    "육지거북",
+    "생태전환",
+    "지역학습·공유학교",
+    "연구·지원사업"
+   ],
+   "activity_tags": [
+    "생태환경",
+    "생물다양성",
+    "학급신청",
+    "화성"
+   ],
+   "fit_score": 76,
+   "strategy_tip": "1~3학년 담임 회원은 새 학기 공문이 오면 학급 신청해 생태 수업과 연구회 사례로 연결",
+   "source": "비전21뉴스 2026-04-13 기사, 2026-12-24 확인"
+  },
+  {
+   "id": "ai-8283d3ac31",
+   "title": "화성시인재육성재단 학생 사회참여 프로젝트 지원 · 지난 회차",
+   "org": "(재)화성시인재육성재단",
+   "category": "학생 동아리 지원",
+   "url": "https://www.dongbangilbo.co.kr/news/articleView.html?idxno=99134",
+   "status": "next_year",
+   "urgency": "slate",
+   "last_period": "2026년 14개 학교 20개 팀 참여 중 (2026년 7월 보도). 모집 기간 확인 못 함 · 포털·기사로만 확인",
+   "period_text": "2026년 14개 학교 20개 팀 참여 중 (2026년 7월 보도). 모집 기간 확인 못 함 · 포털·기사로만 확인",
+   "verified": false,
+   "target": "화성 학생 팀 (올해 초등 참여 가능 여부는 확인 못 함)",
+   "prize_text": "정책이해 교육·워크숍·활동비·정책제안 홍보 지원 (금액 확인 못 함)",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": false,
+   "tags": [
+    "동물복지 특화",
+    "지역학습·공유학교",
+    "연구·지원사업"
+   ],
+   "activity_tags": [
+    "학생동아리",
+    "사회참여",
+    "유기동물",
+    "화성"
+   ],
+   "fit_score": 68,
+   "strategy_tip": "학급·동아리가 유기동물이나 생명존중을 지역 문제로 정해 정책제안 활동으로 신청",
+   "source": "동방일보 기사와 hstree.org 사업소개 페이지, 2026-12-24 확인"
+  },
+  {
+   "id": "ai-df851e1a60",
+   "title": "초등 환경보건 인정교과서 '환경과 건강' 활용 우수사례 시상 · 지난 회차",
+   "org": "기후에너지환경부 / 한국환경보전원",
+   "category": "수업사례 공모",
+   "url": "https://biz.heraldcorp.com/article/10662103",
+   "status": "next_year",
+   "urgency": "slate",
+   "last_period": "2026년 연말 시상 예정으로 발표(우수사례 접수기간 미확인). 2026년 교과서 1차 신청은 1월 26일~2월 13일 · 포털·기사로만 확인",
+   "period_text": "2026년 연말 시상 예정으로 발표(우수사례 접수기간 미확인). 2026년 교과서 1차 신청은 1월 26일~2월 13일 · 포털·기사로만 확인",
+   "verified": false,
+   "target": "인정교과서를 신청해 수업한 초등 교사·학교·학급",
+   "prize_text": "기후에너지환경부장관상 또는 한국환경보전원장상, 우수 학교·학급 시상",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "생태전환"
+   ],
+   "activity_tags": [
+    "환경보건",
+    "교과서 활용",
+    "초등 학급",
+    "수업사례"
+   ],
+   "fit_score": 55,
+   "strategy_tip": "다음 해 초 교과서 보급 신청을 먼저 해 두면 3~4학년 학급의 생태 수업을 우수사례로 낼 수 있다.",
+   "source": "헤럴드경제 10662103(2026-01-25) 직접 확인 (2026-12-24)"
+  },
+  {
+   "id": "ai-7bec0ce541",
+   "title": "화성시인재육성재단 전문적 학습공동체 지원 (교원 연구활동) · 지난 회차",
+   "org": "(재)화성시인재육성재단 교육협력지원본부",
+   "category": "교사 연구회 지원",
+   "url": "https://www.hstree.org/foundation/hcsecWork.do",
+   "status": "next_year",
+   "urgency": "slate",
+   "last_period": "모집 공고·접수기간 확인 못 함 (재단 사업소개 페이지에만 있음) · 포털·기사로만 확인",
+   "period_text": "모집 공고·접수기간 확인 못 함 (재단 사업소개 페이지에만 있음) · 포털·기사로만 확인",
+   "verified": false,
+   "target": "교원 (세부 자격은 확인 못 함)",
+   "prize_text": "",
+   "prize_amount_krw": 0,
+   "prize_estimate": false,
+   "has_award": false,
+   "tags": [
+    "지역학습·공유학교",
+    "연구·지원사업"
+   ],
+   "activity_tags": [
+    "교사연구회",
+    "화성",
+    "학습공동체"
+   ],
+   "fit_score": 54,
+   "strategy_tip": "새 학기 전에 재단에 신청 시기와 동물교감·생태 주제가 가능한지 확인해 연구회 활동비 통로로 검토",
+   "source": "hstree.org 교육협력지원본부사업 페이지, 2026-12-24 확인"
   }
  ]
 }
