@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:16:28+09:00",
+ "generated_at": "2026-12-24T19:17:11+09:00",
  "url": "https://gwajo-glitch.github.io/animal-contest-radar/",
  "title": "멍스쿨 공모전·연구사업 레이더",
  "summary": {
@@ -4413,12 +4413,12 @@
    "last_period": "2026-10-26 ~ 2026-11-04 접수(학교장 결재 공문 제출), 2026년 11월 발표",
    "period_text": "2026-10-26 ~ 2026-11-04 접수(학교장 결재 공문 제출), 2026년 11월 발표",
    "verified": true,
-   "target": "전국 초·중·고·특수학교 소속 교원 및 교육전문직 (개인 또는 단체 부문)",
+   "target": "전국 초·중·고·특수학교 교원 및 교육전문직 (개인·단체)",
    "prize_text": "개인·단체 각 부문 대상(1) 100만 원, 최우수상(1) 60만 원, 우수상(3) 각 30만 원 + 전원 교육부장관 표창 (총상금 500만 원)",
    "prize_amount_krw": 1000000,
    "prize_estimate": false,
    "has_award": true,
-   "award_text": "경기도교육감 표창",
+   "award_text": "교육부 장관상",
    "tags": [
     "육지거북",
     "강아지",
