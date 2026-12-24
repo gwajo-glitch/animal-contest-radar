@@ -1,49 +1,49 @@
 {
- "generated_at": "2026-12-24T19:01:52+09:00",
+ "generated_at": "2026-12-24T19:16:28+09:00",
  "url": "https://gwajo-glitch.github.io/animal-contest-radar/",
  "title": "멍스쿨 공모전·연구사업 레이더",
  "summary": {
-  "total": 159,
+  "total": 158,
   "active": 18,
   "upcoming": 16,
-  "next_year": 125
+  "next_year": 124
  },
  "source_stats": {
   "apms": {
    "name": "동물사랑배움터 게시판(공지·배움학교·늘봄학교)",
    "ok": true,
    "count": 4,
-   "ms": 546
+   "ms": 484
   },
   "apms_contest": {
    "name": "동물보호·복지 공모전 페이지",
    "ok": true,
    "count": 1,
-   "ms": 219
+   "ms": 187
   },
   "keep": {
    "name": "국가환경교육센터 KEEP 공지",
    "ok": true,
    "count": 1,
-   "ms": 657
+   "ms": 750
   },
   "wevity": {
    "name": "위비티 동물·교육 18개 검색어",
    "ok": true,
    "count": 3,
-   "ms": 9453
+   "ms": 42890
   },
   "contestkorea": {
    "name": "콘테스트코리아 동물·교육 17개 검색어",
    "ok": true,
    "count": 0,
-   "ms": 25032
+   "ms": 24812
   },
   "gise": {
    "name": "경기도교육청미래과학교육원 대회자료실(교원 대상)",
    "ok": true,
    "count": 0,
-   "ms": 250
+   "ms": 281
   },
   "seed": {
    "name": "연례 시드 DB(2026 마감 → 2027 대비)",
@@ -53,7 +53,7 @@
   "discoveries": {
    "name": "공모전 조사 자료",
    "ok": true,
-   "count": 154
+   "count": 153
   }
  },
  "items": [
@@ -4401,8 +4401,8 @@
   },
   {
    "id": "seed-goe-sel",
-   "title": "사회정서교육(마음건강) 우수사례 공모",
-   "org": "경기도교육청",
+   "title": "한국형 사회정서교육(마음건강) 우수사례 공모전",
+   "org": "교육부 · 한국교육환경보호원",
    "category": "사회정서·인성",
    "url": "https://www.hangyo.com/news/article.html?no=109746",
    "status": "next_year",
@@ -4424,7 +4424,7 @@
     "강아지",
     "동물복지 특화",
     "사회정서·인성",
-    "지역학습·공유학교"
+    "생태전환"
    ],
    "activity_tags": [
     "사회정서교육",
@@ -4500,38 +4500,6 @@
    "fit_score": 73,
    "strategy_tip": "동물에게 보내는 선플, 생명존중 교안을 학급 작품과 교사 교육자료 부문으로 함께 냅니다.",
    "source": "선플운동본부 2026 선플 공모전 참가 안내 페이지 2026-12-22 열람"
-  },
-  {
-   "id": "ai-9a476979c9",
-   "title": "교육부 전국 교원 사회정서교육 수업·운영 사례 공모 (제1회) · 지난 회차",
-   "org": "교육부 · 16개 시·도교육청 (주관 한국교육환경보호원)",
-   "category": "사회정서교육 수업사례 공모",
-   "url": "https://gosiweek.com/article/1065604369312217",
-   "status": "next_year",
-   "start": "2026-10-26",
-   "deadline": "2026-11-04",
-   "urgency": "slate",
-   "expected_month": 10,
-   "last_period": "2026.10.26 ~ 11.4 18시 · 포털·기사로만 확인",
-   "period_text": "2026.10.26 ~ 11.4 18시 · 포털·기사로만 확인",
-   "verified": false,
-   "target": "전국 초·중·고·특수학교 교원 및 교육전문직 (개인·단체)",
-   "prize_text": "부문별 대상 교육부장관 표창+100만원, 최우수 60만원, 우수 각 30만원",
-   "prize_amount_krw": 1000000,
-   "prize_estimate": false,
-   "has_award": true,
-   "tags": [
-    "사회정서·인성",
-    "생태전환"
-   ],
-   "activity_tags": [
-    "사회정서",
-    "수업사례",
-    "교사"
-   ],
-   "fit_score": 67,
-   "strategy_tip": "거북 돌봄과 강아지 교감수업을 책임감·공감 같은 사회정서 역량 수업으로 기록해 두었다가 단체(연구회) 부문을 검토한다.",
-   "source": "피앤피뉴스 2026-10-22 기사 확인 (2026-12-24)"
   },
   {
    "id": "eco_nnibr_teaching_aid",
@@ -5227,8 +5195,8 @@
    "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2324646",
    "status": "next_year",
    "urgency": "slate",
-   "last_period": "2025년 9~11월 문화교실 운영 (학교 신청 접수기간 확인 못 함) · 포털·기사로만 확인",
-   "period_text": "2025년 9~11월 문화교실 운영 (학교 신청 접수기간 확인 못 함) · 포털·기사로만 확인",
+   "last_period": "2025년 9~11월 운영, 학교 단위 신청. 2026년 모집 공고는 확인 안 됨 · 기사로만 확인",
+   "period_text": "2025년 9~11월 운영, 학교 단위 신청. 2026년 모집 공고는 확인 안 됨 · 기사로만 확인",
    "verified": false,
    "target": "화성 관내 초등학교",
    "prize_text": "동물복지교육 지원",
@@ -5250,7 +5218,7 @@
     "화성"
    ],
    "fit_score": 100,
-   "strategy_tip": "강아지 교감수업 학급과 묶어 학교 단위로 신청할 수 있는지 화성시 동물보호 부서에 일정 확인",
+   "strategy_tip": "화성시 동물보호과 동물보호문화팀에 2027년 학교 신청 시기를 먼저 물어보고, 강아지 교감수업과 묶어 신청하세요.",
    "source": "이뉴스투데이 2025-09-04 기사, 2026-12-24 확인"
   },
   {
