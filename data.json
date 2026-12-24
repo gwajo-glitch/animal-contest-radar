@@ -1,49 +1,49 @@
 {
- "generated_at": "2026-12-24T19:00:10+09:00",
+ "generated_at": "2026-12-24T19:01:52+09:00",
  "url": "https://gwajo-glitch.github.io/animal-contest-radar/",
  "title": "멍스쿨 공모전·연구사업 레이더",
  "summary": {
-  "total": 158,
+  "total": 159,
   "active": 18,
   "upcoming": 16,
-  "next_year": 124
+  "next_year": 125
  },
  "source_stats": {
   "apms": {
    "name": "동물사랑배움터 게시판(공지·배움학교·늘봄학교)",
    "ok": true,
    "count": 4,
-   "ms": 578
+   "ms": 546
   },
   "apms_contest": {
    "name": "동물보호·복지 공모전 페이지",
    "ok": true,
    "count": 1,
-   "ms": 233
+   "ms": 219
   },
   "keep": {
    "name": "국가환경교육센터 KEEP 공지",
    "ok": true,
    "count": 1,
-   "ms": 687
+   "ms": 657
   },
   "wevity": {
    "name": "위비티 동물·교육 18개 검색어",
    "ok": true,
    "count": 3,
-   "ms": 49000
+   "ms": 9453
   },
   "contestkorea": {
    "name": "콘테스트코리아 동물·교육 17개 검색어",
    "ok": true,
    "count": 0,
-   "ms": 28078
+   "ms": 25032
   },
   "gise": {
    "name": "경기도교육청미래과학교육원 대회자료실(교원 대상)",
    "ok": true,
    "count": 0,
-   "ms": 265
+   "ms": 250
   },
   "seed": {
    "name": "연례 시드 DB(2026 마감 → 2027 대비)",
@@ -53,7 +53,7 @@
   "discoveries": {
    "name": "공모전 조사 자료",
    "ok": true,
-   "count": 155
+   "count": 154
   }
  },
  "items": [
@@ -1865,38 +1865,6 @@
    "source": "화성인터넷신문(hsinews) 2026-09-30 기사 직접 열람(2026-12-22)"
   },
   {
-   "id": "ai-697337b419",
-   "title": "제7회 푸른코끼리 학교폭력·사이버폭력예방 포스터·웹툰·에세이 공모전 · 지난 회차",
-   "org": "푸른나무재단 푸른코끼리 (삼성·교육부 등 참여 사업)",
-   "category": "인성·예방교육 공모",
-   "url": "https://www.bepuco.or.kr/application/contestDetail.do",
-   "status": "next_year",
-   "deadline": "2026-03-31",
-   "urgency": "slate",
-   "expected_month": 3,
-   "last_period": "~2026-03-31 (2026년 회차, 마감)",
-   "period_text": "~2026-03-31 (2026년 회차, 마감)",
-   "verified": true,
-   "target": "청소년(2002~2019년생) 및 교사 등 성인",
-   "prize_text": "총 38점 표창, 총액 1,000만원 상당 부상, 수상자 전원 갤럭시 워치",
-   "prize_amount_krw": 10000000,
-   "prize_estimate": false,
-   "has_award": true,
-   "tags": [
-    "사회정서·인성"
-   ],
-   "activity_tags": [
-    "인성",
-    "사회정서",
-    "포스터",
-    "웹툰",
-    "에세이"
-   ],
-   "fit_score": 44,
-   "strategy_tip": "존중·공감 수업의 학생 결과물(포스터·에세이)을 학급 단위로 출품해 볼 수 있습니다.",
-   "source": "bepuco.or.kr/application/contestDetail.do 직접 확인 2026-12-24"
-  },
-  {
    "id": "s1222-wooseok-teacher-3",
    "title": "제3회 우석교사상 (교사모임 부문 포함) · 지난 회차",
    "org": "미래엔",
@@ -1927,6 +1895,38 @@
    "fit_score": 44,
    "strategy_tip": "연구회 운영 3년 이상이면 '교육공동체 문화 조성 및 교육 나눔' 부문에 활동 기록을 모아 낸다.",
    "source": "우석교사상 공식 페이지, 2026-12-22 확인"
+  },
+  {
+   "id": "ai-697337b419",
+   "title": "제7회 푸른코끼리 학교폭력·사이버폭력예방 포스터·웹툰·에세이 공모전 · 지난 회차",
+   "org": "푸른나무재단 푸른코끼리 (삼성·교육부 등 참여 사업)",
+   "category": "인성·예방교육 공모",
+   "url": "https://www.bepuco.or.kr/application/contestDetail.do",
+   "status": "next_year",
+   "deadline": "2026-03-31",
+   "urgency": "slate",
+   "expected_month": 3,
+   "last_period": "~2026-03-31 (2026년 회차, 마감)",
+   "period_text": "~2026-03-31 (2026년 회차, 마감)",
+   "verified": true,
+   "target": "청소년(2002~2019년생) 및 교사 등 성인",
+   "prize_text": "총 38점 표창, 총액 1,000만원 상당 부상, 수상자 전원 갤럭시 워치",
+   "prize_amount_krw": 10000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "인성",
+    "사회정서",
+    "포스터",
+    "웹툰",
+    "에세이"
+   ],
+   "fit_score": 44,
+   "strategy_tip": "존중·공감 수업의 학생 결과물(포스터·에세이)을 학급 단위로 출품해 볼 수 있습니다.",
+   "source": "bepuco.or.kr/application/contestDetail.do 직접 확인 2026-12-24"
   },
   {
    "id": "s1222-water-love-art-29",
@@ -3282,42 +3282,6 @@
    "source": "한국환경공단 (contest.keco.or.kr)"
   },
   {
-   "id": "ai-0a54d70bbe",
-   "title": "제10회 전국 청소년 환경사랑 그림 공모전 (환경실천협회·경남일보) · 지난 회차",
-   "org": "환경실천협회 · 경남일보 (후원: 경상남도·진주시 등)",
-   "category": "그림 공모전",
-   "url": "https://www.kukinews.com/article/view/kuk202605220017",
-   "status": "next_year",
-   "start": "2026-06-05",
-   "deadline": "2026-06-14",
-   "urgency": "slate",
-   "expected_month": 6,
-   "last_period": "2026-06-05 ~ 06-14 우편 접수 · 포털·기사로만 확인",
-   "period_text": "2026-06-05 ~ 06-14 우편 접수 · 포털·기사로만 확인",
-   "verified": false,
-   "target": "전국 유치부(6~7세)·초·중·고",
-   "prize_text": "총상금 10만원 (콘테스트코리아 표기)",
-   "prize_amount_krw": 100000,
-   "prize_estimate": false,
-   "has_award": true,
-   "tags": [
-    "생태전환"
-   ],
-   "activity_tags": [
-    "그림",
-    "환경",
-    "탄소중립",
-    "학생 참여",
-    "학생참여"
-   ],
-   "fit_score": 3,
-   "strategy_tip": "6월 환경의 날 수업에서 그린 8절 그림을 학급 단위로 모아 우편 접수하기 좋습니다.",
-   "source": "쿠키뉴스 2026-05-22 기사 2026-12-24 확인",
-   "live_sources": [
-    "콘테스트코리아 공고 직접 확인 2026-12-22"
-   ]
-  },
-  {
    "id": "teacher-moe-innovation-award-2026",
    "title": "2026년 올해의 수업 혁신 교사상",
    "org": "교육부 · 한국교육방송공사(EBS)",
@@ -4440,7 +4404,7 @@
    "title": "사회정서교육(마음건강) 우수사례 공모",
    "org": "경기도교육청",
    "category": "사회정서·인성",
-   "url": "https://gosiweek.com/article/1065604369312217",
+   "url": "https://www.hangyo.com/news/article.html?no=109746",
    "status": "next_year",
    "start": "2026-10-26",
    "deadline": "2026-11-04",
@@ -4450,7 +4414,7 @@
    "period_text": "2026-10-26 ~ 2026-11-04 접수(학교장 결재 공문 제출), 2026년 11월 발표",
    "verified": true,
    "target": "전국 초·중·고·특수학교 소속 교원 및 교육전문직 (개인 또는 단체 부문)",
-   "prize_text": "부문별 대상 교육부장관 표창+100만원, 최우수 60만원, 우수 각 30만원",
+   "prize_text": "개인·단체 각 부문 대상(1) 100만 원, 최우수상(1) 60만 원, 우수상(3) 각 30만 원 + 전원 교육부장관 표창 (총상금 500만 원)",
    "prize_amount_krw": 1000000,
    "prize_estimate": false,
    "has_award": true,
@@ -4463,10 +4427,8 @@
     "지역학습·공유학교"
    ],
    "activity_tags": [
-    "사회정서",
-    "수업사례",
-    "교사",
     "사회정서교육",
+    "수업사례",
     "마음건강",
     "사회정서·인성",
     "육지거북",
@@ -4476,7 +4438,6 @@
    "strategy_tip": "멍스쿨의 핵심 정체성과 가장 직결되는 교육부 대표 공모전! ‘자기인식·자기관리·소통·협력·마음돌봄’ K-SEL 영역에 오레오 돌봄 당번·보리 심장소리 듣기 교감수업의 사전·사후 정서 설문 및 관찰 데이터를 매핑해 개인·단체 모두 공략하세요.",
    "source": "seed",
    "live_sources": [
-    "피앤피뉴스 2026-10-22 기사 확인 (2026-12-24)",
     "한국교육신문(2026-10-22), 메트로신문(2026-10-22) 2026-12-22 열람",
     "교육부 공식 홈페이지(moe.go.kr) · 조선일보·한국교육신문 확인"
    ]
@@ -4539,6 +4500,38 @@
    "fit_score": 73,
    "strategy_tip": "동물에게 보내는 선플, 생명존중 교안을 학급 작품과 교사 교육자료 부문으로 함께 냅니다.",
    "source": "선플운동본부 2026 선플 공모전 참가 안내 페이지 2026-12-22 열람"
+  },
+  {
+   "id": "ai-9a476979c9",
+   "title": "교육부 전국 교원 사회정서교육 수업·운영 사례 공모 (제1회) · 지난 회차",
+   "org": "교육부 · 16개 시·도교육청 (주관 한국교육환경보호원)",
+   "category": "사회정서교육 수업사례 공모",
+   "url": "https://gosiweek.com/article/1065604369312217",
+   "status": "next_year",
+   "start": "2026-10-26",
+   "deadline": "2026-11-04",
+   "urgency": "slate",
+   "expected_month": 10,
+   "last_period": "2026.10.26 ~ 11.4 18시 · 포털·기사로만 확인",
+   "period_text": "2026.10.26 ~ 11.4 18시 · 포털·기사로만 확인",
+   "verified": false,
+   "target": "전국 초·중·고·특수학교 교원 및 교육전문직 (개인·단체)",
+   "prize_text": "부문별 대상 교육부장관 표창+100만원, 최우수 60만원, 우수 각 30만원",
+   "prize_amount_krw": 1000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "사회정서·인성",
+    "생태전환"
+   ],
+   "activity_tags": [
+    "사회정서",
+    "수업사례",
+    "교사"
+   ],
+   "fit_score": 67,
+   "strategy_tip": "거북 돌봄과 강아지 교감수업을 책임감·공감 같은 사회정서 역량 수업으로 기록해 두었다가 단체(연구회) 부문을 검토한다.",
+   "source": "피앤피뉴스 2026-10-22 기사 확인 (2026-12-24)"
   },
   {
    "id": "eco_nnibr_teaching_aid",
@@ -4700,6 +4693,38 @@
    "fit_score": 28,
    "strategy_tip": "E(친환경·탄소중립·생명윤리)와 S(사회공헌·취약계층 기회 보장) 트랙을 공략해, '초등·지역사회 연계 생명윤리·동물교감 교육 확산 사회공헌 모델'을 정책 아이디어 제안서로 작성해 제출할 수 있습니다.",
    "source": "위비티(wevity.com) · 콘테스트코리아 · 국가생명윤리정책원"
+  },
+  {
+   "id": "s1222-epca-env-art-22",
+   "title": "제22회 전국청소년 환경사랑 그림공모전 · 지난 회차",
+   "org": "(사)환경운동실천협의회",
+   "category": "환경 미술대회",
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&str_no=202609230056",
+   "status": "next_year",
+   "start": "2026-10-01",
+   "deadline": "2026-10-26",
+   "urgency": "slate",
+   "expected_month": 10,
+   "last_period": "2026.10.1~10.26 (지난 회차) · 포털·기사로만 확인",
+   "period_text": "2026.10.1~10.26 (지난 회차) · 포털·기사로만 확인",
+   "verified": false,
+   "target": "유치부·초·중·고",
+   "prize_text": "총상금 10만원 (콘테스트코리아 표기)",
+   "prize_amount_krw": 100000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "생태전환"
+   ],
+   "activity_tags": [
+    "환경",
+    "탄소중립",
+    "그림",
+    "학생참여"
+   ],
+   "fit_score": 28,
+   "strategy_tip": "10월 환경 수업 결과물을 우편으로 묶어 내는 소규모 참여 기회로 씁니다.",
+   "source": "콘테스트코리아 공고 직접 확인 2026-12-22"
   },
   {
    "id": "cp-junam-eco-photo-2026",
@@ -4966,36 +4991,6 @@
    "source": "학교폭력예방교육지원센터 공지(접수기간 연장 안내) 2026-12-22 열람"
   },
   {
-   "id": "ai-2c9fed0007",
-   "title": "제10회 책갈피 독서편지 공모전 · 지난 회차",
-   "org": "교보교육재단",
-   "category": "인성 글쓰기 공모",
-   "url": "https://www.kbedu.or.kr/b/ins_bbs1/view/955/2//",
-   "status": "next_year",
-   "deadline": "2026-11-02",
-   "urgency": "slate",
-   "expected_month": 11,
-   "last_period": "2026년 11월 2일(월) 자정까지 (2026년 회차, 마감)",
-   "period_text": "2026년 11월 2일(월) 자정까지 (2026년 회차, 마감)",
-   "verified": true,
-   "target": "9~24세 누구나 (초등 3학년 무렵부터)",
-   "prize_text": "총 206명 2,100만원, 대상 교보문고상품권 100만원",
-   "prize_amount_krw": 1000000,
-   "prize_estimate": false,
-   "has_award": true,
-   "tags": [
-    "사회정서·인성"
-   ],
-   "activity_tags": [
-    "인성",
-    "독서",
-    "편지쓰기"
-   ],
-   "fit_score": 32,
-   "strategy_tip": "추천 인성도서 중 생명·돌봄과 닿는 책을 골라 학급 독서편지 활동으로 연결할 수 있습니다.",
-   "source": "재단 공지와 공고 이미지(kbedu.or.kr/mail/2026/mail_260714.jpg) 직접 확인 2026-12-24"
-  },
-  {
    "id": "cp-dicasi-animal-1",
    "title": "제1회 동물사랑 디카시 공모전",
    "org": "한국디카시인협회 서울북부지회",
@@ -5027,6 +5022,36 @@
    "fit_score": 32,
    "strategy_tip": "주제가 '동물사랑(포유류에 한함)'으로 제한되어 육지거북 대신 강아지 '보리' 사진과 짧은 시(디카시) 2편으로 응모해야 합니다. 교실·일상 속 보리와의 따뜻한 교감 장면을 5행 이내 압축 시로 다듬어 2027년 차기 공고를 노리세요.",
    "source": "위비티(wevity.com) · 콘테스트코리아"
+  },
+  {
+   "id": "ai-2c9fed0007",
+   "title": "제10회 책갈피 독서편지 공모전 · 지난 회차",
+   "org": "교보교육재단",
+   "category": "인성 글쓰기 공모",
+   "url": "https://www.kbedu.or.kr/b/ins_bbs1/view/955/2//",
+   "status": "next_year",
+   "deadline": "2026-11-02",
+   "urgency": "slate",
+   "expected_month": 11,
+   "last_period": "2026년 11월 2일(월) 자정까지 (2026년 회차, 마감)",
+   "period_text": "2026년 11월 2일(월) 자정까지 (2026년 회차, 마감)",
+   "verified": true,
+   "target": "9~24세 누구나 (초등 3학년 무렵부터)",
+   "prize_text": "총 206명 2,100만원, 대상 교보문고상품권 100만원",
+   "prize_amount_krw": 1000000,
+   "prize_estimate": false,
+   "has_award": true,
+   "tags": [
+    "사회정서·인성"
+   ],
+   "activity_tags": [
+    "인성",
+    "독서",
+    "편지쓰기"
+   ],
+   "fit_score": 32,
+   "strategy_tip": "추천 인성도서 중 생명·돌봄과 닿는 책을 골라 학급 독서편지 활동으로 연결할 수 있습니다.",
+   "source": "재단 공지와 공고 이미지(kbedu.or.kr/mail/2026/mail_260714.jpg) 직접 확인 2026-12-24"
   },
   {
    "id": "cp-hwapo-biodiv-2026",
