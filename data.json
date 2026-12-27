@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T19:35:48+09:00",
+ "generated_at": "2026-12-27T19:37:41+09:00",
  "url": "https://gwajo-glitch.github.io/animal-contest-radar/",
  "title": "멍스쿨 공모전·연구사업 레이더",
  "summary": {
@@ -13,37 +13,37 @@
    "name": "동물사랑배움터 게시판(공지·배움학교·늘봄학교)",
    "ok": true,
    "count": 4,
-   "ms": 500
+   "ms": 561
   },
   "apms_contest": {
    "name": "동물보호·복지 공모전 페이지",
    "ok": true,
    "count": 1,
-   "ms": 140
+   "ms": 202
   },
   "keep": {
    "name": "국가환경교육센터 KEEP 공지",
    "ok": true,
    "count": 1,
-   "ms": 547
+   "ms": 733
   },
   "wevity": {
    "name": "위비티 동물·교육 18개 검색어",
    "ok": true,
    "count": 3,
-   "ms": 37062
+   "ms": 9406
   },
   "contestkorea": {
    "name": "콘테스트코리아 동물·교육 17개 검색어",
    "ok": true,
    "count": 0,
-   "ms": 24703
+   "ms": 23045
   },
   "gise": {
    "name": "경기도교육청미래과학교육원 대회자료실(교원 대상)",
    "ok": true,
    "count": 0,
-   "ms": 233
+   "ms": 250
   },
   "seed": {
    "name": "연례 시드 DB(2026 마감 → 2027 대비)",
@@ -53,7 +53,7 @@
   "discoveries": {
    "name": "공모전 조사 자료",
    "ok": true,
-   "count": 168
+   "count": 167
   }
  },
  "items": [
@@ -506,8 +506,8 @@
    "dday": 64,
    "urgency": "cool",
    "expected_month": 3,
-   "last_period": "접수 중 ~ 2027년 3월 1일 미국 동부시간 23:59",
-   "period_text": "접수 중 ~ 2027년 3월 1일 미국 동부시간 23:59",
+   "last_period": "2027년 3월 1일 미국 동부시간 23:59까지",
+   "period_text": "2027년 3월 1일 미국 동부시간 23:59까지",
    "verified": true,
    "target": "전 세계 만 11~19세 초·중등 재학생 및 홈스쿨 학생, 마감일까지 만 11세가 되는 학생 포함",
    "prize_text": "1등 장학금 500달러, 2등 350달러, 3등 200달러",
@@ -525,18 +525,11 @@
     "해양생물",
     "생물다양성",
     "생명존중",
-    "환경미술",
-    "해양생태",
-    "그림",
-    "초등고학년",
-    "국제공모전"
+    "환경미술"
    ],
    "fit_score": 80,
-   "strategy_tip": "육지거북 관찰을 바다거북 보호 수업으로 확장해 선박과 해양생물이 안전하게 공존하는 모습을 그리도록 지도하되 제작 과정에서 얼굴이 보이는 사진 2장을 요구하므로 학생 정보 제출 필요, 보호자 동의.",
-   "source": "Living Oceans Foundation 공식 대회 안내·참가 규정·제출 양식, 2026-12-27 확인",
-   "live_sources": [
-    "주최 재단 공식 대회 안내 및 참가 규정 https://www.livingoceansfoundation.org/science-without-borders-challenge/contest-rules-information/ (2026-12-27 확인)"
-   ]
+   "strategy_tip": "육지거북 관찰을 바다거북 보호 수업으로 넓혀, 배와 바다 생물이 안전하게 함께 사는 모습을 그린다. 학생 얼굴이 나온 제작 과정 사진 2장이 필수라 학생 정보 제출 필요, 보호자 동의.",
+   "source": "Living Oceans Foundation 공식 대회 안내·참가 규정·제출 양식, 2026-12-27 확인"
   },
   {
    "id": "ai-f1c8be5505",
@@ -1591,7 +1584,7 @@
    "title": "제25회 국제 지구사랑 작품공모전 · 지난 회차",
    "org": "사단법인 환경실천연합회",
    "category": "환경 글·그림 공모전",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?articleNo=360340&attachNo=347011&mode=download#page=1",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=360340",
    "status": "next_year",
    "start": "2026-02-23",
    "deadline": "2026-04-03",
